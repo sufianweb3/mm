@@ -1,0 +1,15 @@
+{
+  "name": "ladderlab-mm-testnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lite, dependency-free market-making testnet: one simulated pair, chart cleanup, pump/dump/spike scenarios and a live dashboard.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

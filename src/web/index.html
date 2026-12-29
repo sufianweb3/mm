@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LadderLab — a lite, local market-making testnet: one simulated pair, chart cleanup, pump/dump/spike scenarios and real-time risk simulation.">
+  <meta name="color-scheme" content="dark">
+  <title>LadderLab · MM Testnet</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="LadderLab dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 34 34" width="34" height="34">
+            <rect x="2" y="2" width="30" height="30" rx="8" fill="#0f1b2d" stroke="#243953"/>
+            <rect x="8" y="18" width="4" height="8" rx="1" fill="#2dd4a7"/>
+            <rect x="15" y="13" width="4" height="13" rx="1" fill="#57c7ff"/>
+            <rect x="22" y="8" width="4" height="18" rx="1" fill="#f5b955"/>
+            <line x1="7" y1="16" x2="27" y2="16" stroke="#3d5876" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>LADDER<span>LAB</span></strong>
+          <small>Market-making testnet</small>
+        </span>
+      </a>
+
+      <div class="pair-badge" title="One simulated pair. No real exchange connection.">
+        <span class="status-dot" id="feedDot"></span>
+        <span class="pair-symbol">TST/USDT</span>
+        <span class="sim-tag">SIMULATED</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="sim-clock" title="Simulation time (not wall clock)">
+          <span>SIM TIME</span>
+          <b id="simClock">00:00</b>
+        </div>
+        <div class="segmented" id="speedControl" role="group" aria-label="Simulation speed">
+          <button type="button" data-speed="1" class="active" aria-pressed="true" title="Real-time (1×)">1×</button>
+          <button type="button" data-speed="2" aria-pressed="false" title="Double speed">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false" title="4× speed">4×</button>
+          <button type="button" data-speed="8" aria-pressed="false" title="8× speed">8×</button>
+        </div>
+        <button type="button" id="pauseSimBtn" class="btn btn-ghost" title="Pause or resume the simulation clock">Pause sim</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost" title="Start a fresh session at 1.0000">Reset</button>
+      </div>
+    </header>
+
+    <div id="connBanner" class="conn-banner" role="alert" hidden>
+      <span class="status-dot disconnected"></span>
+      Connection to the local simulation was lost. Reconnecting… Your last snapshot is still shown.
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Workspace views">
+      <button type="button" class="nav-btn active" data-view="overview" aria-current="page">Overview</button>
+      <button type="button" class="nav-btn" data-view="market">Market</button>
+      <button type="button" class="nav-btn" data-view="bots">Bots</button>
+      <button type="button" class="nav-btn" data-view="inventory">Inventory</button>
+      <button type="button" class="nav-btn" data-view="reports">Reports</button>
+      <button type="button" class="nav-btn" data-view="keys">API keys <span class="nav-badge" id="navKeyBadge" hidden>0</span></button>
+      <button type="button" class="nav-btn" data-view="settings">Settings <span class="nav-badge" id="navAlertBadge" hidden>0</span></button>
+    </nav>
+
+    <main class="dashboard">
+      <div id="view-overview" class="view" data-view-panel="overview">
+      <section class="stat-strip" aria-label="Key metrics">
+        <article class="stat-card">
+          <span class="stat-label">Fair value</span>
+          <div class="stat-value" id="statFair">—</div>
+          <div class="stat-sub" id="statFairSub">—</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">MM spread</span>
+          <div class="stat-value" id="statSpread">—</div>
+          <div class="stat-sub" id="statSpreadSub">—</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Quote uptime</span>
+          <div class="stat-value" id="statUptime">—</div>
+          <div class="stat-sub" id="statUptimeSub">—</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Spread SLA uptime</span>
+          <div class="stat-value" id="statSla">—</div>
+          <div class="stat-sub" id="statSlaSub">—</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Own depth ±2%</span>
+          <div class="stat-value" id="statDepth">—</div>
+          <div class="stat-sub" id="statDepthSub">—</div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">MM fills</span>
+          <div class="stat-value" id="statFills">—</div>
+          <div class="stat-sub" id="statFillsSub">—</div>
+        </article>
+      </section>
+
+      <div class="layout">
+        <div class="col-main">
+          <section class="card chart-card" id="marketAnchor" aria-labelledby="chartTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="chartTitle">Price action <span class="head-muted">TST/USDT · 1s candles</span></h2>
+                <p class="card-desc">Simulated fair value, scenario windows and every MM fill. No real market data.</p>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span><i class="lg-swatch up"></i>Up</span>
+                <span><i class="lg-swatch down"></i>Down</span>
+                <span><i class="lg-line fair"></i>Fair</span>
+                <span><i class="lg-tri up"></i>MM buy</span>
+                <span><i class="lg-tri down"></i>MM sell</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="chartWrap">
+              <svg id="priceChart" class="price-chart" viewBox="0 0 1000 360" role="img" aria-label="Live simulated price chart"></svg>
+              <div id="chartTooltip" class="chart-tooltip" hidden></div>
+            </div>
+            <div class="chart-foot">
+              <span id="chartSessionStats">Waiting for state…</span>
+              <span id="chartScenarioNote"></span>
+            </div>
+          </section>
+
+          <section class="card scenarios-card" aria-labelledby="scenariosTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="scenariosTitle">Market conditions</h2>
+                <p class="card-desc">Inject a shock in real time and watch liquidity, guards and cleanup react.</p>
+              </div>
+              <label class="slider-control" for="intensityInput" title="Scales the price move of the next triggered scenario (does not change its duration)">
+                <span>Intensity</span>
+                <input type="range" id="intensityInput" min="50" max="200" step="5" value="100" aria-label="Scenario intensity">
+                <output id="intensityOut" for="intensityInput">100%</output>
+              </label>
+            </div>
+            <div id="scenarioGrid" class="scenario-grid"><!-- built by app.js from shared catalog --></div>
+            <div id="scenarioProgress" class="scenario-progress" hidden>
+              <div class="sp-head">
+                <span><b id="spName">Scenario</b> <span class="sp-intensity" id="spIntensity"></span></span>
+                <span id="spRemain"></span>
+              </div>
+              <div class="sp-bar"><i id="spBar"></i></div>
+            </div>
+          </section>
+
+          <div class="split-row">
+            <section class="card book-card" aria-labelledby="bookTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="bookTitle">Book cleanup view</h2>
+                  <p class="card-desc">Top 10 price levels per side. External depth vs MM base and cleanup fillers.</p>
+                </div>
+                <div class="book-legend" aria-hidden="true">
+                  <span><i class="chip-dot ext"></i>External</span>
+                  <span><i class="chip-dot mm"></i>MM base</span>
+                  <span><i class="chip-dot fill"></i>MM cleanup</span>
+                </div>
+              </div>
+              <div class="book-stats" id="bookStats"></div>
+              <div class="book-columns">
+                <div class="book-side">
+                  <div class="book-side-title bid">Bids <span>best first</span></div>
+                  <div class="book-head"><span>Price</span><span>Liquidity</span><span>Qty</span></div>
+                  <div id="bidsRows" class="book-rows"></div>
+                </div>
+                <div class="book-side">
+                  <div class="book-side-title ask">Asks <span>best first</span></div>
+                  <div class="book-head"><span>Price</span><span>Liquidity</span><span>Qty</span></div>
+                  <div id="asksRows" class="book-rows"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card tape-card" aria-labelledby="tapeTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="tapeTitle">Fills &amp; tape</h2>
+                  <p class="card-desc">Own executions and simulated market prints.</p>
+                </div>
+                <div class="mini-tabs" role="tablist" aria-label="Tape view">
+                  <button type="button" id="tabFills" class="active" role="tab" aria-selected="true" aria-controls="tapeBody">MM fills</button>
+                  <button type="button" id="tabTrades" role="tab" aria-selected="false" aria-controls="tapeBody">All trades</button>
+                </div>
+              </div>
+              <div id="tapeBody" class="tape-body mode-fills"></div>
+            </section>
+          </div>
+        </div>
+
+        <aside class="col-side" aria-label="Bot and portfolio">
+          <section class="card portfolio-card" aria-labelledby="portfolioTitle">
+            <div class="card-head">
+              <h2 id="portfolioTitle">Portfolio</h2>
+              <span class="muted-tag">mark-to-market</span>
+            </div>
+            <div class="pnl-hero">
+              <div>
+                <span class="label">Total PnL</span>
+                <div class="pnl-value" id="pfPnl">—</div>
+              </div>
+              <div class="pnl-pct" id="pfPnlPct">—</div>
+            </div>
+            <svg id="equitySpark" class="sparkline" viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="PnL over time"></svg>
+            <div class="pf-equity-row"><span>Equity</span><b id="pfEquity">—</b></div>
+            <div class="metric-grid">
+              <div><span>Realized</span><b id="pfRealized">—</b></div>
+              <div><span>Unrealized</span><b id="pfUnrealized">—</b></div>
+              <div><span>Fees paid</span><b id="pfFees">—</b></div>
+              <div><span>Edge vs fair</span><b id="pfEdge">—</b></div>
+            </div>
+            <p class="hint">PnL is mostly inventory mark-to-market. Edge vs fair is signed spread captured or lost at each MM fill; fees are included separately.</p>
+          </section>
+
+          <section class="card bot-card" aria-labelledby="botTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="botTitle">MM bot</h2>
+                <p class="card-desc">TST/USDT · single pair</p>
+              </div>
+              <button type="button" id="openSettingsBtn" class="btn btn-soft btn-small" title="Edit strategy and risk parameters live">Parameters</button>
+            </div>
+            <div class="bot-state-row">
+              <span id="botStatePill" class="state-pill state-active">ACTIVE</span>
+              <span id="botStateSub" class="state-sub">two-sided quoting</span>
+            </div>
+            <p id="botReason" class="bot-reason">Initializing…</p>
+            <div class="bot-actions" id="botActions"></div>
+            <div class="check-list">
+              <div class="check-row" id="rowBreaker">
+                <span class="check-dot"></span>
+                <div class="check-copy"><b>Volatility breaker</b><small id="breakerDetail">—</small></div>
+                <span class="mini-badge ok" id="breakerBadge">CLEAR</span>
+              </div>
+              <div class="check-row" id="rowBand">
+                <span class="check-dot"></span>
+                <div class="check-copy"><b>Price band</b><small id="bandDetail">—</small></div>
+                <span class="mini-badge ok" id="bandBadge">INSIDE</span>
+              </div>
+              <div class="check-row" id="rowInv">
+                <span class="check-dot"></span>
+                <div class="check-copy"><b>Inventory guard</b><small id="invGuardDetail">—</small></div>
+                <span class="mini-badge ok" id="invGuardBadge">OPEN</span>
+              </div>
+              <div class="check-row" id="rowCleanup">
+                <span class="check-dot"></span>
+                <div class="check-copy"><b>Chart cleanup</b><small id="cleanupDetail">—</small></div>
+                <span class="mini-badge ok" id="cleanupBadge">ON</span>
+              </div>
+            </div>
+            <div class="bot-counts">
+              <div><span>Base orders</span><b id="botBaseCount">0</b></div>
+              <div><span>Cleanup orders</span><b id="botCleanupCount">0</b></div>
+              <div><span>Placed / cancelled</span><b id="botChurn">0 / 0</b></div>
+            </div>
+          </section>
+
+          <section class="card inventory-card" id="inventoryAnchor" aria-labelledby="inventoryTitle">
+            <div class="card-head">
+              <h2 id="inventoryTitle">Inventory</h2>
+              <span class="muted-tag" id="invRatioTag">—</span>
+            </div>
+            <div class="inv-bar" id="invBar" role="img" aria-label="Inventory composition">
+              <span class="inv-zone low" aria-hidden="true"></span>
+              <span class="inv-zone high" aria-hidden="true"></span>
+              <span class="inv-token" id="invTokenBar"></span>
+              <span class="inv-target" id="invTargetMark" title="Target token weight"></span>
+            </div>
+            <div class="inv-legend">
+              <span><i class="dot token"></i>TST <b id="invTokenPct">—</b></span>
+              <span><i class="dot quote"></i>USDT <b id="invQuotePct">—</b></span>
+            </div>
+            <div class="kv-list">
+              <div><span>TST balance</span><b id="invBase">—</b></div>
+              <div><span>USDT balance</span><b id="invQuote">—</b></div>
+              <div><span>Token value at fair</span><b id="invBaseValue">—</b></div>
+              <div><span>Average cost</span><b id="invAvgCost">—</b></div>
+              <div><span>Quote-centre skew</span><b id="invSkew">—</b></div>
+            </div>
+          </section>
+
+          <section class="card events-card" aria-labelledby="eventsTitle">
+            <div class="card-head">
+              <h2 id="eventsTitle">Risk &amp; event log</h2>
+              <span class="muted-tag">latest first</span>
+            </div>
+            <div id="eventList" class="event-list" role="log" aria-live="off"></div>
+          </section>
+        </aside>
+      </div>
+      </div><!-- /view-overview -->
+
+      <!-- ============================================================ Bots & automation -->
+      <div id="view-bots" class="view" data-view-panel="bots" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Bots &amp; automation</h1>
+            <p>TWAP execution, strategy overlays, the four-scope kill switch, data-fault drills and the local watchdog — all on the single simulated venue.</p>
+          </div>
+          <div class="view-head-actions">
+            <span id="botsKpiChip" class="kpi-chip amber">KPI —</span>
+            <button type="button" class="btn btn-soft btn-small" data-open-settings>Edit all parameters</button>
+          </div>
+        </div>
+
+        <section class="card overlay-card" aria-labelledby="overlaysTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="overlaysTitle">Strategy overlays</h2>
+              <p class="card-desc">Every overlay stays inside the same risk wrapper: inventory guard, price band, drawdown latch, breaker and pre-trade limits still win.</p>
+            </div>
+          </div>
+          <div class="overlay-grid">
+            <article class="overlay-tile" data-overlay="depth">
+              <div class="overlay-top"><h3>Depth shaper</h3><span class="mini-badge off" id="ovDepthBadge">OFF</span></div>
+              <p class="overlay-desc">Scales quote size toward own USDT depth targets at ±1 / ±2 / ±5% of mid, split by side ratio, capped by max multiplier and order notional.</p>
+              <div class="kv-list compact" id="ovDepthKv"></div>
+              <button type="button" class="btn btn-soft btn-small" data-toggle-config="depthShaperEnabled">Enable</button>
+            </article>
+            <article class="overlay-tile" data-overlay="reference">
+              <div class="overlay-top"><h3>Reference price sync</h3><span class="mini-badge off" id="ovRefBadge">OFF</span></div>
+              <p class="overlay-desc">Centres the ladder on the simulated 3-venue index. A stale feed or deviation beyond the guard halts quoting.</p>
+              <div class="kv-list compact" id="ovRefKv"></div>
+              <button type="button" class="btn btn-soft btn-small" data-toggle-config="referenceSyncEnabled">Enable</button>
+            </article>
+            <article class="overlay-tile" data-overlay="kpi">
+              <div class="overlay-top"><h3>Exchange-KPI controller</h3><span class="mini-badge off" id="ovKpiBadge">OFF</span></div>
+              <p class="overlay-desc">Simulated venue rules (spread, own depth, volume floor). The controller may only tighten spread and boost size within guardrails — it never fakes volume.</p>
+              <div class="kv-list compact" id="ovKpiKv"></div>
+              <button type="button" class="btn btn-soft btn-small" data-toggle-config="kpiControllerEnabled">Enable</button>
+            </article>
+            <article class="overlay-tile" data-overlay="band">
+              <div class="overlay-top"><h3>Price-band guard</h3><span class="mini-badge ok" id="ovBandBadge">INSIDE</span></div>
+              <p class="overlay-desc">Session-anchored floor / ceiling. Outside the band: halt, widen defensively, or quote one side only. Changes require a client signature.</p>
+              <div class="kv-list compact" id="ovBandKv"></div>
+              <div class="inline-form">
+                <select id="bandActionQuick" aria-label="Price band action outside the band">
+                  <option value="halt">Outside band: halt</option>
+                  <option value="widen">Outside band: widen</option>
+                  <option value="one_sided">Outside band: one-sided</option>
+                </select>
+                <button type="button" class="btn btn-soft btn-small" id="bandActionApply">Sign &amp; apply</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card twap-card" aria-labelledby="twapTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="twapTitle">TWAP / VWAP execution</h2>
+              <p class="card-desc">One passive post-only child per job, matched only by simulated external taker flow. Participation is capped against external market volume; the duration clock pauses while risk guards hold.</p>
+            </div>
+            <span class="muted-tag" id="twapSummary">0 active</span>
+          </div>
+          <form id="twapForm" class="v1-form" novalidate>
+            <div class="form-grid form-grid-4">
+              <label>Side
+                <select name="twapSide" id="twapSide">
+                  <option value="sell">Sell TST · TWAP sell</option>
+                  <option value="buy">Buy TST · TWAP buy</option>
+                </select>
+              </label>
+              <label id="twapQtyWrap">Total quantity (TST)<input type="number" name="twapQty" id="twapQty" min="1" max="1000000" step="1" value="500" required></label>
+              <label id="twapQuoteWrap" hidden>Total USDT to spend<input type="number" name="twapQuote" id="twapQuote" min="1" max="1000000" step="10" value="500"></label>
+              <label>Duration (seconds)<input type="number" name="twapDurationSec" id="twapDurationSec" min="2" max="3600" step="1" value="60" required></label>
+              <label>Max % of volume<input type="number" name="twapMaxVolumePct" id="twapMaxVolumePct" min="0" max="95" step="1" value="25" required></label>
+              <label>Limit price (optional)<input type="number" name="twapLimitPrice" id="twapLimitPrice" min="0.0001" step="0.0001" placeholder="none"></label>
+              <label>Daily cap (USDT · 0 = none)<input type="number" name="twapDailyCap" id="twapDailyCap" min="0" step="100" value="25000" required></label>
+              <label>Pause on drop from arrival (%)<input type="number" name="twapPauseDrop" id="twapPauseDrop" min="0" max="90" step="0.5" value="3" required></label>
+              <label>Label<input type="text" name="twapLabel" id="twapLabel" maxlength="48" placeholder="optional"></label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="twapStartBtn">Start TWAP</button>
+              <span class="form-hint" id="twapHint">Sell: qty TST · min price · daily cap · pause if price drops from arrival.</span>
+            </div>
+          </form>
+          <div id="twapJobs" class="twap-jobs"></div>
+        </section>
+
+        <div class="v1-two-col">
+          <section class="card kill-card" aria-labelledby="killTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="killTitle">Kill switch</h2>
+                <p class="card-desc">Four scopes: bot → token → tenant → global. Every scope latches cancel-all until it is explicitly rearmed.</p>
+              </div>
+              <span class="mini-badge ok" id="killBadge">ARMED</span>
+            </div>
+            <div class="kill-matrix" id="killMatrix">
+              <button type="button" class="kill-scope" data-kill-scope="bot"><b>Bot</b><span>TST/USDT ladder</span><i>KILL</i></button>
+              <button type="button" class="kill-scope" data-kill-scope="token"><b>Token</b><span>All TST bots</span><i>KILL</i></button>
+              <button type="button" class="kill-scope" data-kill-scope="tenant"><b>Tenant</b><span>demo-tenant</span><i>KILL</i></button>
+              <button type="button" class="kill-scope" data-kill-scope="global"><b>Global</b><span>All tenants</span><i>KILL</i></button>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-warn btn-small" id="rearmAllBtn">Rearm all scopes</button>
+              <span class="form-hint" id="killHint">Cancel-all first, then latched. Rearm is always an explicit action.</span>
+            </div>
+          </section>
+
+          <section class="card watchdog-card" aria-labelledby="watchdogTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="watchdogTitle">Dead-man's switch &amp; data drills</h2>
+                <p class="card-desc">A local watchdog on the simulated second host runs cancel-all if engine heartbeats stop. Fault drills inject WS, book, reference and clock faults.</p>
+              </div>
+              <span class="mini-badge ok" id="watchdogBadge">HEALTHY</span>
+            </div>
+            <div class="fault-grid">
+              <label class="check-label"><input type="checkbox" id="faultWsDown"><span>WS down</span></label>
+              <label class="check-label"><input type="checkbox" id="faultStaleBook"><span>Stale book</span></label>
+              <label class="check-label"><input type="checkbox" id="faultStaleReference"><span>Stale reference feed</span></label>
+              <label class="fault-clock">Clock skew (ms)<input type="number" id="faultClockSkew" min="-60000" max="60000" step="100" value="0"></label>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-soft btn-small" id="faultApplyBtn">Apply data faults</button>
+              <button type="button" class="btn btn-ghost btn-small" id="faultClearBtn">Clear all faults</button>
+            </div>
+            <div class="kv-list" id="watchdogKv"></div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-danger btn-small" id="watchdogDrillBtn">Withhold heartbeat (drill)</button>
+              <button type="button" class="btn btn-ghost btn-small" id="watchdogRestoreBtn">Restore heartbeat</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card templates-card" aria-labelledby="templatesTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="templatesTitle">Templates &amp; setup wizard</h2>
+              <p class="card-desc">One click applies a vetted parameter set. Band keys are re-signed in-browser with the simulated client key; TWAP templates only pre-fill the ticket.</p>
+            </div>
+          </div>
+          <div id="templateGrid" class="template-grid"></div>
+        </section>
+      </div><!-- /view-bots -->
+
+      <!-- ============================================================ Reports -->
+      <div id="view-reports" class="view" data-view-panel="reports" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Reports</h1>
+            <p>Weekly / monthly CSV and printable HTML, generated locally from the live simulation and audit log. Use the browser print dialog to save the HTML as PDF — no PDF library, no third-party delivery.</p>
+          </div>
+          <div class="view-head-actions report-links">
+            <a class="btn btn-soft btn-small" href="/api/reports/weekly.csv" download>Weekly CSV</a>
+            <a class="btn btn-soft btn-small" href="/api/reports/monthly.csv" download>Monthly CSV</a>
+            <a class="btn btn-primary btn-small" href="/api/reports/weekly.html" target="_blank" rel="noopener">Weekly printable HTML</a>
+            <a class="btn btn-primary btn-small" href="/api/reports/monthly.html" target="_blank" rel="noopener">Monthly printable HTML</a>
+          </div>
+        </div>
+        <div class="report-grid">
+          <section class="card">
+            <div class="card-head"><h2>KPI &amp; SLA</h2><span class="muted-tag" id="reportCoverage">live session</span></div>
+            <div id="reportKpi"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>PnL attribution</h2><span class="muted-tag">USDT</span></div>
+            <div id="reportPnl"></div>
+          </section>
+          <section class="card report-wide">
+            <div class="card-head"><h2>Depth ±1% / ±2% / ±5%</h2><span class="muted-tag">USDT · total vs own share</span></div>
+            <div class="table-wrap" id="reportDepth"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Volume &amp; net flow</h2><span class="muted-tag">rolling 24h</span></div>
+            <div id="reportFlow"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Reference &amp; risk</h2><span class="muted-tag">single venue vs 3-source index</span></div>
+            <div id="reportRef"></div>
+          </section>
+          <section class="card report-wide">
+            <div class="card-head"><h2>TWAP executions &amp; slippage</h2><span class="muted-tag">positive slippage = favourable for the client</span></div>
+            <div class="table-wrap" id="reportTwap"></div>
+          </section>
+          <section class="card report-wide">
+            <div class="card-head">
+              <div>
+                <h2>Audit log</h2>
+                <p class="card-desc">Append-only, newest first. Who / what / before / after for config, risk, kill, orders, fills, TWAP, keys, billing and watchdog actions. Survives simulation resets.</p>
+              </div>
+              <div class="inline-form">
+                <select id="auditFilter" aria-label="Filter audit log by action">
+                  <option value="">All actions</option>
+                  <option value="config">Config</option>
+                  <option value="kill">Kill switch</option>
+                  <option value="rearm">Rearm</option>
+                  <option value="risk">Risk / bot</option>
+                  <option value="feed">Data faults</option>
+                  <option value="watchdog">Watchdog</option>
+                  <option value="order">Orders</option>
+                  <option value="fill">Fills</option>
+                  <option value="twap">TWAP</option>
+                  <option value="key">API keys</option>
+                  <option value="billing">Billing</option>
+                  <option value="affiliate">Affiliate</option>
+                  <option value="settings">Settings</option>
+                  <option value="template">Templates</option>
+                  <option value="telegram">Telegram commands</option>
+                </select>
+                <button type="button" class="btn btn-ghost btn-small" id="auditRefreshBtn">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap audit-wrap" id="reportAudit"></div>
+          </section>
+        </div>
+      </div><!-- /view-reports -->
+
+      <!-- ============================================================ API keys -->
+      <div id="view-keys" class="view" data-view-panel="keys" hidden>
+        <div class="view-head">
+          <div>
+            <h1>API keys</h1>
+            <p>Simulated trade-only key onboarding: permission pre-check, IP whitelist test, local envelope-encrypted vault with a simulated KMS master key. Secrets are never shown again and never leave the vault.</p>
+          </div>
+        </div>
+        <div class="kv-strip" id="keysSummary"></div>
+        <div class="v1-two-col">
+          <section class="card key-form-card" aria-labelledby="keyFormTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="keyFormTitle">Onboard a simulated key</h2>
+                <p class="card-desc">Withdrawal and transfer rights are rejected before anything is stored. Both static egress IPs must be whitelisted before the signed test can activate the key.</p>
+              </div>
+            </div>
+            <form id="keyForm" class="v1-form" novalidate autocomplete="off">
+              <div class="form-grid">
+                <label>Label<input type="text" id="keyLabel" maxlength="48" value="Primary bot key"></label>
+                <label>Venue<input type="text" id="keyVenue" maxlength="40" value="Simulated venue"></label>
+                <label>API key (public id, min 8 chars)<input type="text" id="keyApiKey" minlength="8" value="sim_trade_7f3a9c21" spellcheck="false"></label>
+                <label>API secret (min 8 chars)<input type="password" id="keySecret" minlength="8" placeholder="sealed on submit — never shown again" spellcheck="false"></label>
+              </div>
+              <div class="perm-row">
+                <span class="perm-label">Permissions</span>
+                <label class="check-chip"><input type="checkbox" name="keyPerm" value="read" checked><span>read</span></label>
+                <label class="check-chip"><input type="checkbox" name="keyPerm" value="trade" checked><span>trade</span></label>
+                <label class="check-chip danger"><input type="checkbox" name="keyPerm" value="withdraw"><span>withdraw · rejected</span></label>
+                <label class="check-chip danger"><input type="checkbox" name="keyPerm" value="transfer"><span>transfer · rejected</span></label>
+              </div>
+              <label class="full-label">Whitelisted IPs (comma-separated)
+                <input type="text" id="keyIps" value="203.0.113.10, 203.0.113.20" spellcheck="false">
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="keyAddBtn">Validate &amp; seal key</button>
+                <label class="inline-select">Test request IP
+                  <select id="keyTestIp">
+                    <option value="203.0.113.10">203.0.113.10 · trading host</option>
+                    <option value="203.0.113.20">203.0.113.20 · watchdog / API host</option>
+                  </select>
+                </label>
+              </div>
+              <p class="form-hint">Lab demo: any API key and secret of 8+ characters work. Tick “withdraw” or “transfer” to see the permission pre-check reject a key and raise an alert.</p>
+            </form>
+          </section>
+          <section class="card key-vault-card" aria-labelledby="keyVaultTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="keyVaultTitle">Vault &amp; lifecycle</h2>
+                <p class="card-desc">AES-256-GCM envelope encryption: a per-key data key is wrapped by the local simulated KMS master key. Only the prefix is ever displayed.</p>
+              </div>
+              <span class="muted-tag" id="vaultTag">0 keys</span>
+            </div>
+            <div id="egressIps" class="egress-list"></div>
+            <div id="keyList" class="key-list"></div>
+          </section>
+        </div>
+      </div><!-- /view-keys -->
+
+      <!-- ============================================================ Settings -->
+      <div id="view-settings" class="view" data-view-panel="settings" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Settings</h1>
+            <p>Alert routing and simulated Telegram bot, client-signed band changes, mock billing with affiliate attribution, and the compliance boundary.</p>
+          </div>
+        </div>
+        <div class="v1-two-col">
+          <div class="stack-col">
+            <section class="card alerts-card" aria-labelledby="alertsTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="alertsTitle">Alerts · simulated Telegram</h2>
+                  <p class="card-desc">In-app outbox only — no Telegram connection, bot token or third-party call. Risk, key, billing and digest alerts land here.</p>
+                </div>
+                <span class="mini-badge ok" id="telegramBadge">LINKED</span>
+              </div>
+              <form id="alertSettingsForm" class="v1-form" novalidate>
+                <div class="form-grid">
+                  <label class="check-label"><input type="checkbox" id="alertLinked"><span>Telegram linked (simulated)</span></label>
+                  <label>Chat ID<input type="text" id="alertChatId" maxlength="48" spellcheck="false"></label>
+                </div>
+                <div class="perm-row">
+                  <span class="perm-label">Route to outbox</span>
+                  <label class="check-chip"><input type="checkbox" id="routeRisk"><span>risk events</span></label>
+                  <label class="check-chip"><input type="checkbox" id="routeFills"><span>fills</span></label>
+                  <label class="check-chip"><input type="checkbox" id="routeDigest"><span>digest</span></label>
+                  <label class="check-chip"><input type="checkbox" id="routeKeyEvents"><span>key events</span></label>
+                  <label class="check-chip"><input type="checkbox" id="routeReports"><span>reports</span></label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-soft btn-small" id="alertSaveBtn">Save alert settings</button>
+                  <button type="button" class="btn btn-ghost btn-small" id="alertReadBtn">Mark all read</button>
+                  <button type="button" class="btn btn-soft btn-small" id="alertDigestBtn">Send digest now</button>
+                  <span class="form-hint" id="alertUnreadHint"></span>
+                </div>
+              </form>
+              <form id="alertCommandForm" class="command-row" novalidate>
+                <input type="text" id="alertCommandInput" placeholder="/status" maxlength="200" aria-label="Telegram bot command" spellcheck="false">
+                <button type="submit" class="btn btn-primary btn-small">Send command</button>
+              </form>
+              <div class="quick-cmds">
+                <button type="button" class="cmd-chip" data-command="/status">/status</button>
+                <button type="button" class="cmd-chip" data-command="/pause">/pause</button>
+                <button type="button" class="cmd-chip" data-command="/resume">/resume</button>
+                <button type="button" class="cmd-chip" data-command="/kill tenant">/kill tenant</button>
+                <button type="button" class="cmd-chip" data-command="/rearm all">/rearm all</button>
+                <button type="button" class="cmd-chip" data-command="/help">/help</button>
+              </div>
+              <div id="alertList" class="alert-list"></div>
+            </section>
+
+            <section class="card billing-card" aria-labelledby="billingTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="billingTitle">Billing (mock)</h2>
+                  <p class="card-desc">Plans, invoices and payment status are simulated locally — no payment provider and no real money. Paying an invoice while a referral is attributed credits 20% recurring commission.</p>
+                </div>
+                <span class="muted-tag" id="billingCurrent">—</span>
+              </div>
+              <div id="planList" class="plan-list"></div>
+              <div class="table-wrap" id="invoiceList"></div>
+            </section>
+          </div>
+
+          <aside class="stack-col">
+            <section class="card signing-card" aria-labelledby="signingTitle">
+              <div class="card-head">
+                <h2 id="signingTitle">Client-signed band changes</h2>
+                <span class="muted-tag">HMAC-SHA256</span>
+              </div>
+              <p class="card-desc">Live changes to <code>priceBandPct</code> and <code>bandAction</code> are rejected with HTTP 403 unless signed with the simulated client key. The dashboard signs them in-browser with WebCrypto; the server enforces single-use nonces. Every attempt is audited.</p>
+              <div class="kv-list" id="signingKv"></div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-soft btn-small" data-open-settings>Open Parameters</button>
+              </div>
+            </section>
+
+            <section class="card affiliate-card" aria-labelledby="affiliateTitle">
+              <div class="card-head">
+                <h2 id="affiliateTitle">Affiliate program</h2>
+                <span class="muted-tag">20% recurring</span>
+              </div>
+              <p class="card-desc">Mock attribution: when a referral code is attributed, every paid invoice credits a 20% commission to that partner.</p>
+              <div class="kv-list" id="affiliateSummary"></div>
+              <form id="affiliateForm" class="command-row" novalidate>
+                <input type="text" id="affiliateCode" placeholder="Referral code e.g. PARTNER-X" maxlength="24" spellcheck="false">
+                <button type="submit" class="btn btn-soft btn-small">Attribute</button>
+                <button type="button" class="btn btn-ghost btn-small" id="affiliateClearBtn">Clear</button>
+              </form>
+              <div id="affiliateCommissions" class="alert-list compact"></div>
+            </section>
+
+            <section class="card compliance-card" aria-labelledby="complianceTitle">
+              <div class="card-head">
+                <h2 id="complianceTitle">Compliance boundary</h2>
+                <span class="mini-badge ok">PATH A</span>
+              </div>
+              <ul class="compliance-list">
+                <li><b>No volume / wash module.</b> The bot cannot trade with itself; every own fill comes from simulated external taker flow.</li>
+                <li><b>Self-trade prevention always on.</b> Pre-trade checks reject any quote that would cross our own resting liquidity.</li>
+                <li><b>Chart cleanup is post-only gap-fill liquidity</b> inside empty external book bands, cancelled by the breaker and risk states.</li>
+                <li><b>TWAP children are passive post-only orders</b> capped as a share of external volume; no synthetic prints.</li>
+                <li><b>Exchange-KPI controller only tightens</b> spread or boosts depth within guardrails; the volume floor is never faked.</li>
+                <li><b>Simulated venue only.</b> No exchange adapters, wallets, withdrawals, KMS, database or third-party services.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </div><!-- /view-settings -->
+    </main>
+
+    <footer class="footer">
+      <span>Local simulation only — no exchange, real API keys, wallet or third-party connections.</span>
+      <span id="seedLabel">—</span>
+    </footer>
+  </div>
+
+  <dialog id="settingsDialog" class="dialog" aria-labelledby="settingsTitle">
+    <form id="settingsForm" novalidate>
+      <div class="dialog-head">
+        <div>
+          <h2 id="settingsTitle">Bot parameters</h2>
+          <p>Changes apply live. Risk guards stay outside the strategy and cannot be disabled from here.</p>
+        </div>
+        <button type="button" id="closeSettingsBtn" class="icon-btn" aria-label="Close parameters">✕</button>
+      </div>
+      <div class="dialog-body">
+        <fieldset>
+          <legend>Quoting</legend>
+          <div class="form-grid">
+            <label>Target spread (bps)<input type="number" name="targetSpreadBps" min="4" max="500" step="2" required></label>
+            <label>Ladder levels per side<input type="number" name="levels" min="2" max="8" step="1" required></label>
+            <label>Level spacing (bps)<input type="number" name="levelSpacingBps" min="5" max="100" step="1" required></label>
+            <label>Base order size (TST)<input type="number" name="orderSize" min="5" max="5000" step="5" required></label>
+            <label>Refresh interval (ms)<input type="number" name="refreshIntervalMs" min="200" max="5000" step="50" required></label>
+            <label>Inventory skew (%)<input type="number" name="skewStrengthPct" min="0" max="100" step="5" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Chart cleanup</legend>
+          <div class="form-grid">
+            <label class="check-label"><input type="checkbox" name="cleanupEnabled"><span>Enable gap-fill ladder</span></label>
+            <label>Cleanup range (bps from mid)<input type="number" name="cleanupRangeBps" min="40" max="800" step="10" required></label>
+            <label>Cleanup order size (TST)<input type="number" name="cleanupSize" min="5" max="5000" step="5" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Risk guards</legend>
+          <div class="form-grid">
+            <label>Price band (±%)<input type="number" name="priceBandPct" min="5" max="60" step="1" required></label>
+            <label>Breaker threshold (bps / 2s)<input type="number" name="volatilityThresholdBps" min="30" max="1000" step="10" required></label>
+            <label>Breaker action
+              <select name="breakerAction">
+                <option value="widen">Widen spreads</option>
+                <option value="pause">Pause quoting</option>
+              </select>
+            </label>
+            <label>Breaker cooldown (ms)<input type="number" name="breakerCooldownMs" min="500" max="20000" step="100" required></label>
+            <label>Widen multiplier (×)<input type="number" name="breakerWidenMult" min="1.2" max="6" step="0.1" required></label>
+            <label>Breaker size multiplier (×)<input type="number" name="breakerSizeMult" min="0.1" max="1" step="0.05" required></label>
+            <label>Max inventory deviation (pp)<input type="number" name="maxInventoryDeviationPct" min="5" max="45" step="1" required></label>
+            <label>Spread SLA (bps)<input type="number" name="spreadSlaBps" min="4" max="1000" step="1" required></label>
+          </div>
+        </fieldset>
+        <p class="form-note">Core invariants are fixed in this lite build: one pair (TST/USDT), 2 bps fee, 10k TST + 10k USDT starting inventory, 2s volatility window, 100ms ticks, session-anchored price band. Values outside the allowed ranges are clamped by the server; unchanged risk guards cannot be switched off.</p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelSettingsBtn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Apply parameters</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
