@@ -347,6 +347,13 @@ Navigation: **Overview**, **Market**, **Bots**, **Inventory**, **Reports**, **AP
 **Settings**. Market and Inventory jump to the matching sections of the Overview; Overview is
 the original live dashboard and keeps all its widgets, charts and IDs.
 
+**Look and feel** — a minimal light theme: Mint White page background (`#f1faf5`), white cards
+with hairline mint borders, and black (`#0a0f0c`) as the primary UI colour for active nav, primary
+buttons, the fair-value card, chart marks and focus rings. Up/positive is green (`#0e8f62`), down
+/negative red (`#d1435b`), warnings amber. All interface and numeric type is **Satoshi**
+(weights 400/500/700/900), bundled locally in `src/web/fonts/` and served by the app itself — no
+external font CDN or third-party request. The SVG charts in `charts.js` use the same light palette.
+
 **Overview** (and Market / Inventory anchors):
 
 - **Header** — pair and `SIMULATED` tag, connection dot, simulated clock, speed selector (1×, 2×,
@@ -357,8 +364,8 @@ the original live dashboard and keeps all its widgets, charts and IDs.
   MM buy/sell fill markers, and a hover crosshair with OHLC, volume and fills for that candle.
 - **Market conditions** — click a scenario card to inject it (Natural cancels an active shock),
   intensity slider, auto-stress switch, live progress bar.
-- **Book cleanup view** — top 10 levels per side with stacked bars for external (grey), MM base
-  (blue) and MM cleanup (amber, marked `C`) liquidity, plus cleanup state and gap counts.
+- **Book cleanup view** — top 10 levels per side with stacked bars for external (mint-grey), MM
+  base (black) and MM cleanup (amber, marked `C`) liquidity, plus cleanup state and gap counts.
 - **Fills & tape** — switch between `MM fills` (side, price, qty, base/cleanup tag, edge) and
   `All trades` (taker side, price, qty, counterparty).
 - **Portfolio** — total PnL, PnL %, sparkline, equity, realized/unrealized, fees, edge vs fair.
@@ -614,7 +621,8 @@ src/
     reports.js           weekly/monthly report builder + CSV + printable HTML renderers
   web/
     index.html           dashboard markup (Overview + V1 views)
-    styles.css           dark responsive terminal styling
+    styles.css           minimal Mint White + black responsive theme, Satoshi @font-face rules
+    fonts/               locally bundled Satoshi woff2 (400/500/700/900) — no external requests
     app.js               SSE client, overview rendering, interactions, signed settings dialog
     v1.js                V1 views: overlays, TWAP ticket/jobs, kill matrix, fault drills,
                          watchdog, reports + audit, API keys, templates, alerts, billing

@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="LadderLab — a lite, local market-making testnet: one simulated pair, chart cleanup, pump/dump/spike scenarios and real-time risk simulation.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f1faf5">
   <title>LadderLab · MM Testnet</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -15,11 +18,10 @@
       <a class="brand" href="/" aria-label="LadderLab dashboard">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 34 34" width="34" height="34">
-            <rect x="2" y="2" width="30" height="30" rx="8" fill="#0f1b2d" stroke="#243953"/>
-            <rect x="8" y="18" width="4" height="8" rx="1" fill="#2dd4a7"/>
-            <rect x="15" y="13" width="4" height="13" rx="1" fill="#57c7ff"/>
-            <rect x="22" y="8" width="4" height="18" rx="1" fill="#f5b955"/>
-            <line x1="7" y1="16" x2="27" y2="16" stroke="#3d5876" stroke-width="1"/>
+            <rect x="2" y="2" width="30" height="30" rx="9" fill="#0a0f0c"/>
+            <rect x="8" y="18" width="4" height="8" rx="1.5" fill="#8fe3c4"/>
+            <rect x="15" y="13" width="4" height="13" rx="1.5" fill="#ffffff"/>
+            <rect x="22" y="8" width="4" height="18" rx="1.5" fill="#ffffff"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -457,11 +459,11 @@
         <div class="report-grid">
           <section class="card">
             <div class="card-head"><h2>KPI &amp; SLA</h2><span class="muted-tag" id="reportCoverage">live session</span></div>
-            <div id="reportKpi"></div>
+            <div id="reportKpi" class="kv-list"></div>
           </section>
           <section class="card">
             <div class="card-head"><h2>PnL attribution</h2><span class="muted-tag">USDT</span></div>
-            <div id="reportPnl"></div>
+            <div id="reportPnl" class="kv-list"></div>
           </section>
           <section class="card report-wide">
             <div class="card-head"><h2>Depth ±1% / ±2% / ±5%</h2><span class="muted-tag">USDT · total vs own share</span></div>
@@ -469,11 +471,11 @@
           </section>
           <section class="card">
             <div class="card-head"><h2>Volume &amp; net flow</h2><span class="muted-tag">rolling 24h</span></div>
-            <div id="reportFlow"></div>
+            <div id="reportFlow" class="kv-list"></div>
           </section>
           <section class="card">
             <div class="card-head"><h2>Reference &amp; risk</h2><span class="muted-tag">single venue vs 3-source index</span></div>
-            <div id="reportRef"></div>
+            <div id="reportRef" class="kv-list"></div>
           </section>
           <section class="card report-wide">
             <div class="card-head"><h2>TWAP executions &amp; slippage</h2><span class="muted-tag">positive slippage = favourable for the client</span></div>

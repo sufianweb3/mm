@@ -1,4 +1,4 @@
-// Dependency-free SVG chart renderers for the LadderLab dashboard.
+﻿// Dependency-free SVG chart renderers for the LadderLab dashboard.
 
 const W = 1000;
 const H = 360;
@@ -8,15 +8,15 @@ const PRICE_TOP = 18;
 const PRICE_BOTTOM = 296;
 const VOL_TOP = 307;
 const VOL_BOTTOM = 337;
-const FONT_MONO = 'Cascadia Code, JetBrains Mono, Consolas, monospace';
-const FONT_SANS = 'Segoe UI Variable, Segoe UI, system-ui, sans-serif';
+const FONT_MONO = 'Satoshi, Segoe UI, system-ui, sans-serif';
+const FONT_SANS = 'Satoshi, Segoe UI, system-ui, sans-serif';
 
 const TONE_COLORS = {
-  up: '#2dd4a7',
-  down: '#ff607c',
-  violet: '#a78bfa',
-  danger: '#fb923c',
-  neutral: '#8ea1b8',
+  up: '#0e8f62',
+  down: '#d1435b',
+  violet: '#6c5ce0',
+  danger: '#c2571a',
+  neutral: '#0a0f0c',
 };
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -35,7 +35,7 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
   const candles = all.slice(-120);
   if (candles.length === 0) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#71859c" font-family="${FONT_SANS}" font-size="14">Waiting for market ticks…</text>`;
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#82948a" font-family="${FONT_SANS}" font-size="14">Waiting for market ticks…</text>`;
     svg.setAttribute('aria-label', 'Price chart waiting for ticks');
     return null;
   }
@@ -84,8 +84,8 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
   for (let i = 0; i < yTicks; i++) {
     const v = lo + ((hi - lo) * i) / (yTicks - 1);
     const y = yForPrice(v);
-    parts.push(`<line x1="${PLOT_L}" y1="${y.toFixed(2)}" x2="${PLOT_L + plotW}" y2="${y.toFixed(2)}" stroke="#1d2a3c" stroke-width="1"/>`);
-    parts.push(`<text x="${PLOT_L + plotW + 9}" y="${(y + 3.5).toFixed(2)}" fill="#7f93aa" font-family="${FONT_MONO}" font-size="10.5">${v.toFixed(4)}</text>`);
+    parts.push(`<line x1="${PLOT_L}" y1="${y.toFixed(2)}" x2="${PLOT_L + plotW}" y2="${y.toFixed(2)}" stroke="#e2efe8" stroke-width="1"/>`);
+    parts.push(`<text x="${PLOT_L + plotW + 9}" y="${(y + 3.5).toFixed(2)}" fill="#6d8076" font-family="${FONT_MONO}" font-size="10.5">${v.toFixed(4)}</text>`);
   }
 
   // Scenario shading (planned window faint, elapsed window stronger, current edge marked).
@@ -100,8 +100,8 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     const xNow = clamp(xForTime(rawNow), PLOT_L, PLOT_L + plotW);
     if (xEnd > xStart) {
       parts.push(`<g clip-path="url(#plotClip)">
-        <rect x="${xStart.toFixed(2)}" y="${PRICE_TOP}" width="${Math.max(0, xEnd - xStart).toFixed(2)}" height="${priceH}" fill="${color}" opacity="0.055"/>
-        <rect x="${xStart.toFixed(2)}" y="${PRICE_TOP}" width="${Math.max(0, xNow - xStart).toFixed(2)}" height="${priceH}" fill="${color}" opacity="0.085"/>
+        <rect x="${xStart.toFixed(2)}" y="${PRICE_TOP}" width="${Math.max(0, xEnd - xStart).toFixed(2)}" height="${priceH}" fill="${color}" opacity="0.07"/>
+        <rect x="${xStart.toFixed(2)}" y="${PRICE_TOP}" width="${Math.max(0, xNow - xStart).toFixed(2)}" height="${priceH}" fill="${color}" opacity="0.12"/>
       </g>`);
       if (xNow > PLOT_L && xNow < PLOT_L + plotW) {
         parts.push(`<line x1="${xNow.toFixed(2)}" y1="${PRICE_TOP}" x2="${xNow.toFixed(2)}" y2="${PRICE_BOTTOM}" stroke="${color}" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>`);
@@ -110,7 +110,7 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     const label = `${sc.name.toUpperCase()} · ${Math.round(sc.progress * 100)}%`;
     const labelX = clamp(xStart + 9, PLOT_L + 7, PLOT_L + plotW - 136);
     parts.push(`<g>
-      <rect x="${(labelX - 6).toFixed(2)}" y="${PRICE_TOP + 6}" width="${(label.length * 6.55 + 14).toFixed(2)}" height="19" rx="4" fill="#0b1320" opacity="0.82" stroke="${color}" stroke-opacity="0.35"/>
+      <rect x="${(labelX - 6).toFixed(2)}" y="${PRICE_TOP + 6}" width="${(label.length * 6.55 + 14).toFixed(2)}" height="19" rx="4" fill="#ffffff" opacity="0.94" stroke="${color}" stroke-opacity="0.45"/>
       <text x="${labelX.toFixed(2)}" y="${PRICE_TOP + 19.5}" fill="${color}" font-family="${FONT_SANS}" font-size="10" font-weight="700" letter-spacing="0.08em">${esc(label)}</text>
     </g>`);
   }
@@ -118,22 +118,22 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
   // Volume panel.
   const maxVol = Math.max(1e-9, ...candles.map((c) => c.notional || c.v || 0));
   const maxVolH = VOL_BOTTOM - VOL_TOP;
-  parts.push(`<line x1="${PLOT_L}" y1="${VOL_TOP - 8}" x2="${PLOT_L + plotW}" y2="${VOL_TOP - 8}" stroke="#172333" stroke-width="1"/>`);
-  parts.push(`<text x="${PLOT_L + 2}" y="${VOL_BOTTOM - maxVolH + 9}" fill="#51657c" font-family="${FONT_SANS}" font-size="9" letter-spacing="0.08em">VOLUME (USDT)</text>`);
+  parts.push(`<line x1="${PLOT_L}" y1="${VOL_TOP - 8}" x2="${PLOT_L + plotW}" y2="${VOL_TOP - 8}" stroke="#d5e7de" stroke-width="1"/>`);
+  parts.push(`<text x="${PLOT_L + 2}" y="${VOL_BOTTOM - maxVolH + 9}" fill="#82948a" font-family="${FONT_SANS}" font-size="9" font-weight="700" letter-spacing="0.08em">VOLUME (USDT)</text>`);
 
   // Time axis: ~6 evenly spaced candle labels.
   const stepIdx = Math.max(1, Math.floor((candles.length - 1) / 5));
   for (let i = 0; i < candles.length; i += stepIdx) {
     const x = xForTime(candles[i].t + interval / 2);
     if (x > PLOT_L + 20 && x < PLOT_L + plotW - 16) {
-      parts.push(`<line x1="${x.toFixed(2)}" y1="${PRICE_BOTTOM}" x2="${x.toFixed(2)}" y2="${PRICE_BOTTOM + 4}" stroke="#2a3a50" stroke-width="1"/>`);
-      parts.push(`<text x="${x.toFixed(2)}" y="${H - 8}" text-anchor="middle" fill="#667b93" font-family="${FONT_MONO}" font-size="10">${fmtTime(candles[i].t)}</text>`);
+      parts.push(`<line x1="${x.toFixed(2)}" y1="${PRICE_BOTTOM}" x2="${x.toFixed(2)}" y2="${PRICE_BOTTOM + 4}" stroke="#c6dbd0" stroke-width="1"/>`);
+      parts.push(`<text x="${x.toFixed(2)}" y="${H - 8}" text-anchor="middle" fill="#6d8076" font-family="${FONT_MONO}" font-size="10">${fmtTime(candles[i].t)}</text>`);
     }
   }
   if (candles.length > 1) {
     const lastX = xForTime(candles[candles.length - 1].t + interval / 2);
     if (Math.abs(lastX - xForTime(candles[Math.floor((candles.length - 1) / stepIdx) * stepIdx].t + interval / 2)) > 60 && lastX < PLOT_L + plotW - 12) {
-      parts.push(`<text x="${lastX.toFixed(2)}" y="${H - 8}" text-anchor="middle" fill="#667b93" font-family="${FONT_MONO}" font-size="10">${fmtTime(candles[candles.length - 1].t)}</text>`);
+      parts.push(`<text x="${lastX.toFixed(2)}" y="${H - 8}" text-anchor="middle" fill="#6d8076" font-family="${FONT_MONO}" font-size="10">${fmtTime(candles[candles.length - 1].t)}</text>`);
     }
   }
 
@@ -142,8 +142,8 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
   const slotW = plotW / slots;
   const bodyW = clamp(slotW * 0.62, 2.2, 11);
   const xs = [];
-  const upColor = '#2dd4a7';
-  const downColor = '#ff607c';
+  const upColor = '#0e8f62';
+  const downColor = '#d1435b';
 
   // Volume bars.
   for (let i = 0; i < candles.length; i++) {
@@ -153,12 +153,12 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     const vol = c.notional || c.v || 0;
     const vh = Math.max(1.2, (vol / maxVol) * maxVolH);
     const up = c.c >= c.o;
-    parts.push(`<rect x="${(x - bodyW / 2).toFixed(2)}" y="${(VOL_BOTTOM - vh).toFixed(2)}" width="${bodyW.toFixed(2)}" height="${vh.toFixed(2)}" rx="0.6" fill="${up ? upColor : downColor}" opacity="${vol > 0 ? 0.34 : 0.1}"/>`);
+    parts.push(`<rect x="${(x - bodyW / 2).toFixed(2)}" y="${(VOL_BOTTOM - vh).toFixed(2)}" width="${bodyW.toFixed(2)}" height="${vh.toFixed(2)}" rx="0.6" fill="${up ? upColor : downColor}" opacity="${vol > 0 ? 0.3 : 0.1}"/>`);
   }
 
   // Fair-value line (close of each bucket equals simulated fair value).
   const fairPts = candles.map((c, i) => `${xs[i].toFixed(2)},${yForPrice(c.c).toFixed(2)}`).join(' ');
-  parts.push(`<polyline points="${fairPts}" fill="none" stroke="#8fd3ff" stroke-width="1.15" opacity="0.62" clip-path="url(#plotClip)"/>`);
+  parts.push(`<polyline points="${fairPts}" fill="none" stroke="#0a0f0c" stroke-width="1.1" opacity="0.5" clip-path="url(#plotClip)"/>`);
 
   // Candles.
   parts.push('<g clip-path="url(#plotClip)">');
@@ -186,8 +186,8 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     parts.push(`<line x1="${PLOT_L}" y1="${yLast.toFixed(2)}" x2="${PLOT_L + plotW}" y2="${yLast.toFixed(2)}" stroke="${lastColor}" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>`);
     const tagY = clamp(yLast - 9, PRICE_TOP, PRICE_BOTTOM - 19);
     parts.push(`<g>
-      <rect x="${PLOT_L + plotW + 3}" y="${tagY.toFixed(2)}" width="58" height="19" rx="4" fill="${lastColor}"/>
-      <text x="${PLOT_L + plotW + 32}" y="${(tagY + 13.2).toFixed(2)}" text-anchor="middle" fill="#07121d" font-family="${FONT_MONO}" font-size="10.5" font-weight="700">${fair.toFixed(4)}</text>
+      <rect x="${PLOT_L + plotW + 3}" y="${tagY.toFixed(2)}" width="58" height="19" rx="5" fill="#0a0f0c"/>
+      <text x="${PLOT_L + plotW + 32}" y="${(tagY + 13.2).toFixed(2)}" text-anchor="middle" fill="#ffffff" font-family="${FONT_MONO}" font-size="10.5" font-weight="700">${fair.toFixed(4)}</text>
     </g>`);
   }
 
@@ -201,7 +201,7 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     const pts = buy
       ? `${x.toFixed(2)},${(y - 5.5).toFixed(2)} ${(x + 4.6).toFixed(2)},${(y + 3.8).toFixed(2)} ${(x - 4.6).toFixed(2)},${(y + 3.8).toFixed(2)}`
       : `${x.toFixed(2)},${(y + 5.5).toFixed(2)} ${(x + 4.6).toFixed(2)},${(y - 3.8).toFixed(2)} ${(x - 4.6).toFixed(2)},${(y - 3.8).toFixed(2)}`;
-    parts.push(`<polygon points="${pts}" fill="${color}" stroke="#07111d" stroke-width="1.1"/>`);
+    parts.push(`<polygon points="${pts}" fill="${color}" stroke="#ffffff" stroke-width="1.2"/>`);
   }
 
   // Crosshair for hovered candle.
@@ -211,9 +211,9 @@ export function renderPriceChart(svg, state, hoverIndex = null) {
     const x = xs[hoverIndex];
     const y = yForPrice(c.c);
     parts.push(`<g pointer-events="none">
-      <line x1="${x.toFixed(2)}" y1="${PRICE_TOP}" x2="${x.toFixed(2)}" y2="${VOL_BOTTOM}" stroke="#9fb3c8" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
-      <line x1="${PLOT_L}" y1="${y.toFixed(2)}" x2="${PLOT_L + plotW}" y2="${y.toFixed(2)}" stroke="#9fb3c8" stroke-width="1" stroke-dasharray="3 4" opacity="0.32"/>
-      <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3" fill="#f8fafc" stroke="#0b1320" stroke-width="1.2"/>
+      <line x1="${x.toFixed(2)}" y1="${PRICE_TOP}" x2="${x.toFixed(2)}" y2="${VOL_BOTTOM}" stroke="#0a0f0c" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/>
+      <line x1="${PLOT_L}" y1="${y.toFixed(2)}" x2="${PLOT_L + plotW}" y2="${y.toFixed(2)}" stroke="#0a0f0c" stroke-width="1" stroke-dasharray="3 4" opacity="0.22"/>
+      <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3" fill="#ffffff" stroke="#0a0f0c" stroke-width="1.4"/>
     </g>`);
   }
 
@@ -249,7 +249,7 @@ export function renderSparkline(svg, values) {
   const pad = 6;
   const vals = (values || []).filter((v) => Number.isFinite(v));
   if (vals.length === 0) {
-    svg.innerHTML = `<line x1="0" y1="${Hs / 2}" x2="${Ws}" y2="${Hs / 2}" stroke="#25364b" stroke-width="1" stroke-dasharray="3 4"/>`;
+    svg.innerHTML = `<line x1="0" y1="${Hs / 2}" x2="${Ws}" y2="${Hs / 2}" stroke="#c6dbd0" stroke-width="1" stroke-dasharray="3 4"/>`;
     return;
   }
   let lo = Math.min(...vals, 0);
@@ -262,14 +262,14 @@ export function renderSparkline(svg, values) {
   const yAt = (v) => pad + ((hi - v) / (hi - lo)) * (Hs - pad * 2);
   const pts = vals.map((v, i) => `${xAt(i).toFixed(2)},${yAt(v).toFixed(2)}`).join(' ');
   const last = vals[vals.length - 1];
-  const color = last >= 0 ? '#2dd4a7' : '#ff607c';
+  const color = last >= 0 ? '#0e8f62' : '#d1435b';
   const y0 = yAt(0);
   const area = `${xAt(0).toFixed(2)},${y0.toFixed(2)} ${pts} ${xAt(vals.length - 1).toFixed(2)},${y0.toFixed(2)}`;
   svg.setAttribute('viewBox', `0 0 ${Ws} ${Hs}`);
   svg.setAttribute('preserveAspectRatio', 'none');
   svg.innerHTML = `
-    <line x1="0" y1="${y0.toFixed(2)}" x2="${Ws}" y2="${y0.toFixed(2)}" stroke="#31445c" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/>
-    <polygon points="${area}" fill="${color}" opacity="0.10"/>
+    <line x1="0" y1="${y0.toFixed(2)}" x2="${Ws}" y2="${y0.toFixed(2)}" stroke="#c6dbd0" stroke-width="1" stroke-dasharray="3 4" opacity="0.95"/>
+    <polygon points="${area}" fill="${color}" opacity="0.09"/>
     <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     <circle cx="${xAt(vals.length - 1).toFixed(2)}" cy="${yAt(last).toFixed(2)}" r="2.2" fill="${color}"/>
   `;
