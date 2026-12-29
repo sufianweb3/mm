@@ -1,0 +1,7 @@
+[build]
+  command = "node scripts/build-public.mjs"
+  publish = "public"
+
+[build.environment]
+  # Netlify Server (Early Access) requires Node.js 24+ for build and runtime.
+  NODE_VERSION = "24"

@@ -12,10 +12,11 @@ import { TEMPLATES, getTemplate } from './shared/templates.js';
 import { Platform, BAND_GUARDED_KEYS } from './platform/platform.js';
 import { buildReport, reportToCsv, reportToHtml, REPORT_PERIODS } from './platform/reports.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const WEB_ROOT = path.resolve(__dirname, 'web');
-const SHARED_ROOT = path.resolve(__dirname, 'shared');
+// Not named __filename/__dirname: the Netlify Server bundle wrapper declares those identifiers.
+const moduleFile = fileURLToPath(import.meta.url);
+const moduleDir = path.dirname(moduleFile);
+const WEB_ROOT = path.resolve(moduleDir, 'web');
+const SHARED_ROOT = path.resolve(moduleDir, 'shared');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

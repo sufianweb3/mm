@@ -639,6 +639,35 @@ test/
                          band-signature verification, reports, templates
 ```
 
+## Deploy on Netlify
+
+The repo is wired for Netlify using two parts:
+
+- **Static dashboard** — `node scripts/build-public.mjs` (`npm run build`) assembles `src/web` and
+  the browser-imported `src/shared` modules into `public/`, which Netlify publishes from its CDN.
+- **API + SSE** — `netlify/server/index.mjs` is a Netlify Server (Early Access) entry that
+  exports the existing Node HTTP server without calling `listen()` and claims only `/api/*`.
+  The simulation, SSE stream, controls, reports and V1 platform services therefore run unchanged
+  on Netlify. Netlify Server needs Node.js 24+ (`netlify.toml` sets `NODE_VERSION = "24"`) and a
+  credit-based plan where Netlify Server is available.
+
+```powershell
+netlify dev              # run the Netlify setup locally (build + server + CDN emulation)
+netlify deploy --prod    # build public/ and deploy site + server
+```
+
+Deployment notes:
+
+- The local `node src/server.js` setup is unchanged and still has zero npm dependencies.
+- Set `SEED` as a Functions-scoped environment variable in Netlify for a reproducible live
+  session. State is in memory: an idle instance scales to zero, and the next request starts a
+  fresh session.
+- Netlify teams created recently default new projects to **Private**. To let anyone open the
+  dashboard, set **Project configuration → General → Visitor access → Project visibility** to
+  **Public** in the Netlify dashboard (visibility settings have no CLI/API).
+- Continuous deployment on push is not configured by `netlify deploy`: run `netlify init` in
+  your own terminal once to connect the GitHub repository and authorize the Netlify GitHub app.
+
 ## Tests
 
 `node --test` runs 54 tests with the built-in test runner:

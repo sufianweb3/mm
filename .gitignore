@@ -1,0 +1,9 @@
+# Local Netlify folder
+.netlify
+
+# Netlify build output (assembled from src/web + src/shared)
+public/
+
+# Local agent tooling installed by `netlify init`
+.agents/
+opencode.jsonc
