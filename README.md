@@ -30,7 +30,7 @@ node src/server.js
 ```
 
 ```powershell
-node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (59 tests)
+node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (60 tests)
 ```
 
 Options:
@@ -450,10 +450,11 @@ into the simulation so the bot reacts to live testnet market conditions.
 value, no withdrawals and no admin keys in the pool contract. All signers are throwaway
 testnet-only wallets stored in the git-ignored `.testnet/wallets.json` (or supplied through
 `TESTNET_*` environment variables); private keys are never sent to the browser, written to the
-audit log, or included in `src/testnet/deployments.*`. Without a local signer (for example on the
-hosted Netlify deployment unless you configure testnet-only keys there), the panel still shows
-live prices/reserves and deployment links but swaps return a clear "no signer on this server"
-error. The simulated venue and all V1 platform services remain local simulations; this panel is
+audit log, or included in `src/testnet/deployments.*`. Hosted/serverless runtimes never read local
+wallet files and the hosted server bundle does not include `.testnet/` — hosted swaps only work
+when testnet-only signer env vars are configured explicitly. Without a signer (for example on the
+hosted Netlify deployment with no signer env vars), the panel still shows live prices/reserves
+and deployment links but swaps return a clear "no signer on this server" error. The simulated venue and all V1 platform services remain local simulations; this panel is
 the only code path that sends real transactions.
 
 ### Deployments (public addresses only)
@@ -801,7 +802,7 @@ Deployment notes:
 
 ## Tests
 
-`node --test` runs 59 tests with the built-in test runner:
+`node --test` runs 60 tests with the built-in test runner:
 
 - **Engine** — price-time priority and partial fills, ledger/PnL reconciliation, scenario catalog
   sampling, base ladder and cleanup gap-mesh rules, widened state, inventory skew, balance
@@ -833,8 +834,9 @@ Deployment notes:
 - **Testnet** — EVM keccak selectors, address derivation, the official EIP-155 signing vector,
   ABI units/constructor args; Solana base58 round-trip, keypair generation, decimal parsing;
   public-only deployment descriptors and normalized index; engine real-feed override and
-  scenario lock; and `/api/testnet` plus `testnet-swap` / `testnet-sync` controls, audit events
-  and immediate price follow-through using an injected fake service (no network).
+  scenario lock; hosted signer isolation (local wallet files ignored, env keys still work); and
+  `/api/testnet` plus `testnet-swap` / `testnet-sync` controls, audit events and immediate price
+  follow-through using an injected fake service (no network).
 
 ## Limitations and non-goals
 

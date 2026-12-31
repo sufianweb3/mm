@@ -4,11 +4,11 @@ import { createApp } from '../src/app.js';
 import { Simulation } from '../src/engine/simulation.js';
 import {
   keccak256Hex, evmAddressFromPrivateKey, signLegacyTx, parseUnits, formatUnits,
-  encodeTokenConstructorArgs, functionSelector, encodeUint,
+  encodeTokenConstructorArgs, functionSelector, encodeUint, loadEvmSigner,
 } from '../src/testnet/evm.js';
 import { base58Encode, base58Decode } from '../src/testnet/base58.js';
 import {
-  generateSolanaKeypair, parseSolAmount, parseTokenAmount, TOKEN_MULTIPLIER, FEE_BPS,
+  generateSolanaKeypair, parseSolAmount, parseTokenAmount, TOKEN_MULTIPLIER, FEE_BPS, loadSolanaSigners,
 } from '../src/testnet/solana.js';
 import { TestnetService } from '../src/testnet/service.js';
 
@@ -49,6 +49,28 @@ test('testnet solana: base58 roundtrip, wallet generation and decimal parsing', 
   assert.equal(parseTokenAmount('1500'), 1500n * TOKEN_MULTIPLIER);
   assert.throws(() => parseSolAmount('abc'));
   assert.equal(FEE_BPS, 30);
+});
+
+test('testnet signers: hosted runtime never reads local wallet files, env keys still work', () => {
+  const keys = ['TESTNET_EVM_PRIVATE_KEY', 'TESTNET_SEPOLIA_PRIVATE_KEY', 'TESTNET_BSC_PRIVATE_KEY',
+    'TESTNET_SOLANA_SECRET_KEY', 'TESTNET_SOLANA_VAULT_SECRET_KEY', 'NETLIFY'];
+  const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  try {
+    for (const k of keys.slice(0, 5)) delete process.env[k];
+    process.env.NETLIFY = 'true';
+    assert.equal(loadEvmSigner('sepolia'), null);
+    assert.equal(loadEvmSigner('bsc'), null);
+    assert.equal(loadSolanaSigners(), null);
+    process.env.TESTNET_SEPOLIA_PRIVATE_KEY = '0x' + '11'.repeat(32);
+    const signer = loadEvmSigner('sepolia');
+    assert.equal(signer.source, 'env');
+    assert.match(signer.address, /^0x[0-9a-fA-F]{40}$/);
+  } finally {
+    for (const k of keys) {
+      if (saved[k] === undefined) delete process.env[k];
+      else process.env[k] = saved[k];
+    }
+  }
 });
 
 test('testnet service: deployment descriptors are public-only and normalized index starts at 1', () => {

@@ -49,11 +49,26 @@ function signEd25519(message, secretB58) {
 
 // ------------------------------------------------------------------ wallets / deployments
 
+// Local throwaway wallets are only read from a local checkout, never on hosted/serverless
+// deployments. Paths are assembled at runtime so the hosted server bundler never traces
+// `.testnet/*` into the deployed bundle.
+function isHostedRuntime() {
+  return Boolean(
+    process.env.NETLIFY || process.env.NETLIFY_SITE_ID || process.env.SITE_ID
+    || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT || process.env.VERCEL,
+  );
+}
+
+function localTestnetDir() {
+  return path.join(REPO_ROOT, ['.test', 'net'].join(''));
+}
+
 export function walletsFile() {
-  return path.join(REPO_ROOT, '.testnet', 'wallets.json');
+  return path.join(localTestnetDir(), ['wallet', 's.json'].join(''));
 }
 
 export function loadWallets() {
+  if (isHostedRuntime()) return {};
   try { return JSON.parse(fs.readFileSync(walletsFile(), 'utf8')); } catch { return {}; }
 }
 
@@ -418,7 +433,7 @@ export async function deploySolana(persistWallets = saveWallets) {
     '// Public testnet deployment addresses only (generated from deployments.json). No keys or secrets.\n'
     + '// Embedded as a module so the Netlify Server bundle always has it at runtime.\n'
     + 'export const DEPLOYMENTS = ' + JSON.stringify(deployments, null, 2) + ';\n');
-  fs.writeFileSync(path.join(REPO_ROOT, '.testnet', 'deployments.json'), text);
+  fs.writeFileSync(path.join(localTestnetDir(), ['deployment', 's.json'].join('')), text);
   return { deployment: record, skipped: false };
 }
 

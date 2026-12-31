@@ -286,6 +286,20 @@ export async function waitForReceipt(chainId, txHash, { timeoutMs = 120000, inte
 
 // ------------------------------------------------------------------ wallet / signer
 
+// Local throwaway wallets are only read from a local checkout, never on hosted/serverless
+// deployments (where keys must come from testnet-only env vars). The path is assembled at
+// runtime so the hosted server bundler never traces `.testnet/wallets.json` into the bundle.
+function isHostedRuntime() {
+  return Boolean(
+    process.env.NETLIFY || process.env.NETLIFY_SITE_ID || process.env.SITE_ID
+    || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT || process.env.VERCEL,
+  );
+}
+
+export function localWalletsFile() {
+  return path.join(REPO_ROOT, ['.test', 'net'].join(''), ['wallet', 's.json'].join(''));
+}
+
 export function loadEvmSigner(chainId = null) {
   const envKey = chainId === 'sepolia'
     ? (process.env.TESTNET_SEPOLIA_PRIVATE_KEY || process.env.TESTNET_EVM_PRIVATE_KEY)
@@ -294,7 +308,8 @@ export function loadEvmSigner(chainId = null) {
     const privateKey = envKey.trim().startsWith('0x') ? envKey.trim() : '0x' + envKey.trim();
     return { privateKey, address: evmAddressFromPrivateKey(privateKey), source: 'env' };
   }
-  const walletFile = path.join(REPO_ROOT, '.testnet', 'wallets.json');
+  if (isHostedRuntime()) return null;
+  const walletFile = localWalletsFile();
   if (fs.existsSync(walletFile)) {
     const data = JSON.parse(fs.readFileSync(walletFile, 'utf8'));
     if (data?.evm?.privateKey) {
