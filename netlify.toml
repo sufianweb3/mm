@@ -5,3 +5,7 @@
 [build.environment]
   # Netlify Server (Early Access) requires Node.js 24+ for build and runtime.
   NODE_VERSION = "24"
+
+[server]
+  # Never bundle local testnet-only wallets/tooling into the hosted server.
+  includedFiles = ["!.testnet/**"]
