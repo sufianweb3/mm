@@ -1,6 +1,7 @@
 // LadderLab V1 dashboard views: Bots, Reports, API keys, Settings + navigation.
 // Zero dependencies, no inline handlers; all dynamic content is escaped.
 import { signBandPatch, touchesBandKeys } from '/shared/bandSign.js';
+import { renderTestnet } from '/testnet.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -159,6 +160,7 @@ function setView(name) {
     p.hidden = p.dataset.viewPanel !== panel;
   }
   currentView = panel;
+  document.dispatchEvent(new CustomEvent('ladderlab:view', { detail: { view: panel } }));
   if (panel === 'reports') refreshAudit(true);
   if (name === 'market' || name === 'inventory') {
     const anchor = $(name === 'market' ? 'marketAnchor' : 'inventoryAnchor');
@@ -741,6 +743,7 @@ export function renderV1(state) {
   renderReports(state);
   renderKeys(state);
   renderSettings(state);
+  renderTestnet(state);
 }
 
 // ------------------------------------------------------------------ Event bindings

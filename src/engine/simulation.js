@@ -60,6 +60,7 @@ export class Simulation {
     this.sessionHigh = this.fair;
     this.sessionLow = this.fair;
     this.props = naturalProps();
+    this.realFeed = null; // when enabled, fair value follows a real testnet pool price (normalized index)
     this.auditLog = this._providedAudit || new AuditLog();
 
     this.book = new OrderBook();
@@ -194,6 +195,9 @@ export class Simulation {
   startScenario(name, { intensity = 1 } = {}) {
     const def = getScenario(name);
     if (!def) throw new Error(`Unknown scenario: ${name}`);
+    if (this.realFeed?.enabled) {
+      throw new Error('Real testnet feed is active — disable testnet sync before running simulated scenarios');
+    }
     if (def.id === 'natural') {
       this.cancelScenario();
       return;
@@ -247,7 +251,46 @@ export class Simulation {
     }
   }
 
+  /** Enable/update/disable the real testnet pool price feed. Price is normalized to the session index. */
+  setRealMarket(feed) {
+    const price = feed ? Number(feed.price) : NaN;
+    const enable = !!feed && feed.enabled !== false && Number.isFinite(price) && price > 0;
+    const was = !!this.realFeed?.enabled;
+    if (!enable) {
+      if (was) {
+        this.realFeed = { enabled: false };
+        this._log('system', 'info', 'Real testnet feed disabled — simulated fair value resumes');
+        this.forceExternalRebuild = true;
+        this.syncNow = true;
+      }
+      return;
+    }
+    this.realFeed = {
+      enabled: true,
+      chain: String(feed.chain || ''),
+      source: String(feed.source || 'testnet pool'),
+      price: price,
+      rawPrice: feed.rawPrice ?? null,
+      priceNativePerToken: feed.priceNativePerToken ?? null,
+      baselinePriceNative: feed.baselinePriceNative ?? null,
+      reserveToken: feed.reserveToken ?? null,
+      reserveNative: feed.reserveNative ?? null,
+      swaps: feed.swaps ?? null,
+      updatedAt: feed.updatedAt || new Date().toISOString(),
+    };
+    if (!was) {
+      this.scenario = null;
+      this.autoStress = false;
+      this.autoNextAt = null;
+      this.props = naturalProps();
+      this.forceExternalRebuild = true;
+      this.syncNow = true;
+      this._log('system', 'info', `Real testnet feed enabled: ${this.realFeed.chain} pool price → index ${price.toFixed(4)}`);
+    }
+  }
+
   _maybeAutoStress() {
+    if (this.realFeed?.enabled) return;
     if (!this.autoStress || this.scenario || this.autoNextAt === null) return;
     if (this.t < this.autoNextAt) return;
     const def = this.rng.pick(STRESS_SCENARIOS);
@@ -257,6 +300,19 @@ export class Simulation {
 
   _advanceFair(dtMs) {
     const dtSec = dtMs / 1000;
+
+    if (this.realFeed?.enabled && this.realFeed.price > 0) {
+      if (this.scenario) {
+        this.scenario = null;
+        this.forceExternalRebuild = true;
+        this.syncNow = true;
+      }
+      this.fair = roundTo(Math.max(0.01, this.realFeed.price), 6);
+      this.props = naturalProps();
+      this.sessionHigh = Math.max(this.sessionHigh, this.fair);
+      this.sessionLow = Math.min(this.sessionLow, this.fair);
+      return;
+    }
 
     if (this.scenario) {
       const sc = this.scenario;
@@ -1066,6 +1122,9 @@ export class Simulation {
       },
       audit: { count: this.auditLog.size, lastId: this.auditLog.entries.length ? this.auditLog.entries[this.auditLog.entries.length - 1].id : 0 },
       watchdog: runtime.watchdog || null,
+      realMarket: this.realFeed?.enabled
+        ? { ...this.realFeed, price: roundTo(this.realFeed.price, 6) }
+        : { enabled: false },
       session: {
         pair: PAIR.symbol, base: PAIR.base, quote: PAIR.quote,
         tickSize: PAIR.tickSize, priceDecimals: PAIR.priceDecimals, qtyDecimals: PAIR.qtyDecimals,

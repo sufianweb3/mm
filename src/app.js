@@ -11,6 +11,7 @@ import { SCENARIOS } from './shared/scenarios.js';
 import { TEMPLATES, getTemplate } from './shared/templates.js';
 import { Platform, BAND_GUARDED_KEYS } from './platform/platform.js';
 import { buildReport, reportToCsv, reportToHtml, REPORT_PERIODS } from './platform/reports.js';
+import { TestnetService } from './testnet/service.js';
 
 // Not named __filename/__dirname: the Netlify Server bundle wrapper declares those identifiers.
 const moduleFile = fileURLToPath(import.meta.url);
@@ -149,10 +150,11 @@ function createSim({ seed, config, audit = null, onEvent = null } = {}) {
  */
 export function createApp({
   sim: injectedSim = null, autoStart = true, tickMs = TICK_MS, broadcastMs = 200, seed,
-  platform: injectedPlatform = null,
+  platform: injectedPlatform = null, testnet: injectedTestnet = null,
 } = {}) {
   const platform = injectedPlatform || new Platform({ audit: injectedSim?.auditLog || new AuditLog() });
   const audit = platform.audit;
+  const testnet = injectedTestnet || new TestnetService({ audit });
   const onEngineEvent = (evt) => platform.handleEngineEvent(evt);
 
   function buildSim({ seed: s, config } = {}) {
@@ -189,6 +191,23 @@ export function createApp({
       triggeredReason: null,
       lastAction: null,
     },
+    // Real-testnet price bridge: polls the selected testnet pool and feeds its normalized price
+    // into the simulation fair value so the bot reacts to real testnet swaps.
+    testnetSync: {
+      enabled: false,
+      chain: null,
+      timer: null,
+      busy: false,
+      indexPrice: null,
+      rawPrice: null,
+      priceNativePerToken: null,
+      baselinePriceNative: null,
+      updatedAt: null,
+      lastPollAt: null,
+      lastError: null,
+      live: null,
+      polls: 0,
+    },
   };
 
   function watchdogView() {
@@ -208,11 +227,104 @@ export function createApp({
     };
   }
 
+  function testnetSyncView() {
+    const s = runtime.testnetSync;
+    return {
+      enabled: s.enabled, chain: s.chain, indexPrice: s.indexPrice, rawPrice: s.rawPrice,
+      priceNativePerToken: s.priceNativePerToken, baselinePriceNative: s.baselinePriceNative,
+      updatedAt: s.updatedAt, lastPollAt: s.lastPollAt, lastError: s.lastError,
+      polls: s.polls, live: s.live, intervalMs: 2000,
+    };
+  }
+
+  async function refreshTestnetSync() {
+    const s = runtime.testnetSync;
+    if (!s.enabled || !s.chain || s.busy) return false;
+    s.busy = true;
+    try {
+      const live = await testnet.readChainLive(s.chain, { force: true });
+      if (!s.enabled || !s.chain) return false;
+      const normalized = testnet.normalizedPrice(s.chain, live);
+      s.live = live;
+      s.indexPrice = normalized.price;
+      s.rawPrice = normalized.rawPrice;
+      s.priceNativePerToken = live.priceNativePerToken;
+      s.baselinePriceNative = normalized.baselinePriceNative;
+      s.updatedAt = new Date().toISOString();
+      s.lastPollAt = Date.now();
+      s.lastError = null;
+      s.polls++;
+      const dep = testnet.deployments().chains?.[s.chain];
+      sim.setRealMarket({
+        enabled: true, chain: s.chain, source: `${dep?.name || s.chain} pool ${dep?.pool?.address || dep?.pool?.vault || ''}`.trim(),
+        price: normalized.price, rawPrice: normalized.rawPrice, priceNativePerToken: live.priceNativePerToken,
+        baselinePriceNative: normalized.baselinePriceNative, reserveToken: live.reserveTokenUi,
+        reserveNative: live.reserveNativeUi, swaps: live.swaps, updatedAt: s.updatedAt,
+      });
+      return true;
+    } catch (err) {
+      s.lastError = err.message || String(err);
+      s.lastPollAt = Date.now();
+      return false;
+    } finally {
+      s.busy = false;
+    }
+  }
+
+  function stopTestnetTimer() {
+    const s = runtime.testnetSync;
+    if (s.timer) clearInterval(s.timer);
+    s.timer = null;
+  }
+
+  async function setTestnetSync({ enabled, chain } = {}) {
+    const s = runtime.testnetSync;
+    if (enabled) {
+      const nextChain = chain ? String(chain) : s.chain;
+      if (!nextChain) throw httpError(400, 'chain is required to enable testnet sync');
+      const dep = testnet.descriptor(nextChain);
+      if (!dep) throw httpError(400, `No deployment found for chain: ${nextChain}`);
+      if (!(Number(dep.initialPriceNative) > 0)) throw httpError(400, `No baseline pool price for ${nextChain}`);
+      const chainChanged = s.chain !== nextChain;
+      if (!s.enabled) {
+        s.enabled = true;
+        s.lastError = null;
+      }
+      s.chain = nextChain;
+      if (!s.timer || chainChanged) {
+        stopTestnetTimer();
+        s.timer = setInterval(() => { refreshTestnetSync().then((ok) => { if (ok) broadcast(); }); }, 2000);
+        if (typeof s.timer.unref === 'function') s.timer.unref();
+      }
+      await refreshTestnetSync();
+      if (s.lastError) throw httpError(502, `Could not read ${nextChain} pool: ${s.lastError}`);
+      audit.add({
+        t: sim.t, simTime: sim.t, actor: 'operator', action: 'testnet.sync.enable', target: nextChain,
+        after: { indexPrice: s.indexPrice, rawPrice: s.rawPrice, baselinePriceNative: s.baselinePriceNative },
+        detail: `Bot fair value now follows real ${dep.name} pool price`,
+      });
+      return testnetSyncView();
+    }
+    const was = s.enabled;
+    s.enabled = false;
+    stopTestnetTimer();
+    sim.setRealMarket(null);
+    s.indexPrice = null; s.rawPrice = null; s.priceNativePerToken = null; s.baselinePriceNative = null;
+    s.updatedAt = null; s.lastError = null; s.live = null;
+    if (was) {
+      audit.add({
+        t: sim.t, simTime: sim.t, actor: 'operator', action: 'testnet.sync.disable', target: s.chain || '',
+        detail: 'Real testnet feed disabled; simulated market resumed',
+      });
+    }
+    return testnetSyncView();
+  }
+
   function snapshot() {
     const base = sim.getSnapshot({
       speed: runtime.speed, running: runtime.running, watchdog: watchdogView(),
     });
-    return { ...base, platform: platform.snapshot() };
+    return { ...base, platform: platform.snapshot(), testnetSync: testnetSyncView() };
   }
 
   function broadcast() {
@@ -298,6 +410,7 @@ export function createApp({
     if (runtime.tickTimer) clearInterval(runtime.tickTimer);
     if (runtime.broadcastTimer) clearInterval(runtime.broadcastTimer);
     if (runtime.watchdogTimer) clearInterval(runtime.watchdogTimer);
+    stopTestnetTimer();
     runtime.tickTimer = null;
     runtime.broadcastTimer = null;
     runtime.watchdogTimer = null;
@@ -380,7 +493,12 @@ export function createApp({
       case 'scenario': {
         if (typeof body.name !== 'string') throw httpError(400, 'Scenario name is required');
         if (!SCENARIOS.some((s) => s.id === body.name)) throw httpError(400, `Unknown scenario: ${body.name}`);
-        sim.startScenario(body.name, { intensity: body.intensity });
+        try {
+          sim.startScenario(body.name, { intensity: body.intensity });
+        } catch (err) {
+          if (err.statusCode) throw err;
+          throw httpError(400, err.message);
+        }
         break;
       }
       case 'cancel-scenario': {
@@ -474,6 +592,18 @@ export function createApp({
         runtime.running = true;
         runtime.lastError = null;
         restoreWatchdog();
+        if (runtime.testnetSync.enabled && runtime.testnetSync.indexPrice) {
+          // Keep the real testnet feed attached across a simulation reset.
+          const ts = runtime.testnetSync;
+          const dep = testnet.deployments().chains?.[ts.chain];
+          sim.setRealMarket({
+            enabled: true, chain: ts.chain, source: `${dep?.name || ts.chain} pool ${dep?.pool?.address || dep?.pool?.vault || ''}`.trim(),
+            price: ts.indexPrice, rawPrice: ts.rawPrice, priceNativePerToken: ts.priceNativePerToken,
+            baselinePriceNative: ts.baselinePriceNative,
+            reserveToken: ts.live?.reserveTokenUi, reserveNative: ts.live?.reserveNativeUi,
+            swaps: ts.live?.swaps, updatedAt: ts.updatedAt,
+          });
+        }
         result.seed = sim.seed;
         break;
       }
@@ -540,6 +670,32 @@ export function createApp({
         result.affiliate = platform.affiliateSet(body.code, { simTime: sim.t, actor });
         break;
       }
+      case 'testnet-swap': {
+        try {
+          result.swap = await testnet.swap({
+            chain: body.chain, direction: body.direction, amount: body.amount, actor,
+          });
+        } catch (err) {
+          if (err.statusCode) throw err;
+          throw httpError(400, err.message || String(err));
+        }
+        // If the bot is following this chain, pull the new pool price immediately.
+        if (runtime.testnetSync.enabled && runtime.testnetSync.chain === body.chain) {
+          await refreshTestnetSync();
+        }
+        break;
+      }
+      case 'testnet-sync': {
+        try {
+          result.testnetSync = await setTestnetSync({
+            enabled: body.enabled !== false, chain: body.chain,
+          });
+        } catch (err) {
+          if (err.statusCode) throw err;
+          throw httpError(400, err.message || String(err));
+        }
+        break;
+      }
       default:
         throw httpError(400, `Unknown action: ${String(action)}`);
     }
@@ -581,6 +737,10 @@ export function createApp({
             note: 'Simulated client-held key for the local lab only.',
           },
         });
+      }
+      if (req.method === 'GET' && pathname === '/api/testnet') {
+        const state = await testnet.getState();
+        return sendJson(res, 200, { ...state, sync: testnetSyncView() });
       }
       if (req.method === 'GET' && pathname === '/api/audit') {
         const limitRaw = Number(url.searchParams.get('limit') || 100);

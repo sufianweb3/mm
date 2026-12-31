@@ -41,6 +41,7 @@
         <button type="button" class="nav-btn" data-view="market">Market</button>
         <button type="button" class="nav-btn" data-view="bots">Bots</button>
         <button type="button" class="nav-btn" data-view="inventory">Inventory</button>
+        <button type="button" class="nav-btn" data-view="testnet">Testnet</button>
         <button type="button" class="nav-btn" data-view="reports">Reports</button>
         <button type="button" class="nav-btn" data-view="keys">API keys <span class="nav-badge" id="navKeyBadge" hidden>0</span></button>
         <button type="button" class="nav-btn" data-view="settings">Settings <span class="nav-badge" id="navAlertBadge" hidden>0</span></button>
@@ -442,6 +443,67 @@
         </section>
       </div><!-- /view-bots -->
 
+      <!-- ============================================================ Testnet (opt-in real testnet extension) -->
+      <div id="view-testnet" class="view" data-view-panel="testnet" hidden>
+        <div class="view-head">
+          <div>
+            <h1>Testnet market conditions</h1>
+            <p>Real testnet pools on Ethereum Sepolia, BNB Smart Chain Testnet and Solana devnet. Send real buy / sell swaps to move the pool price, then let the bot follow that price. Testnet assets only — nothing here has real value and no mainnet keys are used.</p>
+          </div>
+          <div class="view-head-actions">
+            <span id="tnSyncChip" class="kpi-chip amber">BOT FEED — OFF</span>
+            <button type="button" class="btn btn-soft btn-small" id="tnRefreshBtn">Refresh pools</button>
+          </div>
+        </div>
+
+        <section class="card tn-sync-card" aria-labelledby="tnSyncTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="tnSyncTitle">Bot real-price bridge</h2>
+              <p class="card-desc">Pick a pool and the bot's fair value follows it: index 1.0000 = the pool's initial price, so a pump or dump from a real swap shows up as a price move in LadderLab. While the bridge is active, simulated scenarios and auto-stress pause.</p>
+            </div>
+            <span class="mini-badge off" id="tnSyncBadge">OFF</span>
+          </div>
+          <div class="tn-sync-row">
+            <label class="tn-field">Pool to follow
+              <select id="tnSyncChain">
+                <option value="sepolia">Ethereum Sepolia · LLT/ETH</option>
+                <option value="bsc">BNB Smart Chain Testnet · LLT/tBNB</option>
+                <option value="solana">Solana Devnet · LLT/SOL</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-primary btn-small" id="tnSyncToggle">Follow this pool</button>
+            <div class="tn-sync-readout" id="tnSyncReadout">Bridge off — the bot follows the simulated market.</div>
+          </div>
+          <div class="kv-list" id="tnSyncKv"></div>
+        </section>
+
+        <div id="tnChainGrid" class="tn-chain-grid"><!-- chain cards rendered by testnet.js --></div>
+
+        <div class="v1-two-col">
+          <section class="card tn-history-card" aria-labelledby="tnHistoryTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="tnHistoryTitle">Testnet swap history</h2>
+                <p class="card-desc">Real transactions sent from this server session. Newest first; every row links to the block explorer.</p>
+              </div>
+              <span class="muted-tag" id="tnHistoryCount">0 swaps</span>
+            </div>
+            <div id="tnHistory" class="tn-history"></div>
+          </section>
+          <section class="card tn-setup-card" aria-labelledby="tnSetupTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="tnSetupTitle">Deployments &amp; safety</h2>
+                <p class="card-desc">Public addresses only in <code>src/testnet/deployments.json</code>. Signing keys live only in the git-ignored <code>.testnet/wallets.json</code> or server env vars, and are never sent to the browser.</p>
+              </div>
+            </div>
+            <div id="tnDeployments" class="tn-deployments"></div>
+            <p class="form-hint" id="tnNote">Testnet only. Tokens and pools have no real value.</p>
+          </section>
+        </div>
+      </div><!-- /view-testnet -->
+
       <!-- ============================================================ Reports -->
       <div id="view-reports" class="view" data-view-panel="reports" hidden>
         <div class="view-head">
@@ -679,7 +741,7 @@
                 <li><b>Chart cleanup is post-only gap-fill liquidity</b> inside empty external book bands, cancelled by the breaker and risk states.</li>
                 <li><b>TWAP children are passive post-only orders</b> capped as a share of external volume; no synthetic prints.</li>
                 <li><b>Exchange-KPI controller only tightens</b> spread or boosts depth within guardrails; the volume floor is never faked.</li>
-                <li><b>Simulated venue only.</b> No exchange adapters, wallets, withdrawals, KMS, database or third-party services.</li>
+                <li><b>Simulated venue by default.</b> The bot's trades, portfolio and reports stay simulated — no real exchange adapter, no mainnet keys, no withdrawals. The separate opt-in <b>Testnet</b> panel is the only place that sends real transactions, and only on public testnets with throwaway testnet wallets.</li>
               </ul>
             </section>
           </aside>
@@ -688,7 +750,7 @@
     </main>
 
     <footer class="footer">
-      <span>Local simulation only — no exchange, real API keys, wallet or third-party connections.</span>
+      <span>Simulated MM venue — no real exchange or mainnet funds. The opt-in Testnet panel uses public testnets only.</span>
       <span id="seedLabel">—</span>
     </footer>
   </div>

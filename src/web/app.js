@@ -1,6 +1,7 @@
 import { SCENARIOS } from '/shared/scenarios.js';
 import { renderPriceChart, renderSparkline } from '/charts.js';
 import { initV1, renderV1, signPatch } from '/v1.js';
+import { initTestnet } from '/testnet.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -784,6 +785,7 @@ function bindEvents() {
 
 buildScenarioGrid();
 initV1({ sendControl, showToast, openSettings });
+initTestnet({ sendControl, showToast });
 bindEvents();
 connectStream();
 refreshState();

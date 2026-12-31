@@ -5,15 +5,20 @@ market conditions. It runs **one pair (`TST/USDT`) on a simulated venue**, with 
 dashboard, real-time pump/dump/spike scenarios, risk guards, a post-only "chart cleanup"
 ladder and the full compliant V1 feature set (strategy overlays, four-scope kill switch,
 watchdog, audit trail, simulated API-key vault, simulated Telegram outbox, reports, templates
-and mock billing).
+and mock billing). An optional **Testnet** view adds real market conditions: it sends real
+swaps against test token pools on Ethereum Sepolia, BNB Smart Chain Testnet and Solana devnet,
+and can make the bot's fair value follow the real pool price.
 
 - **Zero npm dependencies.** Node.js ESM, built-in HTTP/SSE server, vanilla JS/SVG dashboard.
-- **No real exchange adapters, real API keys, wallets, databases, bots or third-party
-  connections.** The only network surface is a local web server bound to `127.0.0.1` by default.
-  Everything that looks like an integration (venue rules, index feed, KMS, Telegram, billing)
-  is a local simulation inside the same Node process.
+- **Simulated venue by default; real testnets are opt-in.** The bot's orders, fills, PnL,
+  API keys, alerts, billing and reports are simulated inside the same Node process — no real
+  exchange adapter, mainnet keys, withdrawals, KMS, database or third-party services. The only
+  real-network surface is the separate **Testnet** panel: real transactions on public testnets
+  only, signed by throwaway testnet-only wallets, using public testnet RPCs. See
+  [Real testnet market conditions (opt-in)](#real-testnet-market-conditions-opt-in).
 - **No fake volume.** The bot never trades with itself (`selfTradePolicy: 'PREVENT'`); see
-  [Chart cleanup](#chart-cleanup) and [TWAP / VWAP execution](#twap--vwap-execution).
+  [Chart cleanup](#chart-cleanup) and [TWAP / VWAP execution](#twap--vwap-execution). Testnet
+  swaps are operator-triggered actions on an external test pool, not bot volume.
 
 ## Quick start
 
@@ -25,7 +30,7 @@ node src/server.js
 ```
 
 ```powershell
-node --test          # engine + V1 + platform + HTTP/SSE tests (54 tests)
+node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (59 tests)
 ```
 
 Options:
@@ -35,6 +40,7 @@ Options:
 | `PORT` | `4173` | Local dashboard/API port |
 | `HOST` | `127.0.0.1` | Bind address (keep it on loopback for a lab) |
 | `SEED` | random | Optional non-negative seed for a reproducible first session |
+| `TESTNET_*` / RPC vars | unset | Optional testnet-only signer keys / RPC overrides for the Testnet panel (see [Real testnet market conditions](#real-testnet-market-conditions-opt-in)) |
 
 `npm start` / `npm test` work too if your npm scripts are enabled; `node src/server.js` needs no
 package-manager setup. Without `SEED` the server picks a random seed per process. Press **Reset**
@@ -57,6 +63,7 @@ $env:SEED = 42; node src/server.js    # reproducible session
 | Dashboard | Overview (existing charts, scenarios, book view, fills, portfolio, bot/guards, inventory, event log), Market view, Bots & automation (overlays, TWAP ticket, kill matrix, fault drills, watchdog), Inventory, Reports (weekly/monthly CSV + printable HTML, audit log), API keys, Settings (templates, alert routing, billing/affiliate, band-change signing) |
 | KPIs | Quote uptime, spread SLA uptime, depth within ±1% / ±2% / ±5% (total and own share), 24h volume + own share, Exchange-KPI status (`green`/`amber`/`red`), cross-venue parity-style deviation, spread, fills, net flow |
 | Platform (simulated) | Trade-only IP-whitelisted API key onboarding with envelope-encrypted secret vault (local simulated KMS), simulated Telegram outbox + bot commands + digest + routing, setup wizard templates, mock billing plans/invoices + 20% recurring affiliate attribution, append-only audit log |
+| Testnet (opt-in, real) | Real `LLT` test token + constant-product pool on Ethereum Sepolia, BNB Smart Chain Testnet and Solana devnet; live reserves/price, real buy/sell swaps with explorer links, swap history, and a bot real-price bridge (`testnet-swap`, `testnet-sync`, `GET /api/testnet`) |
 
 ### Scenarios
 
@@ -97,7 +104,10 @@ arming and then every 14–24 s after each scenario ends.
 ## V1 capabilities
 
 V1 extends the base lab with the remaining features from the blueprint. Everything below runs
-inside the same local simulation — there are no external connections and no real money.
+inside the same local simulation — there are no external connections and no real money. The one
+real-network exception is the opt-in **Testnet** panel described under
+[Real testnet market conditions (opt-in)](#real-testnet-market-conditions-opt-in): it only talks
+to public testnets with throwaway testnet wallets, while the simulated venue remains the default.
 
 ### Strategy overlays
 
@@ -343,9 +353,11 @@ through the parameters API/dialog, but the guard logic itself is engine-owned.
 
 ## Dashboard
 
-Navigation: **Overview**, **Market**, **Bots**, **Inventory**, **Reports**, **API keys**,
-**Settings**. Market and Inventory jump to the matching sections of the Overview; Overview is
-the original live dashboard and keeps all its widgets, charts and IDs.
+Navigation: **Overview**, **Market**, **Bots**, **Inventory**, **Testnet**, **Reports**,
+**API keys**, **Settings**. Market and Inventory jump to the matching sections of the Overview;
+Overview is the original live dashboard and keeps all its widgets, charts and IDs. **Testnet** is
+the separate opt-in panel for real public-testnet pools and the bot real-price bridge (see
+[Real testnet market conditions](#real-testnet-market-conditions-opt-in)).
 
 **Look and feel** — a soft white / ink theme over a cool studio-grey gradient: a frosted
 lavender-white shell, large-radius white cards with soft layered shadows, a pale blue-lavender
@@ -427,6 +439,83 @@ PnL in a trending scenario is dominated by inventory mark-to-market. For example
 the bot long TST, so total PnL rises mainly from the mark, while realized PnL and edge vs fair
 show the much smaller spread capture.
 
+## Real testnet market conditions (opt-in)
+
+The **Testnet** view is a separate, opt-in extension on top of the simulated lab. It deploys a
+throwaway test token (`LLT`, "LadderLab Test Token") and a simple constant-product pool on three
+public testnets, executes real buy/sell swaps from the browser, and can feed the real pool price
+into the simulation so the bot reacts to live testnet market conditions.
+
+**Safety boundary.** Only public testnets are used — there are no mainnet endpoints, no real
+value, no withdrawals and no admin keys in the pool contract. All signers are throwaway
+testnet-only wallets stored in the git-ignored `.testnet/wallets.json` (or supplied through
+`TESTNET_*` environment variables); private keys are never sent to the browser, written to the
+audit log, or included in `src/testnet/deployments.*`. Without a local signer (for example on the
+hosted Netlify deployment unless you configure testnet-only keys there), the panel still shows
+live prices/reserves and deployment links but swaps return a clear "no signer on this server"
+error. The simulated venue and all V1 platform services remain local simulations; this panel is
+the only code path that sends real transactions.
+
+### Deployments (public addresses only)
+
+| Chain | Native | Token `LLT` | Pool / vault | Initial liquidity | Setup transactions |
+| --- | --- | --- | --- | --- | --- |
+| Ethereum Sepolia (11155111) | ETH | `0x7ebb891a96717c66a6aae61986726a7204eab3e6` | MiniPool `0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1` | 20,000 LLT / 0.01 ETH | deploy token, pool, approve, add liquidity |
+| BNB Smart Chain Testnet (97) | tBNB | `0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1` | MiniPool `0x1b6679a51229dd1e8971507df584be9d2afc4105` | 20,000 LLT / 0.0002 tBNB | deploy token, pool, approve, add liquidity |
+| Solana Devnet | SOL | Mint `GUKwhppytCZGNkgcn36kgfc6CX7XiRPjuUaicqM5PnxC` (6 decimals) | Vault `HFqoDnTEvYQudftjBfGERuP2QtdudgrH9QCuHcB62SQT` | 20,000 LLT / 0.0196704 SOL | create mint, token accounts, mint supply, fund vault |
+
+Full addresses, token accounts and transaction hashes live in `src/testnet/deployments.json` (and
+the embedded module `src/testnet/deployments.js`, which keeps hosted server bundles working
+without filesystem reads). Both files contain public data only.
+
+- **EVM contracts** — `contracts/TestToken.sol` is a minimal fixed-supply ERC-20-style token;
+  `contracts/MiniPool.sol` is an `x*y=k` pool with a 30 bps fee, no owner/admin functions and
+  `swapNativeForToken` / `swapTokenForNative` entry points. They were compiled once with a
+  temporary `solc@0.8.24` under `.testnet/solc` and the ABI + bytecode are embedded in
+  `src/testnet/evm/artifacts.js`; nothing is fetched at runtime.
+- **Zero-dependency clients** — `src/testnet/evm.js` implements keccak-256, secp256k1 signing
+  (RFC 6979), RLP + legacy EIP-155 transaction encoding, ABI encode/decode, RPC failover and
+  receipt waiting. `src/testnet/solana.js` implements ed25519 signing, base58, legacy Solana
+  transaction compilation, SPL Token instructions and a scripted liquidity vault (atomic
+  SOL↔LLT instruction sets signed by the main and vault keypairs) — no custom on-chain program
+  is deployed.
+- **Testnet-only signer config** — `.testnet/wallets.json` is generated by
+  `node scripts/testnet/generate-wallets.mjs` and ignored by git. Overrides:
+  `TESTNET_EVM_PRIVATE_KEY` (shared EVM key), `TESTNET_SEPOLIA_PRIVATE_KEY`,
+  `TESTNET_BSC_PRIVATE_KEY`, `TESTNET_SOLANA_SECRET_KEY`, `TESTNET_SOLANA_VAULT_SECRET_KEY`,
+  and RPC overrides `SEPOLIA_RPC_URL`, `BSC_TESTNET_RPC_URL`, `SOLANA_RPC_URL`. Fund the printed
+  testnet addresses from the public Sepolia, BSC and Solana faucets. BSC transactions force the
+  0.1 gwei testnet gas-price floor.
+- **Deploy scripts** — `node scripts/testnet/deploy-evm.mjs` and
+  `node scripts/testnet/deploy-solana.mjs` deploy the token + pool and add initial liquidity;
+  both are idempotent/resumable and rewrite `src/testnet/deployments.json`, `deployments.js` and
+  `.testnet/deployments.json`.
+
+### Testnet panel
+
+Open the **Testnet** nav item. For each chain the card shows live reserves, the native price per
+LLT, the normalized index price, explorer links for the token/pool and setup transactions, an
+impact preview, quick-size chips, and a buy/sell swap form. `GET /api/testnet` returns the
+deployment descriptors plus live reads, swap history (last 60 swaps) and the current sync state.
+
+- **Swaps** — `POST /api/control { action: 'testnet-swap', chain, direction, amount }` executes a
+  real testnet buy (native in → LLT out) or sell (LLT in → native out) against the pool, waits
+  for the receipt, and returns the tx hash, explorer link, amounts and refreshed pool state.
+  Public testnet RPCs can lag a few seconds, so the service polls the pool up to 6 × 1.2 s until
+  the trade is reflected; Solana devnet reads are batched and retried on rate limits. Swaps are
+  audited as `testnet.swap`. Operator-triggered testnet swaps are an external-market test tool,
+  not bot volume.
+- **Real-price bridge** — `POST /api/control { action: 'testnet-sync', enabled: true, chain }`
+  starts polling the chosen pool every 2 s. Its price is normalized to an index:
+  `index = priceNativePerToken / initialPriceNative`, so 1.0000 is the initial pool price. While
+  enabled, `Simulation.setRealMarket()` overrides the simulated fair value with this index every
+  tick, pauses simulated scenarios and auto-stress, and surfaces the feed in
+  `snapshot.realMarket` and `snapshot.testnetSync`; the UI shows a `FOLLOWING` badge, live
+  readout and highlights the followed chain. A swap on the followed chain refreshes the feed
+  immediately. Disabling resumes the normal simulated market; an active feed is re-attached
+  across **Reset**. Enable/disable actions are audited as `testnet.sync.enable` /
+  `testnet.sync.disable`.
+
 ## HTTP API
 
 The server exposes a small JSON API plus SSE. All responses are JSON except static files and the
@@ -438,6 +527,7 @@ every response.
 | `GET /` | Dashboard (`src/web/index.html`) |
 | `GET /api/health` | `{ ok, running, speed, simTimeMs, clients, lastError, watchdog: { triggered, fault, ageMs, beats } }` |
 | `GET /api/state` | Full snapshot (see below) |
+| `GET /api/testnet` | Testnet extension state: deployment descriptors, live reserves/price/index per chain, `sync` bridge state and swap `history` (testnet only, no secrets) |
 | `GET /api/meta` | Pair, scenario catalog, editable config keys, defaults, speeds, `templates`, `twapDefaults`, `killScopes`, `bandAuth` (simulated client signing key + message format) |
 | `GET /api/audit` | Append-only audit log, newest first: `?limit=` (1–500, default 100) and `?type=` / `?action=` prefix filter → `{ ok, total, entries, filter, actor }` |
 | `GET /api/reports/weekly.csv`, `monthly.csv` | Weekly / monthly report as CSV attachment (`text/csv`) |
@@ -484,6 +574,14 @@ V1 actions:
 | `billing-set-plan` | `planId` ∈ `self-serve`, `managed-starter`, `managed-growth` | Switch mock plan and issue a mock invoice |
 | `billing-pay` | `invoiceId` | Mark a mock invoice paid and credit 20% affiliate commission if attributed |
 | `affiliate-set` | `code` (3–24 chars `A–Z`, `0–9`, `-`; normalised to upper case; empty clears) | Attribute the tenant to a partner code for 20% recurring commission |
+
+Opt-in testnet actions (real transactions on public testnets only; see
+[Real testnet market conditions](#real-testnet-market-conditions-opt-in)):
+
+| `action` | Body fields | Effect |
+| --- | --- | --- |
+| `testnet-swap` | `chain` ∈ `sepolia`, `bsc`, `solana`; `direction` ∈ `buy`, `sell`; `amount` (native for buy, LLT for sell), optional `actor` | Execute a real testnet swap; returns `swap` (tx hash, explorer link, amounts, refreshed `live` or `liveError`); invalid input, missing signer or RPC failure returns `400`; audited as `testnet.swap` |
+| `testnet-sync` | `enabled` boolean (default `true`), `chain` required to enable | Enable/disable the bot real-price bridge; returns `testnetSync`; `502` if the pool cannot be read; audited as `testnet.sync.enable` / `testnet.sync.disable` |
 
 ```js
 // From the browser console on the dashboard origin, or any local HTTP client:
@@ -561,6 +659,11 @@ signatures write `config.band.signed` (actor `client`) with the signed values an
               buyDailyUsedQuote, sellDailyUsedQuote },
   audit:    { count, lastId },
   watchdog: { enabled, timeoutMs, ageMs, beats, fault, triggered, triggeredAt, triggeredReason, lastAction, host },
+  realMarket: { enabled, chain?, source?, price, rawPrice, priceNativePerToken, baselinePriceNative,
+                reserveToken, reserveNative, swaps, updatedAt },                   // real testnet feed (or { enabled: false })
+  testnetSync: { enabled, chain, indexPrice, rawPrice, priceNativePerToken, baselinePriceNative,
+                 updatedAt, lastPollAt, lastError, polls, live, intervalMs },       // bridge poll state
+
   platform: { keys: [/* prefix-only views */], keysSummary, egressIps, alerts, alertCount, unreadAlerts,
               settings: { telegramLinked, chatId, routing }, billing: { tenant, planId, invoices }, affiliate },
   portfolio:{ base, quote, baseValue, equity, initialEquity, totalPnl, totalPnlPct, realizedPnl, unrealizedPnl,
@@ -623,15 +726,31 @@ src/
     platform.js          key lifecycle, alert outbox + commands + digest, mock billing + affiliate,
                          band-change signature verification
     reports.js           weekly/monthly report builder + CSV + printable HTML renderers
+  testnet/
+    service.js           TestnetService: live reads, normalized index, real buy/sell swaps, history, audit
+    evm.js               zero-dep keccak/secp256k1/RLP/EIP-155 signer, ABI codec, RPC failover, receipt wait
+    solana.js            zero-dep ed25519/base58, legacy tx compiler, SPL instructions, devnet vault swaps
+    base58.js            base58 encode/decode for Solana
+    evm/artifacts.js     compiled TestToken + MiniPool ABI/bytecode (no runtime compiler)
+    deployments.json     public testnet addresses + setup tx hashes only (no keys)
+    deployments.js       same public data embedded as an ESM module for hosted bundles
   web/
-    index.html           dashboard markup (Overview + V1 views)
+    index.html           dashboard markup (Overview + V1 views + opt-in Testnet view)
     styles.css           soft white / ink responsive theme (frosted shell, pill nav, motion tokens), Satoshi @font-face rules
     fonts/               locally bundled Satoshi woff2 (400/500/700/900) — no external requests
     app.js               SSE client, overview rendering, interactions, signed settings dialog
     v1.js                V1 views: overlays, TWAP ticket/jobs, kill matrix, fault drills,
                          watchdog, reports + audit, API keys, templates, alerts, billing
+    testnet.js           Testnet panel: live chain cards, swap forms/history, deployment links, sync bridge
     charts.js            dependency-free SVG candlestick chart and sparkline
     favicon.svg
+contracts/
+  TestToken.sol          minimal fixed-supply 18-decimal test token (compiled once to evm/artifacts.js)
+  MiniPool.sol           x*y=k token/native pool, 30 bps fee, no admin keys
+scripts/testnet/
+  generate-wallets.mjs   generate throwaway testnet-only EVM + Solana wallets into .testnet/ (git-ignored)
+  deploy-evm.mjs         idempotent Sepolia / BSC Testnet token + pool deploy and liquidity
+  deploy-solana.mjs      idempotent devnet mint + vault deploy and liquidity
 test/
   engine.test.js         order book, portfolio, strategy, risk and scenario invariants
   engine-v1.test.js      V1 engine: risk/band actions, kill scopes, audit, depth shaper, reference
@@ -641,6 +760,9 @@ test/
                          feed faults, watchdog, keys, alerts, billing, affiliate
   platform.test.js       vault, key lifecycle, alerts/commands/digest, billing/affiliate,
                          band-signature verification, reports, templates
+  testnet.test.js        EVM EIP-155 signing vector/ABI units, Solana base58/wallet/parsing,
+                         public-only deployment descriptors + normalized index, real-feed engine
+                         hook, and `/api/testnet` + swap/sync controls with an injected fake service
 ```
 
 ## Deploy on Netlify
@@ -663,6 +785,11 @@ netlify deploy --prod    # build public/ and deploy site + server
 Deployment notes:
 
 - The local `node src/server.js` setup is unchanged and still has zero npm dependencies.
+- The Testnet view works on the hosted site for live prices/reserves and explorer links. Real
+  swaps from the hosted server require testnet-only signer variables in Netlify (`TESTNET_SEPOLIA_PRIVATE_KEY`,
+  `TESTNET_BSC_PRIVATE_KEY`, `TESTNET_SOLANA_SECRET_KEY`, `TESTNET_SOLANA_VAULT_SECRET_KEY`, or
+  the shared `TESTNET_EVM_PRIVATE_KEY`); leave them unset to keep the hosted panel read-only.
+  Public deployment data is bundled from `src/testnet/deployments.js`.
 - Set `SEED` as a Functions-scoped environment variable in Netlify for a reproducible live
   session. State is in memory: an idle instance scales to zero, and the next request starts a
   fresh session.
@@ -674,7 +801,7 @@ Deployment notes:
 
 ## Tests
 
-`node --test` runs 54 tests with the built-in test runner:
+`node --test` runs 59 tests with the built-in test runner:
 
 - **Engine** — price-time priority and partial fills, ledger/PnL reconciliation, scenario catalog
   sampling, base ladder and cleanup gap-mesh rules, widened state, inventory skew, balance
@@ -703,6 +830,11 @@ Deployment notes:
   watchdog fault drills and missed-heartbeat trigger, key onboarding/test/rotate/revoke and
   audit trail, alert settings/read/commands/digest, billing + affiliate, CSV/HTML report
   downloads, audit filtering/clamping, and SSE snapshot V1 sections.
+- **Testnet** — EVM keccak selectors, address derivation, the official EIP-155 signing vector,
+  ABI units/constructor args; Solana base58 round-trip, keypair generation, decimal parsing;
+  public-only deployment descriptors and normalized index; engine real-feed override and
+  scenario lock; and `/api/testnet` plus `testnet-swap` / `testnet-sync` controls, audit events
+  and immediate price follow-through using an injected fake service (no network).
 
 ## Limitations and non-goals
 
@@ -710,12 +842,17 @@ This is a lab for testing base market-making mechanics, not a production trading
 
 - Only one simulated pair and venue. No real exchange adapters, order IDs, WebSocket feeds,
   rate limits, partial exchange reconciliation or latency modelling. The exchange-KPI rules,
-  3-venue reference index and external order flow are local simulations, not venue data.
+  3-venue reference index and external order flow are local simulations, not venue data. The
+  opt-in Testnet panel talks to real public testnet RPCs only to read test pools and send
+  operator-triggered testnet swaps; it is a market-conditions test tool, not a venue adapter
+  for the bot, and its `LLT` tokens have no value.
 - No persistence; state lives in memory and starts fresh on restart (platform services and the
   audit log survive **Reset** within a running process only). No authentication — the server is
   local loopback only and the "client signing key" is a simulated key handed to the browser via
   `/api/meta`. The API key vault, KMS master key, Telegram outbox, bot commands and billing are
   simulated in-process; nothing is sent anywhere and no real secrets or payments are involved.
+  Testnet signer keys exist only in the git-ignored `.testnet/wallets.json` or environment and
+  are used only to sign public-testnet transactions; do not reuse real wallet keys.
 - Simplifications: fills always happen at the resting order's price, no queue-position model,
   no latency, funding, borrow or multi-venue routing. TWAP uses one passive child at a time and
   slices by external print volume rather than a venue volume curve. The external book is a

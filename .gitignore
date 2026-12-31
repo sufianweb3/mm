@@ -7,3 +7,7 @@ public/
 # Local agent tooling installed by `netlify init`
 .agents/
 opencode.jsonc
+
+# Local testnet-only wallets / secrets — never commit
+.testnet/
+.env.testnet
