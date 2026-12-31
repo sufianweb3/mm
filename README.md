@@ -347,12 +347,16 @@ Navigation: **Overview**, **Market**, **Bots**, **Inventory**, **Reports**, **AP
 **Settings**. Market and Inventory jump to the matching sections of the Overview; Overview is
 the original live dashboard and keeps all its widgets, charts and IDs.
 
-**Look and feel** — a minimal light theme: Mint White page background (`#f1faf5`), white cards
-with hairline mint borders, and black (`#0a0f0c`) as the primary UI colour for active nav, primary
-buttons, the fair-value card, chart marks and focus rings. Up/positive is green (`#0e8f62`), down
-/negative red (`#d1435b`), warnings amber. All interface and numeric type is **Satoshi**
-(weights 400/500/700/900), bundled locally in `src/web/fonts/` and served by the app itself — no
-external font CDN or third-party request. The SVG charts in `charts.js` use the same light palette.
+**Look and feel** — a soft white / ink theme over a cool studio-grey gradient: a frosted
+lavender-white shell, large-radius white cards with soft layered shadows, a pale blue-lavender
+chart panel, and near-black (`#0b0c10`) pill controls for active navigation and primary actions.
+UI chrome stays monochrome white, black and cool greys; green (`#1fb594` for up/positive) and red
+(`#e25a67` for down/negative) are reserved for directional data, amber for cleanup and warnings.
+All interface and numeric type is **Satoshi** (weights 400/500/700/900), bundled locally in
+`src/web/fonts/` and served by the app itself — no external font CDN or third-party request.
+Motion uses short ease-out transitions and subtle press scaling, with hover effects limited to
+fine pointers and full `prefers-reduced-motion` / `prefers-reduced-transparency` fallbacks. The
+SVG charts in `charts.js` use the same palette.
 
 **Overview** (and Market / Inventory anchors):
 
@@ -364,7 +368,7 @@ external font CDN or third-party request. The SVG charts in `charts.js` use the 
   MM buy/sell fill markers, and a hover crosshair with OHLC, volume and fills for that candle.
 - **Market conditions** — click a scenario card to inject it (Natural cancels an active shock),
   intensity slider, auto-stress switch, live progress bar.
-- **Book cleanup view** — top 10 levels per side with stacked bars for external (mint-grey), MM
+- **Book cleanup view** — top 10 levels per side with stacked bars for external (cool-grey), MM
   base (black) and MM cleanup (amber, marked `C`) liquidity, plus cleanup state and gap counts.
 - **Fills & tape** — switch between `MM fills` (side, price, qty, base/cleanup tag, edge) and
   `All trades` (taker side, price, qty, counterparty).
@@ -621,7 +625,7 @@ src/
     reports.js           weekly/monthly report builder + CSV + printable HTML renderers
   web/
     index.html           dashboard markup (Overview + V1 views)
-    styles.css           minimal Mint White + black responsive theme, Satoshi @font-face rules
+    styles.css           soft white / ink responsive theme (frosted shell, pill nav, motion tokens), Satoshi @font-face rules
     fonts/               locally bundled Satoshi woff2 (400/500/700/900) — no external requests
     app.js               SSE client, overview rendering, interactions, signed settings dialog
     v1.js                V1 views: overlays, TWAP ticket/jobs, kill matrix, fault drills,

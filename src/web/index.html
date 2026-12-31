@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="LadderLab — a lite, local market-making testnet: one simulated pair, chart cleanup, pump/dump/spike scenarios and real-time risk simulation.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f1faf5">
+  <meta name="theme-color" content="#dfe1ea">
   <title>LadderLab · MM Testnet</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,10 +18,10 @@
       <a class="brand" href="/" aria-label="LadderLab dashboard">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 34 34" width="34" height="34">
-            <rect x="2" y="2" width="30" height="30" rx="9" fill="#0a0f0c"/>
-            <rect x="8" y="18" width="4" height="8" rx="1.5" fill="#8fe3c4"/>
-            <rect x="15" y="13" width="4" height="13" rx="1.5" fill="#ffffff"/>
-            <rect x="22" y="8" width="4" height="18" rx="1.5" fill="#ffffff"/>
+            <rect x="2" y="2" width="30" height="30" rx="10" fill="#0b0c10"/>
+            <rect x="8" y="18" width="4" height="8" rx="2" fill="#9da2b0"/>
+            <rect x="15" y="13" width="4" height="13" rx="2" fill="#ffffff"/>
+            <rect x="22" y="8" width="4" height="18" rx="2" fill="#ffffff"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -35,6 +35,16 @@
         <span class="pair-symbol">TST/USDT</span>
         <span class="sim-tag">SIMULATED</span>
       </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Workspace views">
+        <button type="button" class="nav-btn active" data-view="overview" aria-current="page">Overview</button>
+        <button type="button" class="nav-btn" data-view="market">Market</button>
+        <button type="button" class="nav-btn" data-view="bots">Bots</button>
+        <button type="button" class="nav-btn" data-view="inventory">Inventory</button>
+        <button type="button" class="nav-btn" data-view="reports">Reports</button>
+        <button type="button" class="nav-btn" data-view="keys">API keys <span class="nav-badge" id="navKeyBadge" hidden>0</span></button>
+        <button type="button" class="nav-btn" data-view="settings">Settings <span class="nav-badge" id="navAlertBadge" hidden>0</span></button>
+      </nav>
 
       <div class="topbar-controls">
         <div class="sim-clock" title="Simulation time (not wall clock)">
@@ -56,16 +66,6 @@
       <span class="status-dot disconnected"></span>
       Connection to the local simulation was lost. Reconnecting… Your last snapshot is still shown.
     </div>
-
-    <nav class="main-nav" id="mainNav" aria-label="Workspace views">
-      <button type="button" class="nav-btn active" data-view="overview" aria-current="page">Overview</button>
-      <button type="button" class="nav-btn" data-view="market">Market</button>
-      <button type="button" class="nav-btn" data-view="bots">Bots</button>
-      <button type="button" class="nav-btn" data-view="inventory">Inventory</button>
-      <button type="button" class="nav-btn" data-view="reports">Reports</button>
-      <button type="button" class="nav-btn" data-view="keys">API keys <span class="nav-badge" id="navKeyBadge" hidden>0</span></button>
-      <button type="button" class="nav-btn" data-view="settings">Settings <span class="nav-badge" id="navAlertBadge" hidden>0</span></button>
-    </nav>
 
     <main class="dashboard">
       <div id="view-overview" class="view" data-view-panel="overview">
@@ -195,29 +195,6 @@
         </div>
 
         <aside class="col-side" aria-label="Bot and portfolio">
-          <section class="card portfolio-card" aria-labelledby="portfolioTitle">
-            <div class="card-head">
-              <h2 id="portfolioTitle">Portfolio</h2>
-              <span class="muted-tag">mark-to-market</span>
-            </div>
-            <div class="pnl-hero">
-              <div>
-                <span class="label">Total PnL</span>
-                <div class="pnl-value" id="pfPnl">—</div>
-              </div>
-              <div class="pnl-pct" id="pfPnlPct">—</div>
-            </div>
-            <svg id="equitySpark" class="sparkline" viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="PnL over time"></svg>
-            <div class="pf-equity-row"><span>Equity</span><b id="pfEquity">—</b></div>
-            <div class="metric-grid">
-              <div><span>Realized</span><b id="pfRealized">—</b></div>
-              <div><span>Unrealized</span><b id="pfUnrealized">—</b></div>
-              <div><span>Fees paid</span><b id="pfFees">—</b></div>
-              <div><span>Edge vs fair</span><b id="pfEdge">—</b></div>
-            </div>
-            <p class="hint">PnL is mostly inventory mark-to-market. Edge vs fair is signed spread captured or lost at each MM fill; fees are included separately.</p>
-          </section>
-
           <section class="card bot-card" aria-labelledby="botTitle">
             <div class="card-head">
               <div>
@@ -259,6 +236,29 @@
               <div><span>Cleanup orders</span><b id="botCleanupCount">0</b></div>
               <div><span>Placed / cancelled</span><b id="botChurn">0 / 0</b></div>
             </div>
+          </section>
+
+          <section class="card portfolio-card" aria-labelledby="portfolioTitle">
+            <div class="card-head">
+              <h2 id="portfolioTitle">Portfolio</h2>
+              <span class="muted-tag">mark-to-market</span>
+            </div>
+            <div class="pnl-hero">
+              <div>
+                <span class="label">Total PnL</span>
+                <div class="pnl-value" id="pfPnl">—</div>
+              </div>
+              <div class="pnl-pct" id="pfPnlPct">—</div>
+            </div>
+            <svg id="equitySpark" class="sparkline" viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="PnL over time"></svg>
+            <div class="pf-equity-row"><span>Equity</span><b id="pfEquity">—</b></div>
+            <div class="metric-grid">
+              <div><span>Realized</span><b id="pfRealized">—</b></div>
+              <div><span>Unrealized</span><b id="pfUnrealized">—</b></div>
+              <div><span>Fees paid</span><b id="pfFees">—</b></div>
+              <div><span>Edge vs fair</span><b id="pfEdge">—</b></div>
+            </div>
+            <p class="hint">PnL is mostly inventory mark-to-market. Edge vs fair is signed spread captured or lost at each MM fill; fees are included separately.</p>
           </section>
 
           <section class="card inventory-card" id="inventoryAnchor" aria-labelledby="inventoryTitle">
