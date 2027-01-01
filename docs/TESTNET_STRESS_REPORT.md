@@ -184,7 +184,7 @@ No production accuracy mismatch was found in AMM math, reserve reads, wallet acc
 - **Public RPC variability.** Sepolia had slow blocks/receipts (max swap 28.1 s); a buffered legacy gas price avoids underpricing, but public RPC latency can still delay confirmation. No swap failed in the final run, and no sync/sample errors occurred in 1,828 samples.
 - **Wallet balances after testing are low on BSC.** Approximate post-test balances: Sepolia ~0.0395 ETH and ~9,980,847 LLT; BSC ~0.0005765 tBNB and ~9,981,482 LLT; Solana ~0.0762 SOL and ~9,981,459 LLT. Refill from faucets before larger runs.
 - **Pools were permanently changed by the test.** See final state below; repeat runs start from these states. The Sepolia above-band halt check was triggered naturally this run; if a future run starts inside the default band, the harness takes the in-band path instead.
-- **Hosted check was read-only.** The fixes above are in the local committed build; if the hosted site has not yet been redeployed from the fix commit, redeploy to publish the sync and gas changes (hosted swaps remain disabled without env keys either way).
+- **Hosted check was read-only.** The fixes above are deployed in commit `c2c6d4d`; the hosted check was re-run after redeploy and returned the same live reads (`200`, all chains `signerAvailable: false`, no live errors) and swap rejection (`400`). Hosted swaps remain disabled without explicit testnet signer env vars.
 
 ## Final pool state after the stress run
 
