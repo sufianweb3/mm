@@ -12,6 +12,7 @@ import { TEMPLATES, getTemplate } from './shared/templates.js';
 import { Platform, BAND_GUARDED_KEYS } from './platform/platform.js';
 import { buildReport, reportToCsv, reportToHtml, REPORT_PERIODS } from './platform/reports.js';
 import { TestnetService } from './testnet/service.js';
+import { TESTNET_STRESS_REPORT } from './shared/testnetReport.js';
 
 // Not named __filename/__dirname: the Netlify Server bundle wrapper declares those identifiers.
 const moduleFile = fileURLToPath(import.meta.url);
@@ -772,6 +773,20 @@ export function createApp({
       if (req.method === 'GET' && pathname === '/api/testnet') {
         const state = await testnet.getState();
         return sendJson(res, 200, { ...state, sync: testnetSyncView() });
+      }
+      if (req.method === 'GET' && pathname === '/api/testnet/report') {
+        return sendJson(res, 200, { ok: true, report: TESTNET_STRESS_REPORT });
+      }
+      if (req.method === 'GET' && pathname === '/api/testnet/report.md') {
+        const md = TESTNET_STRESS_REPORT.markdown;
+        res.writeHead(200, {
+          'Content-Type': 'text/markdown; charset=utf-8',
+          'Content-Length': Buffer.byteLength(md),
+          'Content-Disposition': 'inline; filename="ladderlab-testnet-stress-report.md"',
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS,
+        });
+        return res.end(md);
       }
       if (req.method === 'GET' && pathname === '/api/audit') {
         const limitRaw = Number(url.searchParams.get('limit') || 100);

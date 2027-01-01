@@ -11,9 +11,12 @@ import {
   loadSolanaSigners, parseSolAmount, parseTokenAmount, TOKEN_DECIMALS, TOKEN_MULTIPLIER,
 } from './solana.js';
 import { DEPLOYMENTS } from './deployments.js';
+import { TESTNET_STRESS_REPORT } from '../shared/testnetReport.js';
 
 const FEE_BPS = 30;
 const CHAIN_ORDER = ['sepolia', 'bsc', 'solana'];
+const MAX_CHART_SAMPLES = 480;
+const MAX_CHART_RETURN = 300;
 const SUGGEST = {
   sepolia: { buyNative: '0.001', sellToken: '1500' },
   bsc: { buyNative: '0.00002', sellToken: '1500' },
@@ -43,6 +46,103 @@ export class TestnetService {
     this.history = [];
     this.seq = 0;
     this.liveCache = new Map();
+    this.chartHistory = new Map();
+    this.seedChartHistory();
+  }
+
+  /** Seed the live chart with the real swaps from the stress-run evidence (no RPC needed). */
+  seedChartHistory() {
+    const report = TESTNET_STRESS_REPORT;
+    for (const swap of report.swaps || []) {
+      const chainId = swap.chain;
+      if (!CHAIN_ORDER.includes(chainId)) continue;
+      const started = Date.parse(swap.startedAt);
+      if (!Number.isFinite(started)) continue;
+      const dep = this.deployments().chains?.[chainId];
+      const baseline = Number(dep?.pool?.initialPriceNative ?? report.chains?.[chainId]?.baselinePriceNative);
+      const arr = this.chartHistory.get(chainId) || [];
+      const point = (t, indexPrice, { reserveTokenUi = null, reserveNativeUi = null, source = 'stress', event = null } = {}) => ({
+        t,
+        indexPrice,
+        priceNativePerToken: baseline > 0 ? baseline * indexPrice : null,
+        reserveTokenUi,
+        reserveNativeUi,
+        source,
+        ...(event ? { event } : {}),
+      });
+      const beforeIdx = Number(swap.beforeIndex);
+      const afterIdx = Number(swap.afterIndex);
+      if (Number.isFinite(beforeIdx) && beforeIdx > 0) {
+        arr.push(point(started, beforeIdx, {
+          reserveTokenUi: swap.beforeReserveTokenUi,
+          reserveNativeUi: swap.beforeReserveNativeUi,
+        }));
+      }
+      if (Number.isFinite(afterIdx) && afterIdx > 0) {
+        const ended = started + Math.max(0, Number(swap.durationMs) || 0);
+        arr.push(point(ended, afterIdx, {
+          reserveTokenUi: swap.afterReserveTokenUi,
+          reserveNativeUi: swap.afterReserveNativeUi,
+          source: 'stress-swap',
+          event: {
+            kind: 'swap', source: 'stress', direction: swap.direction, index: swap.index,
+            amountInUi: swap.amountInUi, amountInSymbol: swap.amountInSymbol,
+            amountOutUi: swap.amountOutUi, amountOutSymbol: swap.amountOutSymbol,
+            txHash: swap.txHash, explorer: swap.explorer,
+          },
+        }));
+      }
+      arr.sort((a, b) => a.t - b.t);
+      this.chartHistory.set(chainId, arr);
+    }
+  }
+
+  /** Append one real pool read to the chart history (bounded, in-memory). */
+  recordChartSample(chainId, live, { source = 'read', event = null } = {}) {
+    if (!CHAIN_ORDER.includes(chainId) || !live) return;
+    let indexPrice = Number(live.indexPrice);
+    if (!Number.isFinite(indexPrice) || !(indexPrice > 0)) {
+      try { indexPrice = this.normalizedPrice(chainId, live).price; } catch { return; }
+    }
+    if (!Number.isFinite(indexPrice) || !(indexPrice > 0)) return;
+    const price = Number(live.priceNativePerToken);
+    const arr = this.chartHistory.get(chainId) || [];
+    const now = Date.now();
+    const last = arr[arr.length - 1];
+    if (last && last.source !== 'stress' && last.source !== 'stress-swap'
+      && now - last.t < 750 && Math.abs(last.indexPrice - indexPrice) < 1e-15 && !event) return;
+    const sample = {
+      t: now,
+      indexPrice,
+      priceNativePerToken: Number.isFinite(price) ? price : null,
+      reserveTokenUi: live.reserveTokenUi ?? null,
+      reserveNativeUi: live.reserveNativeUi ?? null,
+      source,
+    };
+    if (event) sample.event = event;
+    arr.push(sample);
+    if (arr.length > MAX_CHART_SAMPLES) arr.splice(0, arr.length - MAX_CHART_SAMPLES);
+    this.chartHistory.set(chainId, arr);
+  }
+
+  attachSwapEvent(chainId, entry, live) {
+    if (!live) return;
+    const arr = this.chartHistory.get(chainId) || [];
+    const event = {
+      kind: 'swap', source: 'session', direction: entry.direction, id: entry.id,
+      amountInUi: entry.amountInUi, amountInSymbol: entry.amountInSymbol,
+      amountOutUi: entry.amountOut, amountOutSymbol: entry.amountOutSymbol,
+      txHash: entry.txHash, explorer: entry.explorer,
+    };
+    const last = arr[arr.length - 1];
+    if (last && Date.now() - last.t < 15000) {
+      last.event = event;
+      last.source = 'swap';
+      if (Number.isFinite(Number(entry.live?.indexPrice))) last.indexPrice = Number(entry.live.indexPrice);
+      this.chartHistory.set(chainId, arr);
+    } else if (live) {
+      this.recordChartSample(chainId, live, { source: 'swap', event });
+    }
   }
 
   deployments() {
@@ -143,6 +243,7 @@ export class TestnetService {
     if (!force && cached && Date.now() - cached.at < LIVE_TTL_MS) return cached.value;
     const value = chainId === 'solana' ? await this.readSolanaLive() : await this.readEvmLive(chainId);
     this.liveCache.set(chainId, { at: Date.now(), value });
+    this.recordChartSample(chainId, value, { source: 'read' });
     return value;
   }
 
@@ -211,6 +312,7 @@ export class TestnetService {
     };
     this.history.unshift(entry);
     if (this.history.length > 60) this.history.length = 60;
+    this.attachSwapEvent(chain, entry, live);
     this.audit?.add?.({
       actor,
       action: 'testnet.swap',
@@ -336,6 +438,10 @@ export class TestnetService {
         return { ...base, live: null, liveError: err.message };
       }
     }));
+    const chartHistory = {};
+    for (const id of chains) {
+      chartHistory[id] = (this.chartHistory.get(id) || []).slice(-MAX_CHART_RETURN);
+    }
     return {
       ok: true,
       generatedAt: new Date().toISOString(),
@@ -343,6 +449,8 @@ export class TestnetService {
       chains: list,
       history: this.history,
       swapCount: this.history.length,
+      chartHistory,
+      chartHistoryNote: 'Stress-run real swaps are seeded as history; live samples are recorded on each pool read/sync poll while this server is running.',
     };
   }
 }

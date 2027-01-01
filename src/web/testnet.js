@@ -1,5 +1,9 @@
 // Testnet market-conditions panel: real Sepolia / BSC testnet / Solana devnet pool swaps.
 // This is a separate, opt-in view; existing simulation views are untouched.
+import { TESTNET_STRESS_REPORT } from '/shared/testnetReport.js';
+import { renderTestnetChart } from '/testnetChart.js';
+import { renderMarkdown } from '/reportMarkdown.js';
+
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^https:\/\//.test(String(u || '')) ? String(u) : '#');
@@ -11,9 +15,17 @@ let loading = false;
 let pollTimer = null;
 let active = false;
 let busySwap = false;
-let selectedChain = 'sepolia';
+let selectedChain = 'sepolia'; // pool selected for the sync bridge / cards
+let chartChain = 'sepolia';    // pool currently shown in the live chart
+let chartRange = 'all';
+let chartHover = null;
+let chartMeta = null;
+let lastChartOpts = null;
+let lastSyncChartChain = null;
 let dirByChain = {};
 let lastSyncKey = '';
+let reportRendered = false;
+let subTab = 'live';
 
 const fmtNum = (v, d = 2) => (Number.isFinite(Number(v))
   ? Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -53,6 +65,12 @@ const clock = (iso) => {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
   return d.toLocaleTimeString('en-US', { hour12: false });
+};
+const stamp = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 };
 const signedPct = (v, d = 2) => {
   const n = Number(v);
@@ -97,6 +115,14 @@ function renderSync(state) {
       selectedChain = sel.value;
     }
   }
+  if (enabled && sync.chain && sync.chain !== lastSyncChartChain) {
+    lastSyncChartChain = sync.chain;
+    chartChain = sync.chain;
+    updateChartTabs();
+    if (tn && subTab === 'live') renderChart();
+  } else if (!enabled) {
+    lastSyncChartChain = null;
+  }
   const btn = $('tnSyncToggle');
   if (btn) {
     const followingThis = enabled && sync.chain === selectedChain;
@@ -138,6 +164,152 @@ function renderSync(state) {
     }
     kv.innerHTML = rows.map(([k, v]) => `<div class="kv-row"><span>${esc(k)}</span><b>${v}</b></div>`).join('');
   }
+}
+
+// ------------------------------------------------------------------ Live chart + report
+
+function chainMeta(chainId) {
+  const chain = (tn && tn.chains || []).find((c) => c.id === chainId);
+  const rChain = TESTNET_STRESS_REPORT.chains && TESTNET_STRESS_REPORT.chains[chainId];
+  return {
+    name: chain?.name || rChain?.name || chainId,
+    symbol: chain?.nativeSymbol || rChain?.symbols?.native || (chainId === 'bsc' ? 'tBNB' : chainId === 'solana' ? 'SOL' : 'ETH'),
+    baseline: Number(chain?.initialPriceNative ?? rChain?.baselinePriceNative) || 1,
+  };
+}
+
+function updateChartTabs() {
+  const tabs = $('tnChartChains');
+  if (tabs) {
+    for (const btn of tabs.querySelectorAll('[data-tn-chart-chain]')) {
+      const on = btn.dataset.tnChartChain === chartChain;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  const meta = chainMeta(chartChain);
+  const sym = $('tnChartSymbol');
+  if (sym) sym.textContent = `LLT / ${meta.symbol}`;
+}
+
+function chartPointsFor(chainId) {
+  const raw = (tn && tn.chartHistory && tn.chartHistory[chainId]) || [];
+  let pts = raw
+    .filter((p) => p && Number.isFinite(Number(p.t)) && Number.isFinite(Number(p.indexPrice)))
+    .map((p) => ({ ...p, t: Number(p.t), indexPrice: Number(p.indexPrice) }))
+    .sort((a, b) => a.t - b.t);
+  if (chartRange !== 'all') {
+    const ms = chartRange === '15m' ? 15 * 60 * 1000 : 60 * 60 * 1000;
+    const cutoff = Date.now() - ms;
+    const after = pts.filter((p) => p.t >= cutoff);
+    if (!after.length) return [];
+    const before = [...pts].reverse().find((p) => p.t < cutoff);
+    pts = before ? [before, ...after] : after;
+  }
+  return pts;
+}
+
+function renderChart() {
+  const svg = $('tnChart');
+  if (!svg) return;
+  if (!tn) {
+    chartMeta = null;
+    updateChartTooltip();
+    return;
+  }
+  updateChartTabs();
+  const meta = chainMeta(chartChain);
+  const pts = chartPointsFor(chartChain);
+  lastChartOpts = { chainId: chartChain, symbol: meta.symbol, baseline: meta.baseline };
+  chartMeta = renderTestnetChart(svg, pts, lastChartOpts, chartHover);
+  if (chartHover !== null && (!chartMeta || chartMeta.hoverIndex === null)) chartHover = null;
+  const stats = $('tnChartStats');
+  if (stats) {
+    if (!pts.length) {
+      stats.textContent = chartRange === 'all'
+        ? 'No chart history yet — waiting for the next pool read.'
+        : 'No samples in this range — switch to All or wait for the next pool read.';
+    } else {
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      const chg = first.indexPrice ? ((last.indexPrice / first.indexPrice) - 1) * 100 : 0;
+      const swaps = pts.filter((p) => p.event && p.event.kind === 'swap').length;
+      stats.textContent = `${pts.length} sample${pts.length === 1 ? '' : 's'} · ${swaps} real swap${swaps === 1 ? '' : 's'} · index ${last.indexPrice.toFixed(4)} (${signedPct(chg)} vs range start) · last ${stamp(new Date(last.t).toISOString())}`;
+    }
+  }
+  updateChartTooltip();
+}
+
+function updateChartTooltip() {
+  const tt = $('tnChartTooltip');
+  const svg = $('tnChart');
+  if (!tt || !svg) return;
+  if (chartHover === null || !chartMeta || chartMeta.hoverIndex === null || !chartMeta.points[chartMeta.hoverIndex]) {
+    tt.hidden = true;
+    return;
+  }
+  const p = chartMeta.points[chartMeta.hoverIndex];
+  const meta = chainMeta(chartChain);
+  const ev = p.event;
+  const srcLabel = ev
+    ? `${String(ev.direction || '').toUpperCase()} swap · ${ev.source === 'stress' ? 'stress run' : 'this session'}`
+    : p.source === 'stress' || p.source === 'stress-swap' ? 'stress-run read' : 'live pool read';
+  const evLine = ev ? `<div class="tt-fills">${ev.direction === 'buy' ? 'Buy' : 'Sell'} ${esc(ev.amountInUi)} ${esc(ev.amountInSymbol)} → ${esc(ev.amountOutUi)} ${esc(ev.amountOutSymbol)}${ev.txHash ? ` · tx ${esc(shortHash(ev.txHash, 8, 6))}` : ''}</div>` : '';
+  const reserveLlt = p.reserveTokenUi != null ? fmtUnits(Number(p.reserveTokenUi), 2) : '—';
+  const reserveNat = p.reserveNativeUi != null ? fmtUnits(Number(p.reserveNativeUi), 5) : '—';
+  tt.innerHTML = `<div class="tt-time">${esc(stamp(new Date(p.t).toISOString()))}</div>
+    <div class="tt-grid">
+      <span>Index</span><b>${p.indexPrice.toFixed(4)}</b>
+      <span>Pool price</span><b>${p.priceNativePerToken != null ? `${esc(fmtSig(p.priceNativePerToken))} ${esc(meta.symbol)}` : '—'}</b>
+      <span>Reserve LLT</span><b>${esc(reserveLlt)}</b>
+      <span>Reserve ${esc(meta.symbol)}</span><b>${esc(reserveNat)}</b>
+      <span>Source</span><b>${esc(srcLabel)}</b>
+    </div>${evLine}`;
+  tt.hidden = false;
+
+  const rect = svg.getBoundingClientRect();
+  const W = 1000;
+  const H = 320;
+  const tw = tt.offsetWidth || 190;
+  const th = tt.offsetHeight || 140;
+  const px = (chartMeta.xForIndex(chartMeta.hoverIndex) / W) * rect.width;
+  const py = (chartMeta.yForPrice(p.indexPrice) / H) * rect.height;
+  let left = px + 14;
+  if (left + tw > rect.width - 4) left = px - tw - 14;
+  left = Math.max(4, Math.min(left, Math.max(4, rect.width - tw - 4)));
+  let top = py - th - 12;
+  if (top < 4) top = py + 16;
+  top = Math.max(4, Math.min(top, Math.max(4, rect.height - th - 4)));
+  tt.style.left = `${left.toFixed(1)}px`;
+  tt.style.top = `${top.toFixed(1)}px`;
+}
+
+function renderReport() {
+  const summaryEl = $('tnReportSummary');
+  const bodyEl = $('tnReportBody');
+  if (!summaryEl || !bodyEl || reportRendered) return;
+  const report = TESTNET_STRESS_REPORT;
+  summaryEl.innerHTML = (report.headline || []).map((h) => `<div class="tn-report-kpi ${h.tone === 'pass' ? 'pass' : ''}">
+    <span>${esc(h.label)}</span>
+    <b>${esc(h.value)}</b>
+    <small>${esc(h.sub)}</small>
+  </div>`).join('');
+  bodyEl.innerHTML = renderMarkdown(report.markdown || '');
+  reportRendered = true;
+}
+
+function setSubTab(tab) {
+  subTab = tab === 'report' ? 'report' : 'live';
+  for (const btn of document.querySelectorAll('#tnSubnav [data-tn-tab]')) {
+    const on = btn.dataset.tnTab === subTab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  for (const panel of document.querySelectorAll('#view-testnet [data-tn-panel]')) {
+    panel.hidden = panel.dataset.tnPanel !== subTab;
+  }
+  if (subTab === 'report') renderReport();
+  else if (tn) renderChart();
 }
 
 // ------------------------------------------------------------------ Chain cards
@@ -268,21 +440,48 @@ function renderChains() {
   for (const c of tn.chains || []) updateImpactHint(c.id);
 }
 
+function combinedHistory() {
+  const session = ((tn && tn.history) || []).map((h) => ({ ...h, source: 'session' }));
+  const stress = (TESTNET_STRESS_REPORT.swaps || []).map((s) => ({
+    id: `stress-${s.index}`,
+    source: 'stress',
+    chain: s.chain,
+    direction: s.direction,
+    amountIn: s.amountInUi,
+    amountInSymbol: s.amountInSymbol,
+    amountOut: s.amountOutUi,
+    amountOutSymbol: s.amountOutSymbol,
+    txHash: s.txHash,
+    explorer: s.explorer,
+    at: s.startedAt,
+    live: { indexPrice: s.afterIndex, priceNativePerToken: null },
+  }));
+  const seen = new Map();
+  for (const h of [...session, ...stress]) {
+    const key = h.txHash || `${h.chain}:${h.at}:${h.amountIn}`;
+    if (!seen.has(key)) seen.set(key, h);
+  }
+  return [...seen.values()].sort((a, b) => Date.parse(b.at || 0) - Date.parse(a.at || 0));
+}
+
 function renderHistory() {
   const list = $('tnHistory');
   const count = $('tnHistoryCount');
   if (!list) return;
-  const items = (tn && tn.history) || [];
-  if (count) count.textContent = `${items.length} swap${items.length === 1 ? '' : 's'}`;
+  const items = combinedHistory();
+  const sessionCount = ((tn && tn.history) || []).length;
+  const stressCount = Math.max(0, items.length - sessionCount);
+  if (count) count.textContent = `${items.length} swap${items.length === 1 ? '' : 's'} · ${sessionCount} session / ${stressCount} stress`;
   if (!items.length) {
-    list.innerHTML = '<p class="tn-empty">No testnet swaps yet this session. Use a card above to send a real swap.</p>';
+    list.innerHTML = '<p class="tn-empty">No testnet swaps recorded yet. Use a card above to send a real swap.</p>';
     return;
   }
   list.innerHTML = items.map((h) => `<div class="tn-history-row">
     <span class="tn-hist-dir ${h.direction === 'buy' ? 'pos' : 'neg'}">${h.direction === 'buy' ? 'BUY' : 'SELL'}</span>
+    <span class="tn-hist-src ${h.source === 'stress' ? 'stress' : 'session'}">${h.source === 'stress' ? 'STRESS' : 'SESSION'}</span>
     <div class="tn-hist-main">
       <b>${esc(h.amountIn)} ${esc(h.amountInSymbol)} → ${esc(h.amountOut)} ${esc(h.amountOutSymbol)}</b>
-      <small>${esc(h.chain)} · ${esc(clock(h.at))}${h.live ? ` · pool ${esc(fmtSig(h.live.priceNativePerToken))} ${esc((h.live.indexPrice ? `${(h.live.indexPrice).toFixed(4)}x` : ''))}` : ''}</small>
+      <small>${esc(h.chain)} · ${esc(stamp(h.at))}${h.live && Number.isFinite(Number(h.live.indexPrice)) ? ` · index ${Number(h.live.indexPrice).toFixed(4)}` : ''}</small>
     </div>
     <a class="tn-hist-link" href="${esc(safeUrl(h.explorer))}" target="_blank" rel="noopener" title="${esc(h.txHash)}">${esc(shortHash(h.txHash, 8, 6))} ↗</a>
   </div>`).join('');
@@ -313,10 +512,12 @@ async function refreshTestnet() {
     const data = await res.json();
     if (!res.ok || !data || data.ok === false) throw new Error((data && data.error) || `HTTP ${res.status}`);
     tn = data;
+    renderSync(lastState);
     renderChains();
+    renderChart();
     renderHistory();
     renderDeployments();
-    renderSync(lastState);
+    if (subTab === 'report') renderReport();
   } catch (err) {
     toast(`Testnet refresh failed: ${err && err.message ? err.message : 'network error'}`, 'error');
   } finally {
@@ -368,10 +569,68 @@ function bindEvents() {
   const refreshBtn = $('tnRefreshBtn');
   if (refreshBtn) refreshBtn.addEventListener('click', () => refreshTestnet());
 
+  const subnav = $('tnSubnav');
+  if (subnav) subnav.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tn-tab]');
+    if (!btn) return;
+    setSubTab(btn.dataset.tnTab);
+  });
+
+  const chartTabs = $('tnChartChains');
+  if (chartTabs) chartTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tn-chart-chain]');
+    if (!btn) return;
+    chartChain = btn.dataset.tnChartChain;
+    chartHover = null;
+    updateChartTabs();
+    if (tn) renderChart();
+  });
+
+  const chartRangeEl = $('tnChartRange');
+  if (chartRangeEl) chartRangeEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tn-range]');
+    if (!btn) return;
+    chartRange = btn.dataset.tnRange === '15m' ? '15m' : btn.dataset.tnRange === '1h' ? '1h' : 'all';
+    for (const b of chartRangeEl.querySelectorAll('[data-tn-range]')) {
+      const on = b.dataset.tnRange === chartRange;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    chartHover = null;
+    renderChart();
+  });
+
+  const chartSvg = $('tnChart');
+  if (chartSvg) {
+    chartSvg.addEventListener('pointermove', (e) => {
+      if (!chartMeta || !chartMeta.points || !chartMeta.points.length) return;
+      const rect = chartSvg.getBoundingClientRect();
+      if (!rect.width) return;
+      const viewX = ((e.clientX - rect.left) / rect.width) * 1000;
+      const idx = chartMeta.indexAtX(viewX);
+      if (idx !== chartHover) {
+        chartHover = idx;
+        chartMeta = renderTestnetChart(chartSvg, chartMeta.points, lastChartOpts, chartHover);
+      }
+      updateChartTooltip();
+    });
+    chartSvg.addEventListener('pointerleave', () => {
+      if (chartHover === null) return;
+      chartHover = null;
+      if (chartMeta) chartMeta = renderTestnetChart(chartSvg, chartMeta.points, lastChartOpts, null);
+      const tt = $('tnChartTooltip');
+      if (tt) tt.hidden = true;
+    });
+  }
+
   const sel = $('tnSyncChain');
   if (sel) sel.addEventListener('change', () => {
     selectedChain = sel.value;
+    chartChain = sel.value;
+    chartHover = null;
+    updateChartTabs();
     renderSync(lastState);
+    if (tn) renderChart();
     refreshTestnet();
   });
 
@@ -456,6 +715,8 @@ export function initTestnet(apiHandlers) {
   api = apiHandlers || {};
   bindEvents();
   startPolling();
+  updateChartTabs();
+  renderReport();
 }
 
 export function renderTestnet(state) {
@@ -464,7 +725,10 @@ export function renderTestnet(state) {
   const key = `${sync.enabled ? 1 : 0}:${sync.chain || ''}`;
   if (key !== lastSyncKey) {
     lastSyncKey = key;
-    if (tn) renderChains();
+    if (tn) {
+      renderChains();
+      if (subTab === 'live') renderChart();
+    }
   }
 }
 

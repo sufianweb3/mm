@@ -16,7 +16,7 @@
 | AMM accounting | **16 / 16 exact**: reserve input/output deltas match the `x*y=k` 30 bps formula, wallet token deltas exact, `k` grows every swap |
 | Bot price tracking | fair value tracks normalized pool index with max error **4.46e-7** (6 dp snapshot rounding); sync index vs direct chain read rel. error **0** |
 | Engine / RPC stability | **0** engine errors, **0** sample errors, **0** sync-poll errors across **1,828** samples at 150 ms |
-| Offline automated suite | **61 / 61 `node --test` tests passed** (including new regression test) |
+| Offline automated suite | **63 / 63 `node --test` tests passed** (including new regression tests) |
 | Hosted live site | read-only verified (`signerAvailable: false` all chains; swap rejected with `400`) |
 | Secrets | no wallet secrets or secret field names in `/api/testnet` or `/api/state` |
 

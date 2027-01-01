@@ -11,6 +11,7 @@ import {
   generateSolanaKeypair, parseSolAmount, parseTokenAmount, TOKEN_MULTIPLIER, FEE_BPS, loadSolanaSigners,
 } from '../src/testnet/solana.js';
 import { TestnetService } from '../src/testnet/service.js';
+import { TESTNET_STRESS_REPORT } from '../src/shared/testnetReport.js';
 
 test('testnet evm: keccak selectors, address derivation, EIP-155 signing vector and ABI units', () => {
   assert.equal(functionSelector('transfer(address,uint256)'), 'a9059cbb');
@@ -90,6 +91,69 @@ test('testnet service: deployment descriptors are public-only and normalized ind
   }
   assert.equal(svc.descriptor('unknown'), null);
   assert.throws(() => svc.normalizedPrice('sepolia', { priceNativePerToken: 0 }), /baseline/i);
+});
+
+test('testnet report: embedded web report matches checked-in stress evidence and exposes no secrets', async () => {
+  const fs = await import('node:fs');
+  const docs = JSON.parse(fs.readFileSync(new URL('../docs/testnet-stress-results.json', import.meta.url), 'utf8'));
+  assert.equal(TESTNET_STRESS_REPORT.status, 'PASS');
+  assert.equal(TESTNET_STRESS_REPORT.summary.totalChecks, 289);
+  assert.equal(TESTNET_STRESS_REPORT.summary.passed, 289);
+  assert.equal(TESTNET_STRESS_REPORT.summary.liveSwapsSucceeded, 16);
+  assert.equal(TESTNET_STRESS_REPORT.swaps.length, 16);
+  assert.equal(TESTNET_STRESS_REPORT.chains.sepolia.token, docs.chains.sepolia.token);
+  assert.equal(TESTNET_STRESS_REPORT.chains.bsc.pool, docs.chains.bsc.pool);
+  assert.equal(TESTNET_STRESS_REPORT.chains.solana.pool, docs.chains.solana.pool);
+  assert.match(TESTNET_STRESS_REPORT.markdown, /^# LadderLab Testnet Stress/);
+  assert.match(TESTNET_STRESS_REPORT.markdown, /## Verdict/);
+  assert.ok(TESTNET_STRESS_REPORT.headline.some((h) => h.label === 'Verdict' && h.value === 'PASS'));
+  // Structured report fields must not contain secret fields/values (the Markdown prose may mention the words).
+  const structured = JSON.stringify({ ...TESTNET_STRESS_REPORT, markdown: undefined });
+  assert.doesNotMatch(structured, /privateKey|secretKey|mnemonic/i);
+  // The in-app raw-evidence link targets the report endpoint, not a local docs path.
+  assert.doesNotMatch(TESTNET_STRESS_REPORT.markdown, /\]\(testnet-stress-results\.json\)/);
+  assert.match(TESTNET_STRESS_REPORT.markdown, /\]\(\/api\/testnet\/report\)/);
+});
+
+test('testnet service: chart history seeds real stress swaps and records live samples/events', async () => {
+  const svc = new TestnetService();
+  const sepolia = svc.chartHistory.get('sepolia');
+  assert.ok(sepolia.length >= 6);
+  assert.equal(sepolia.filter((p) => p.event && p.event.kind === 'swap').length, 6);
+  assert.equal(svc.chartHistory.get('bsc').filter((p) => p.event).length, 5);
+  assert.equal(svc.chartHistory.get('solana').filter((p) => p.event).length, 5);
+
+  // A live read adds a normalized-index sample; a confirmed swap attaches its event marker.
+  const before = sepolia.length;
+  svc.recordChartSample('sepolia', {
+    priceNativePerToken: 5e-7, reserveTokenUi: '100', reserveNativeUi: '0.00005',
+  }, { source: 'test' });
+  assert.equal(sepolia.length, before + 1);
+  assert.equal(sepolia[sepolia.length - 1].indexPrice, 1);
+  const entry = {
+    id: 99, direction: 'buy', amountInUi: '0.1', amountInSymbol: 'ETH', amountOut: '10', amountOutSymbol: 'LLT',
+    txHash: '0x' + '12'.repeat(32), explorer: 'https://example.test/tx/1', live: { indexPrice: 1.05 },
+  };
+  svc.attachSwapEvent('sepolia', entry, { priceNativePerToken: 5.25e-7, reserveTokenUi: '90', reserveNativeUi: '0.000055', indexPrice: 1.05 });
+  const last = sepolia[sepolia.length - 1];
+  assert.equal(last.event.txHash, entry.txHash);
+  assert.equal(last.source, 'swap');
+  assert.equal(last.event.direction, 'buy');
+
+  // getState returns the bounded chart history for all chains (stub chain readers: no live RPC).
+  svc.readEvmLive = async () => ({
+    reserveTokenUi: '100', reserveNativeUi: '0.00005', priceNativePerToken: 5e-7,
+    reserveToken: 100, reserveNative: 0.00005, swaps: 1, mainNativeUi: '1', mainNative: 1, updatedAt: new Date().toISOString(),
+  });
+  svc.readSolanaLive = async () => ({
+    reserveTokenUi: '100', reserveNative: '0.0001', priceNativePerToken: 1e-6,
+    reserveToken: 100, mainNative: '1', updatedAt: new Date().toISOString(),
+  });
+  const state = await svc.getState();
+  for (const id of ['sepolia', 'bsc', 'solana']) {
+    assert.ok(Array.isArray(state.chartHistory[id]) && state.chartHistory[id].length > 0, `${id} chart history returned`);
+  }
+  assert.ok(state.chartHistory.sepolia.some((p) => p.event && p.event.txHash === entry.txHash));
 });
 
 test('engine: real testnet price feed drives fair value and blocks simulated scenarios until disabled', () => {
@@ -173,6 +237,19 @@ test('api testnet: state, swaps, sync bridge enable/disable and scenario lock (i
     assert.equal(tn.ok, true);
     assert.equal(tn.chains[0].id, 'sepolia');
     assert.equal(tn.sync.enabled, false);
+
+    // The stress report is served to the web app as JSON + downloadable Markdown.
+    const reportRes = await fetch(`${base}/api/testnet/report`);
+    assert.equal(reportRes.status, 200);
+    const reportBody = await reportRes.json();
+    assert.equal(reportBody.ok, true);
+    assert.equal(reportBody.report.status, 'PASS');
+    assert.equal(reportBody.report.swaps.length, 16);
+    const mdRes = await fetch(`${base}/api/testnet/report.md`);
+    assert.equal(mdRes.status, 200);
+    assert.match(mdRes.headers.get('content-type'), /text\/markdown/);
+    const md = await mdRes.text();
+    assert.match(md, /^# LadderLab Testnet Stress/);
 
     // Invalid testnet controls fail cleanly.
     let r = await post({ action: 'testnet-sync', enabled: true, chain: 'nope' });

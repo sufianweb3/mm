@@ -30,7 +30,7 @@ node src/server.js
 ```
 
 ```powershell
-node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (61 tests, offline)
+node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (63 tests, offline)
 ```
 
 Options:
@@ -356,7 +356,8 @@ through the parameters API/dialog, but the guard logic itself is engine-owned.
 Navigation: **Overview**, **Market**, **Bots**, **Inventory**, **Testnet**, **Reports**,
 **API keys**, **Settings**. Market and Inventory jump to the matching sections of the Overview;
 Overview is the original live dashboard and keeps all its widgets, charts and IDs. **Testnet** is
-the separate opt-in panel for real public-testnet pools and the bot real-price bridge (see
+the separate opt-in panel for real public-testnet pools, the live pool-price history chart,
+the embedded stress report and the bot real-price bridge (see
 [Real testnet market conditions](#real-testnet-market-conditions-opt-in)).
 
 **Look and feel** — a soft white / ink theme over a cool studio-grey gradient: a frosted
@@ -496,14 +497,34 @@ without filesystem reads). Both files contain public data only.
   tracks bot fair value, risk guards, audits and hosted read-only behaviour, and writes
   `docs/testnet-stress-results.json`. It is intentionally not named `*-test.mjs`, so
   `node --test` stays offline. Results and verdict are in
-  [`docs/TESTNET_STRESS_REPORT.md`](docs/TESTNET_STRESS_REPORT.md).
+  [`docs/TESTNET_STRESS_REPORT.md`](docs/TESTNET_STRESS_REPORT.md), and the same report is
+  rendered in the app under **Testnet → Stress report**. After editing the report markdown or
+  raw evidence JSON, run `node scripts/testnet/build-web-report.mjs` to regenerate
+  `src/shared/testnetReport.js` (headline KPIs, verdict, swap/tx evidence and Markdown).
 
 ### Testnet panel
 
-Open the **Testnet** nav item. For each chain the card shows live reserves, the native price per
-LLT, the normalized index price, explorer links for the token/pool and setup transactions, an
-impact preview, quick-size chips, and a buy/sell swap form. `GET /api/testnet` returns the
-deployment descriptors plus live reads, swap history (last 60 swaps) and the current sync state.
+Open the **Testnet** nav item. It has two sub-tabs: **Live pools & chart** and **Stress report**.
+On the live tab, each chain card shows live reserves, the native price per LLT, the normalized
+index price, explorer links for the token/pool and setup transactions, an impact preview,
+quick-size chips, and a buy/sell swap form. `GET /api/testnet` returns the deployment
+descriptors plus live reads, swap history (last 60 swaps), bounded per-chain chart history, and
+the current sync state.
+
+- **Live pool-price chart** — dependency-free SVG chart above the chain cards with Sepolia / BSC
+  Testnet / Solana Devnet tabs, 15m / 1h / all range selectors, a dashed `1.0000` baseline,
+  crosshair hover tooltip (timestamp, normalized index, pool price, reserves, source), and
+  buy/sell swap markers. History is seeded from the 16 real swaps in the stress-run evidence so
+  it survives server restarts and hosted cold starts; every live pool read, 2 s sync poll and
+  new swap appends a bounded sample while the server is running. Sample time-series are
+  exposed as `chartHistory` on `GET /api/testnet`.
+- **Stress report** — the **Stress report** sub-tab renders the full
+  `docs/TESTNET_STRESS_REPORT.md` report plus headline KPI cards (verdict PASS, 289/289 checks,
+  16/16 real swaps, AMM accounting, bot price tracking, engine/sample stability, offline test
+  count) client-side from the generated `src/shared/testnetReport.js`. Links download the
+  Markdown (`/api/testnet/report.md`) or fetch the structured JSON (`/api/testnet/report`). The
+  swap history list also merges the 16 historical stress-run swaps with the current session's
+  swaps (tagged `STRESS` / `SESSION`, newest first, deduplicated by tx hash).
 
 - **Swaps** — `POST /api/control { action: 'testnet-swap', chain, direction, amount }` executes a
   real testnet buy (native in → LLT out) or sell (LLT in → native out) against the pool, waits
@@ -534,7 +555,9 @@ every response.
 | `GET /` | Dashboard (`src/web/index.html`) |
 | `GET /api/health` | `{ ok, running, speed, simTimeMs, clients, lastError, watchdog: { triggered, fault, ageMs, beats } }` |
 | `GET /api/state` | Full snapshot (see below) |
-| `GET /api/testnet` | Testnet extension state: deployment descriptors, live reserves/price/index per chain, `sync` bridge state and swap `history` (testnet only, no secrets) |
+| `GET /api/testnet` | Testnet extension state: deployment descriptors, live reserves/price/index per chain, `sync` bridge state, swap `history`, and bounded per-chain `chartHistory` samples (testnet only, no secrets) |
+| `GET /api/testnet/report` | Structured stress report JSON: verdict, headline KPIs, summary, per-chain states, swap evidence and report Markdown |
+| `GET /api/testnet/report.md` | Stress report as downloadable Markdown (`text/markdown`, inline) |
 | `GET /api/meta` | Pair, scenario catalog, editable config keys, defaults, speeds, `templates`, `twapDefaults`, `killScopes`, `bandAuth` (simulated client signing key + message format) |
 | `GET /api/audit` | Append-only audit log, newest first: `?limit=` (1–500, default 100) and `?type=` / `?action=` prefix filter → `{ ok, total, entries, filter, actor }` |
 | `GET /api/reports/weekly.csv`, `monthly.csv` | Weekly / monthly report as CSV attachment (`text/csv`) |

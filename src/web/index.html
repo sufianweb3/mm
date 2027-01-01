@@ -456,52 +456,105 @@
           </div>
         </div>
 
-        <section class="card tn-sync-card" aria-labelledby="tnSyncTitle">
-          <div class="card-head">
-            <div>
-              <h2 id="tnSyncTitle">Bot real-price bridge</h2>
-              <p class="card-desc">Pick a pool and the bot's fair value follows it: index 1.0000 = the pool's initial price, so a pump or dump from a real swap shows up as a price move in LadderLab. While the bridge is active, simulated scenarios and auto-stress pause.</p>
-            </div>
-            <span class="mini-badge off" id="tnSyncBadge">OFF</span>
-          </div>
-          <div class="tn-sync-row">
-            <label class="tn-field">Pool to follow
-              <select id="tnSyncChain">
-                <option value="sepolia">Ethereum Sepolia · LLT/ETH</option>
-                <option value="bsc">BNB Smart Chain Testnet · LLT/tBNB</option>
-                <option value="solana">Solana Devnet · LLT/SOL</option>
-              </select>
-            </label>
-            <button type="button" class="btn btn-primary btn-small" id="tnSyncToggle">Follow this pool</button>
-            <div class="tn-sync-readout" id="tnSyncReadout">Bridge off — the bot follows the simulated market.</div>
-          </div>
-          <div class="kv-list" id="tnSyncKv"></div>
-        </section>
-
-        <div id="tnChainGrid" class="tn-chain-grid"><!-- chain cards rendered by testnet.js --></div>
-
-        <div class="v1-two-col">
-          <section class="card tn-history-card" aria-labelledby="tnHistoryTitle">
-            <div class="card-head">
-              <div>
-                <h2 id="tnHistoryTitle">Testnet swap history</h2>
-                <p class="card-desc">Real transactions sent from this server session. Newest first; every row links to the block explorer.</p>
-              </div>
-              <span class="muted-tag" id="tnHistoryCount">0 swaps</span>
-            </div>
-            <div id="tnHistory" class="tn-history"></div>
-          </section>
-          <section class="card tn-setup-card" aria-labelledby="tnSetupTitle">
-            <div class="card-head">
-              <div>
-                <h2 id="tnSetupTitle">Deployments &amp; safety</h2>
-                <p class="card-desc">Public addresses only in <code>src/testnet/deployments.json</code>. Signing keys live only in the git-ignored <code>.testnet/wallets.json</code> or server env vars, and are never sent to the browser.</p>
-              </div>
-            </div>
-            <div id="tnDeployments" class="tn-deployments"></div>
-            <p class="form-hint" id="tnNote">Testnet only. Tokens and pools have no real value.</p>
-          </section>
+        <div class="tn-subnav" id="tnSubnav" role="tablist" aria-label="Testnet sections">
+          <button type="button" class="tn-subnav-btn active" data-tn-tab="live" role="tab" aria-selected="true">Live pools &amp; chart</button>
+          <button type="button" class="tn-subnav-btn" data-tn-tab="report" role="tab" aria-selected="false">Stress report <span class="tn-pass-pill">PASS</span></button>
         </div>
+
+        <div data-tn-panel="live">
+          <section class="card tn-sync-card" aria-labelledby="tnSyncTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="tnSyncTitle">Bot real-price bridge</h2>
+                <p class="card-desc">Pick a pool and the bot's fair value follows it: index 1.0000 = the pool's initial price, so a pump or dump from a real swap shows up as a price move in LadderLab. While the bridge is active, simulated scenarios and auto-stress pause.</p>
+              </div>
+              <span class="mini-badge off" id="tnSyncBadge">OFF</span>
+            </div>
+            <div class="tn-sync-row">
+              <label class="tn-field">Pool to follow
+                <select id="tnSyncChain">
+                  <option value="sepolia">Ethereum Sepolia · LLT/ETH</option>
+                  <option value="bsc">BNB Smart Chain Testnet · LLT/tBNB</option>
+                  <option value="solana">Solana Devnet · LLT/SOL</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-primary btn-small" id="tnSyncToggle">Follow this pool</button>
+              <div class="tn-sync-readout" id="tnSyncReadout">Bridge off — the bot follows the simulated market.</div>
+            </div>
+            <div class="kv-list" id="tnSyncKv"></div>
+          </section>
+
+          <section class="card tn-chart-card" aria-labelledby="tnChartTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="tnChartTitle">Live pool price history <span class="head-muted" id="tnChartSymbol">LLT / ETH</span></h2>
+                <p class="card-desc">Normalized index across real swaps (1.0000 = deployment price). Stress-run swaps are seeded as history; every live pool read, sync poll and new swap adds a point while this server is running.</p>
+              </div>
+              <div class="tn-chart-controls">
+                <div class="segmented" id="tnChartRange" role="group" aria-label="Chart time range">
+                  <button type="button" data-tn-range="15m" aria-pressed="false">15m</button>
+                  <button type="button" data-tn-range="1h" aria-pressed="false">1h</button>
+                  <button type="button" data-tn-range="all" class="active" aria-pressed="true">All</button>
+                </div>
+              </div>
+            </div>
+            <div class="tn-chart-tabs" id="tnChartChains" role="tablist" aria-label="Chart pool">
+              <button type="button" class="tn-chart-tab active" data-tn-chart-chain="sepolia" role="tab" aria-selected="true"><b>Sepolia</b><span>LLT / ETH</span></button>
+              <button type="button" class="tn-chart-tab" data-tn-chart-chain="bsc" role="tab" aria-selected="false"><b>BSC Testnet</b><span>LLT / tBNB</span></button>
+              <button type="button" class="tn-chart-tab" data-tn-chart-chain="solana" role="tab" aria-selected="false"><b>Solana Devnet</b><span>LLT / SOL</span></button>
+            </div>
+            <div class="chart-wrap tn-chart-wrap" id="tnChartWrap">
+              <svg id="tnChart" class="price-chart" viewBox="0 0 1000 320" role="img" aria-label="Live testnet pool index history"></svg>
+              <div id="tnChartTooltip" class="chart-tooltip tn-chart-tooltip" hidden></div>
+            </div>
+            <div class="chart-foot">
+              <span id="tnChartStats">Waiting for pool history…</span>
+              <span class="tn-chart-legend"><span><i class="lg-tri up"></i>Buy swap</span><span><i class="lg-tri down"></i>Sell swap</span><span><i class="lg-line fair"></i>Baseline 1.0000</span></span>
+            </div>
+          </section>
+
+          <div id="tnChainGrid" class="tn-chain-grid"><!-- chain cards rendered by testnet.js --></div>
+
+          <div class="v1-two-col">
+            <section class="card tn-history-card" aria-labelledby="tnHistoryTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="tnHistoryTitle">Testnet swap history</h2>
+                  <p class="card-desc">Real swaps from this server session plus the historical stress-run evidence, newest first; every row links to the block explorer.</p>
+                </div>
+                <span class="muted-tag" id="tnHistoryCount">0 swaps</span>
+              </div>
+              <div id="tnHistory" class="tn-history"></div>
+            </section>
+            <section class="card tn-setup-card" aria-labelledby="tnSetupTitle">
+              <div class="card-head">
+                <div>
+                  <h2 id="tnSetupTitle">Deployments &amp; safety</h2>
+                  <p class="card-desc">Public addresses only in <code>src/testnet/deployments.json</code>. Signing keys live only in the git-ignored <code>.testnet/wallets.json</code> or server env vars, and are never sent to the browser.</p>
+                </div>
+              </div>
+              <div id="tnDeployments" class="tn-deployments"></div>
+              <p class="form-hint" id="tnNote">Testnet only. Tokens and pools have no real value.</p>
+            </section>
+          </div>
+        </div><!-- /tn live panel -->
+
+        <div data-tn-panel="report" hidden>
+          <section class="card tn-report-card" aria-labelledby="tnReportTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="tnReportTitle">Testnet stress, compatibility &amp; accuracy report</h2>
+                <p class="card-desc">The full live cross-chain stress report, rendered in the app from <code>docs/TESTNET_STRESS_REPORT.md</code> and <code>docs/testnet-stress-results.json</code>.</p>
+              </div>
+              <div class="report-links tn-report-links">
+                <a class="btn btn-soft btn-small" href="/api/testnet/report.md" download>Download Markdown</a>
+                <a class="btn btn-soft btn-small" href="/api/testnet/report" target="_blank" rel="noopener">Report JSON</a>
+              </div>
+            </div>
+            <div id="tnReportSummary" class="tn-report-summary"></div>
+            <div id="tnReportBody" class="tn-report-body"></div>
+          </section>
+        </div><!-- /tn report panel -->
       </div><!-- /view-testnet -->
 
       <!-- ============================================================ Reports -->
