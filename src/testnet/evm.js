@@ -320,12 +320,21 @@ export function loadEvmSigner(chainId = null) {
 }
 
 export async function sendTransaction(chainId, signer, { to = null, value = 0n, data = '0x', gasLimit = null, gasPrice = null } = {}) {
-  const [nonceHex, priceHex] = await Promise.all([
+  const [nonceHex, priceHex, latestBlock] = await Promise.all([
     rpc(chainId, 'eth_getTransactionCount', [signer.address, 'pending']),
     gasPrice ? Promise.resolve(null) : rpc(chainId, 'eth_gasPrice', []),
+    gasPrice ? Promise.resolve(null) : rpc(chainId, 'eth_getBlockByNumber', ['latest', false]),
   ]);
   const nonce = Number(BigInt(nonceHex));
-  const price = gasPrice ? BigInt(gasPrice) : BigInt(priceHex);
+  let price = gasPrice ? BigInt(gasPrice) : BigInt(priceHex);
+  if (!gasPrice) {
+    // EIP-1559 chains (Sepolia) can raise the base fee while a legacy tx is pending; a tx priced
+    // at the current base fee can sit unmined for minutes. Add headroom over both the suggested
+    // gas price and the latest base fee. BSC passes an explicit fixed gasPrice and is untouched.
+    const baseFee = latestBlock?.baseFeePerGas ? BigInt(latestBlock.baseFeePerGas) : 0n;
+    price = price * 2n;
+    if (baseFee > 0n && baseFee * 2n > price) price = baseFee * 2n;
+  }
   let limit = gasLimit ? BigInt(gasLimit) : null;
   if (!limit) {
     const estimate = await rpc(chainId, 'eth_estimateGas', [{

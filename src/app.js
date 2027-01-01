@@ -198,6 +198,8 @@ export function createApp({
       chain: null,
       timer: null,
       busy: false,
+      inflight: null,
+      inflightChain: null,
       indexPrice: null,
       rawPrice: null,
       priceNativePerToken: null,
@@ -237,37 +239,65 @@ export function createApp({
     };
   }
 
-  async function refreshTestnetSync() {
+  /**
+   * Poll the active testnet pool and push the normalized index into the simulation.
+   * In-flight reads are single-flight per chain: concurrent timer ticks share the same promise,
+   * and a chain switch never applies an old chain's -- or mismatched baseline -- result to the
+   * new chain. Pass `fresh: true` to wait out a poll that started before a swap and read again.
+   */
+  async function refreshTestnetSync({ fresh = false } = {}) {
     const s = runtime.testnetSync;
-    if (!s.enabled || !s.chain || s.busy) return false;
-    s.busy = true;
-    try {
-      const live = await testnet.readChainLive(s.chain, { force: true });
+    for (;;) {
       if (!s.enabled || !s.chain) return false;
-      const normalized = testnet.normalizedPrice(s.chain, live);
-      s.live = live;
-      s.indexPrice = normalized.price;
-      s.rawPrice = normalized.rawPrice;
-      s.priceNativePerToken = live.priceNativePerToken;
-      s.baselinePriceNative = normalized.baselinePriceNative;
-      s.updatedAt = new Date().toISOString();
-      s.lastPollAt = Date.now();
-      s.lastError = null;
-      s.polls++;
-      const dep = testnet.deployments().chains?.[s.chain];
-      sim.setRealMarket({
-        enabled: true, chain: s.chain, source: `${dep?.name || s.chain} pool ${dep?.pool?.address || dep?.pool?.vault || ''}`.trim(),
-        price: normalized.price, rawPrice: normalized.rawPrice, priceNativePerToken: live.priceNativePerToken,
-        baselinePriceNative: normalized.baselinePriceNative, reserveToken: live.reserveTokenUi,
-        reserveNative: live.reserveNativeUi, swaps: live.swaps, updatedAt: s.updatedAt,
-      });
-      return true;
-    } catch (err) {
-      s.lastError = err.message || String(err);
-      s.lastPollAt = Date.now();
-      return false;
-    } finally {
-      s.busy = false;
+      if (s.inflight) {
+        if (!fresh && s.inflightChain === s.chain) return s.inflight;
+        try { await s.inflight; } catch { /* result is handled below */ }
+        fresh = false;
+        continue;
+      }
+      const chain = s.chain;
+      let p;
+      p = (async () => {
+        s.busy = true;
+        try {
+          const live = await testnet.readChainLive(chain, { force: true });
+          // Discard a read that finished after the operator switched chains or disabled sync.
+          if (!s.enabled || s.chain !== chain) return false;
+          const normalized = testnet.normalizedPrice(chain, live);
+          s.live = live;
+          s.indexPrice = normalized.price;
+          s.rawPrice = normalized.rawPrice;
+          s.priceNativePerToken = live.priceNativePerToken;
+          s.baselinePriceNative = normalized.baselinePriceNative;
+          s.updatedAt = new Date().toISOString();
+          s.lastPollAt = Date.now();
+          s.lastError = null;
+          s.polls++;
+          const dep = testnet.deployments().chains?.[chain];
+          sim.setRealMarket({
+            enabled: true, chain, source: `${dep?.name || chain} pool ${dep?.pool?.address || dep?.pool?.vault || ''}`.trim(),
+            price: normalized.price, rawPrice: normalized.rawPrice, priceNativePerToken: live.priceNativePerToken,
+            baselinePriceNative: normalized.baselinePriceNative, reserveToken: live.reserveTokenUi,
+            reserveNative: live.reserveNativeUi, swaps: live.swaps, updatedAt: s.updatedAt,
+          });
+          return true;
+        } catch (err) {
+          if (s.chain === chain) {
+            s.lastError = err.message || String(err);
+            s.lastPollAt = Date.now();
+          }
+          return false;
+        } finally {
+          if (s.inflight === p) {
+            s.inflight = null;
+            s.inflightChain = null;
+            s.busy = false;
+          }
+        }
+      })();
+      s.inflight = p;
+      s.inflightChain = chain;
+      return await p;
     }
   }
 
@@ -286,7 +316,7 @@ export function createApp({
       if (!dep) throw httpError(400, `No deployment found for chain: ${nextChain}`);
       if (!(Number(dep.initialPriceNative) > 0)) throw httpError(400, `No baseline pool price for ${nextChain}`);
       const chainChanged = s.chain !== nextChain;
-      if (!s.enabled) {
+      if (!s.enabled || chainChanged) {
         s.enabled = true;
         s.lastError = null;
       }
@@ -296,7 +326,7 @@ export function createApp({
         s.timer = setInterval(() => { refreshTestnetSync().then((ok) => { if (ok) broadcast(); }); }, 2000);
         if (typeof s.timer.unref === 'function') s.timer.unref();
       }
-      await refreshTestnetSync();
+      await refreshTestnetSync({ fresh: true });
       if (s.lastError) throw httpError(502, `Could not read ${nextChain} pool: ${s.lastError}`);
       audit.add({
         t: sim.t, simTime: sim.t, actor: 'operator', action: 'testnet.sync.enable', target: nextChain,
@@ -679,9 +709,10 @@ export function createApp({
           if (err.statusCode) throw err;
           throw httpError(400, err.message || String(err));
         }
-        // If the bot is following this chain, pull the new pool price immediately.
+        // If the bot is following this chain, pull the new pool price immediately. Force a new
+        // read even when a periodic poll started before the swap finished.
         if (runtime.testnetSync.enabled && runtime.testnetSync.chain === body.chain) {
-          await refreshTestnetSync();
+          await refreshTestnetSync({ fresh: true });
         }
         break;
       }

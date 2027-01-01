@@ -1,0 +1,5089 @@
+{
+  "generatedAt": "2027-01-01T05:33:35.135Z",
+  "environment": {
+    "node": "v26.13.0",
+    "platform": "win32",
+    "liveSite": "https://mm-345.netlify.app",
+    "appSeed": 20270101,
+    "syncIntervalMs": 2000,
+    "deploymentsUpdatedAt": "2026-12-31T11:53:18.762Z"
+  },
+  "chains": {
+    "sepolia": {
+      "name": "Ethereum Sepolia",
+      "token": "0x7ebb891a96717c66a6aae61986726a7204eab3e6",
+      "pool": "0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1",
+      "signerAvailable": true,
+      "live": {
+        "reserveTokenUi": "17759.132332141461768586",
+        "reserveNativeUi": "0.011275305707427673",
+        "priceNativePerToken": 6.349018350981596e-7,
+        "indexPrice": 1.2698036701963193,
+        "swaps": 7,
+        "mainNativeUi": "0.03872358216826494",
+        "mainTokenUi": "9982240.867667858538231414"
+      },
+      "baselinePriceNative": 5e-7,
+      "readChecks": {},
+      "rpc": {
+        "reserveTokenRaw": "17759132332141461768586",
+        "reserveNativeRaw": "11275305707427673",
+        "swaps": 7,
+        "totalSupplyRaw": "10000000000000000000000000",
+        "walletNative": 0.03872358216826494,
+        "walletTokenRaw": "9982240867667858538231414"
+      },
+      "stress": {
+        "baselinePriceNative": 5e-7,
+        "symbols": {
+          "native": "ETH",
+          "token": "LLT"
+        },
+        "initial": {
+          "indexPrice": 1.2698036701963193,
+          "reserveTokenUi": "17759.132332141461768586",
+          "reserveNativeUi": "0.011275305707427673",
+          "walletNativeUi": "0.03872358216826494",
+          "walletTokenUi": "9982240.867667858538231414",
+          "fair": 1.269804,
+          "riskState": "HALTED",
+          "bandOutside": true
+        },
+        "bandHalt": {
+          "index": 1.2698036701963193,
+          "ceiling": 1.22,
+          "floor": 0.78,
+          "riskState": "HALTED",
+          "quoting": false,
+          "openOrders": 0,
+          "reason": "Price band breached — fair outside 0.7800–1.2200",
+          "bandOutside": true,
+          "bandAction": "halt"
+        },
+        "swaps": [
+          {
+            "index": 1,
+            "chain": "sepolia",
+            "direction": "sell",
+            "amount": "2200",
+            "note": "recovery: bring index from above band ceiling back inside",
+            "status": 200,
+            "durationMs": 11626,
+            "startedAt": "2027-01-01T05:29:26.988Z",
+            "before": {
+              "reserveTokenRaw": "17759132332141461768586",
+              "reserveNativeRaw": "11275305707427673",
+              "reserveTokenUi": "17759.132332141461768586",
+              "reserveNativeUi": "0.011275305707427673",
+              "priceNativePerToken": 6.349018350981596e-7,
+              "indexPrice": 1.2698036701963193,
+              "walletTokenRaw": "9982240867667858538231414",
+              "walletNativeUi": "0.03872358216826494",
+              "botState": "HALTED",
+              "fair": 1.269804
+            },
+            "txHash": "0x27c5c8c159e937a85763323e27dd1b5c1b3292686dfe82b494e48f39b43f34c8",
+            "explorer": "https://sepolia.etherscan.io/tx/0x27c5c8c159e937a85763323e27dd1b5c1b3292686dfe82b494e48f39b43f34c8",
+            "amountInUi": "2200",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.001239504596558521",
+            "amountOutSymbol": "ETH",
+            "historyLive": {
+              "reserveTokenRaw": "19959132332141461768586",
+              "reserveNativeRaw": "10035801110869152",
+              "indexPrice": 1.0056350089635773,
+              "swaps": 8
+            },
+            "after": {
+              "reserveTokenRaw": "19959132332141461768586",
+              "reserveNativeRaw": "10035801110869152",
+              "reserveTokenUi": "19959.132332141461768586",
+              "reserveNativeUi": "0.010035801110869152",
+              "priceNativePerToken": 5.028175044817886e-7,
+              "indexPrice": 1.0056350089635773,
+              "walletTokenRaw": "9980040867667858538231414",
+              "walletNativeUi": "0.039962917298251126",
+              "swaps": 8
+            },
+            "accuracy": {
+              "amountInRaw": "2200000000000000000000",
+              "expectedOutRaw": "1239504596558521",
+              "deltaInRaw": "2200000000000000000000",
+              "deltaOutRaw": "1239504596558521",
+              "reportedOut": "0.001239504596558521",
+              "reportedOutNumeric": 0.001239504596558521,
+              "chainOutNumeric": 0.001239504596558521,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200239646143557944812543974499258480378",
+              "kAfter": "200305882430889690478943357709550059072",
+              "kGrew": true,
+              "kGrowthBps": 3.3,
+              "priceImpactPct": -20.80389806968348,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.005635,
+              "syncIdx": 1.0056350089635773,
+              "realMarketPrice": 1.005635,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.005635,
+              "syncIdx": 1.0056350089635773,
+              "fairErr": 8.963577213805252e-9,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 5969,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.83,
+              "ownBid": 1.0041,
+              "ownAsk": 1.0071,
+              "openOrders": 44,
+              "bandOutside": false,
+              "inventoryPct": 50.14047919985442,
+              "breakerTrips": 2,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 2,
+            "chain": "sepolia",
+            "direction": "buy",
+            "amount": "0.00035",
+            "note": "",
+            "status": 200,
+            "durationMs": 5268,
+            "startedAt": "2027-01-01T05:29:39.180Z",
+            "before": {
+              "reserveTokenRaw": "19959132332141461768586",
+              "reserveNativeRaw": "10035801110869152",
+              "reserveTokenUi": "19959.132332141461768586",
+              "reserveNativeUi": "0.010035801110869152",
+              "priceNativePerToken": 5.028175044817886e-7,
+              "indexPrice": 1.0056350089635773,
+              "walletTokenRaw": "9980040867667858538231414",
+              "walletNativeUi": "0.039962917298251126",
+              "botState": "ACTIVE",
+              "fair": 1.005635
+            },
+            "txHash": "0xa8a6bd63cee8492876d4b66033953a05908af9d3d272da82d09f576cfec13894",
+            "explorer": "https://sepolia.etherscan.io/tx/0xa8a6bd63cee8492876d4b66033953a05908af9d3d272da82d09f576cfec13894",
+            "amountInUi": "0.00035",
+            "amountInSymbol": "ETH",
+            "amountOutUi": "670.669826647183753542",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "19288462505494278015044",
+              "reserveNativeRaw": "10385801110869152",
+              "indexPrice": 1.0768925836272103,
+              "swaps": 9
+            },
+            "after": {
+              "reserveTokenRaw": "19288462505494278015044",
+              "reserveNativeRaw": "10385801110869152",
+              "reserveTokenUi": "19288.462505494278015044",
+              "reserveNativeUi": "0.010385801110869152",
+              "priceNativePerToken": 5.384462918136051e-7,
+              "indexPrice": 1.0768925836272103,
+              "walletTokenRaw": "9980711537494505721984956",
+              "walletNativeUi": "0.039612758980164045",
+              "swaps": 9
+            },
+            "accuracy": {
+              "amountInRaw": "350000000000000",
+              "expectedOutRaw": "670669826647183753542",
+              "deltaInRaw": "350000000000000",
+              "deltaOutRaw": "670669826647183753542",
+              "reportedOut": "670.669826647183753542",
+              "reportedOutNumeric": 670.6698266471838,
+              "chainOutNumeric": 670.6698266471838,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200305882430889690478943357709550059072",
+              "kAfter": "200326135316520459470867934624171522688",
+              "kGrew": true,
+              "kGrowthBps": 1.01,
+              "priceImpactPct": 7.085828757798729,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.076893,
+              "syncIdx": 1.0768925836272103,
+              "realMarketPrice": 1.076893,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.076893,
+              "syncIdx": 1.0768925836272103,
+              "fairErr": 4.163727898021108e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 5924,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.72,
+              "ownBid": 1.0752,
+              "ownAsk": 1.0784,
+              "openOrders": 43,
+              "bandOutside": false,
+              "inventoryPct": 51.87537558886815,
+              "breakerTrips": 3,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 3,
+            "chain": "sepolia",
+            "direction": "sell",
+            "amount": "500",
+            "note": "",
+            "status": 200,
+            "durationMs": 4144,
+            "startedAt": "2027-01-01T05:29:50.188Z",
+            "before": {
+              "reserveTokenRaw": "19288462505494278015044",
+              "reserveNativeRaw": "10385801110869152",
+              "reserveTokenUi": "19288.462505494278015044",
+              "reserveNativeUi": "0.010385801110869152",
+              "priceNativePerToken": 5.384462918136051e-7,
+              "indexPrice": 1.0768925836272103,
+              "walletTokenRaw": "9980711537494505721984956",
+              "walletNativeUi": "0.039612758980164045",
+              "botState": "ACTIVE",
+              "fair": 1.076893
+            },
+            "txHash": "0xdf02aed4c21639cd84c8f29ce83d5e1e2fc4d4ed299c9796e18dfd1e2ce77fec",
+            "explorer": "https://sepolia.etherscan.io/tx/0xdf02aed4c21639cd84c8f29ce83d5e1e2fc4d4ed299c9796e18dfd1e2ce77fec",
+            "amountInUi": "500",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.000261653189686424",
+            "amountOutSymbol": "ETH",
+            "historyLive": {
+              "reserveTokenRaw": "19788462505494278015044",
+              "reserveNativeRaw": "10124147921182728",
+              "indexPrice": 1.0232374464031002,
+              "swaps": 10
+            },
+            "after": {
+              "reserveTokenRaw": "19788462505494278015044",
+              "reserveNativeRaw": "10124147921182728",
+              "reserveTokenUi": "19788.462505494278015044",
+              "reserveNativeUi": "0.010124147921182728",
+              "priceNativePerToken": 5.116187232015501e-7,
+              "indexPrice": 1.0232374464031002,
+              "walletTokenRaw": "9980211537494505721984956",
+              "walletNativeUi": "0.0398742485850357",
+              "swaps": 10
+            },
+            "accuracy": {
+              "amountInRaw": "500000000000000000000",
+              "expectedOutRaw": "261653189686424",
+              "deltaInRaw": "500000000000000000000",
+              "deltaOutRaw": "261653189686424",
+              "reportedOut": "0.000261653189686424",
+              "reportedOutNumeric": 0.000261653189686424,
+              "chainOutNumeric": 0.000261653189686424,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200326135316520459470867934624171522688",
+              "kAfter": "200341321538402252020107677756656960032",
+              "kGrew": true,
+              "kGrowthBps": 0.75,
+              "priceImpactPct": -4.982403820015902,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.076893,
+              "syncIdx": 1.0232374464031002,
+              "realMarketPrice": 1.023237,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.023237,
+              "syncIdx": 1.0232374464031002,
+              "fairErr": 4.4640310026267116e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6839,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.32,
+              "ownBid": 1.0217,
+              "ownAsk": 1.0247,
+              "openOrders": 41,
+              "bandOutside": false,
+              "inventoryPct": 50.831233588358124,
+              "breakerTrips": 4,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 4,
+            "chain": "sepolia",
+            "direction": "buy",
+            "amount": "0.00030",
+            "note": "",
+            "status": 200,
+            "durationMs": 28111,
+            "startedAt": "2027-01-01T05:30:26.102Z",
+            "before": {
+              "reserveTokenRaw": "19788462505494278015044",
+              "reserveNativeRaw": "10124147921182728",
+              "reserveTokenUi": "19788.462505494278015044",
+              "reserveNativeUi": "0.010124147921182728",
+              "priceNativePerToken": 5.116187232015501e-7,
+              "indexPrice": 1.0232374464031002,
+              "walletTokenRaw": "9980211537494505721984956",
+              "walletNativeUi": "0.0398742485850357",
+              "botState": "ACTIVE",
+              "fair": 1.023237
+            },
+            "txHash": "0x72e2efadb8716f3ba0a8fcc68e7ff487dc8a4cccea61ef16c6e4f43efe26d3b6",
+            "explorer": "https://sepolia.etherscan.io/tx/0x72e2efadb8716f3ba0a8fcc68e7ff487dc8a4cccea61ef16c6e4f43efe26d3b6",
+            "amountInUi": "0.00030",
+            "amountInSymbol": "ETH",
+            "amountOutUi": "567.839235922322683319",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "19220623269571955331725",
+              "reserveNativeRaw": "10424147921182728",
+              "indexPrice": 1.0846836520317351,
+              "swaps": 11
+            },
+            "after": {
+              "reserveTokenRaw": "19220623269571955331725",
+              "reserveNativeRaw": "10424147921182728",
+              "reserveTokenUi": "19220.623269571955331725",
+              "reserveNativeUi": "0.010424147921182728",
+              "priceNativePerToken": 5.423418260158676e-7,
+              "indexPrice": 1.0846836520317351,
+              "walletTokenRaw": "9980779376730428044668275",
+              "walletNativeUi": "0.03957409937398512",
+              "swaps": 11
+            },
+            "accuracy": {
+              "amountInRaw": "300000000000000",
+              "expectedOutRaw": "567839235922322683319",
+              "deltaInRaw": "300000000000000",
+              "deltaOutRaw": "567839235922322683319",
+              "reportedOut": "567.839235922322683319",
+              "reportedOutNumeric": 567.8392359223227,
+              "chainOutNumeric": 567.8392359223227,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200341321538402252020107677756656960032",
+              "kAfter": "200358620099344866779908368347580445800",
+              "kGrew": true,
+              "kGrowthBps": 0.86,
+              "priceImpactPct": 6.005077887310661,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.023237,
+              "syncIdx": 1.0846836520317351,
+              "realMarketPrice": 1.084684,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.084684,
+              "syncIdx": 1.0846836520317351,
+              "fairErr": 3.4796826486882537e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6754,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.43,
+              "ownBid": 1.0829,
+              "ownAsk": 1.0862,
+              "openOrders": 40,
+              "bandOutside": false,
+              "inventoryPct": 53.766336685068225,
+              "breakerTrips": 5,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 5,
+            "chain": "sepolia",
+            "direction": "sell",
+            "amount": "400",
+            "note": "",
+            "status": 200,
+            "durationMs": 4069,
+            "startedAt": "2027-01-01T05:30:37.923Z",
+            "before": {
+              "reserveTokenRaw": "19220623269571955331725",
+              "reserveNativeRaw": "10424147921182728",
+              "reserveTokenUi": "19220.623269571955331725",
+              "reserveNativeUi": "0.010424147921182728",
+              "priceNativePerToken": 5.423418260158676e-7,
+              "indexPrice": 1.0846836520317351,
+              "walletTokenRaw": "9980779376730428044668275",
+              "walletNativeUi": "0.03957409937398512",
+              "botState": "ACTIVE",
+              "fair": 1.084684
+            },
+            "txHash": "0xad52bc5e9d289fa257f11aa8430e1f4a121e77574e402f657e973074da196d7e",
+            "explorer": "https://sepolia.etherscan.io/tx/0xad52bc5e9d289fa257f11aa8430e1f4a121e77574e402f657e973074da196d7e",
+            "amountInUi": "400",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.00021188952059641",
+            "amountOutSymbol": "ETH",
+            "historyLive": {
+              "reserveTokenRaw": "19620623269571955331725",
+              "reserveNativeRaw": "10212258400586318",
+              "indexPrice": 1.0409718651928541,
+              "swaps": 12
+            },
+            "after": {
+              "reserveTokenRaw": "19620623269571955331725",
+              "reserveNativeRaw": "10212258400586318",
+              "reserveTokenUi": "19620.623269571955331725",
+              "reserveNativeUi": "0.010212258400586318",
+              "priceNativePerToken": 5.204859325964271e-7,
+              "indexPrice": 1.0409718651928541,
+              "walletTokenRaw": "9980379376730428044668275",
+              "walletNativeUi": "0.03978585587486986",
+              "swaps": 12
+            },
+            "accuracy": {
+              "amountInRaw": "400000000000000000000",
+              "expectedOutRaw": "211889520596410",
+              "deltaInRaw": "400000000000000000000",
+              "deltaOutRaw": "211889520596410",
+              "reportedOut": "0.00021188952059641",
+              "reportedOutNumeric": 0.00021188952059641,
+              "chainOutNumeric": 0.00021188952059641,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200358620099344866779908368347580445800",
+              "kAfter": "200370874809425589835002307446186338550",
+              "kGrew": true,
+              "kGrowthBps": 0.61,
+              "priceImpactPct": -4.029911095000271,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.084684,
+              "syncIdx": 1.0409718651928541,
+              "realMarketPrice": 1.040972,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.040972,
+              "syncIdx": 1.0409718651928541,
+              "fairErr": 1.3480714589064746e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6842,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.78,
+              "ownBid": 1.0393,
+              "ownAsk": 1.0424,
+              "openOrders": 42,
+              "bandOutside": false,
+              "inventoryPct": 53.08118393721427,
+              "breakerTrips": 6,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 6,
+            "chain": "sepolia",
+            "direction": "buy",
+            "amount": "0.00025",
+            "note": "",
+            "status": 200,
+            "durationMs": 17305,
+            "startedAt": "2027-01-01T05:31:03.041Z",
+            "before": {
+              "reserveTokenRaw": "19620623269571955331725",
+              "reserveNativeRaw": "10212258400586318",
+              "reserveTokenUi": "19620.623269571955331725",
+              "reserveNativeUi": "0.010212258400586318",
+              "priceNativePerToken": 5.204859325964271e-7,
+              "indexPrice": 1.0409718651928541,
+              "walletTokenRaw": "9980379376730428044668275",
+              "walletNativeUi": "0.03978585587486986",
+              "botState": "ACTIVE",
+              "fair": 1.040972
+            },
+            "txHash": "0x81290360b54a8228297ec7fcfab5849cb25def4a823ef7dd44b5dfa81b96597f",
+            "explorer": "https://sepolia.etherscan.io/tx/0x81290360b54a8228297ec7fcfab5849cb25def4a823ef7dd44b5dfa81b96597f",
+            "amountInUi": "0.00025",
+            "amountInSymbol": "ETH",
+            "amountOutUi": "467.469906124314142501",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "19153153363447641189224",
+              "reserveNativeRaw": "10462258400586318",
+              "indexPrice": 1.0924841671818653,
+              "swaps": 13
+            },
+            "after": {
+              "reserveTokenRaw": "19153153363447641189224",
+              "reserveNativeRaw": "10462258400586318",
+              "reserveTokenUi": "19153.153363447641189224",
+              "reserveNativeUi": "0.010462258400586318",
+              "priceNativePerToken": 5.462420835909326e-7,
+              "indexPrice": 1.0924841671818653,
+              "walletTokenRaw": "9980846846636552358810776",
+              "walletNativeUi": "0.03953571963290138",
+              "swaps": 13
+            },
+            "accuracy": {
+              "amountInRaw": "250000000000000",
+              "expectedOutRaw": "467469906124314142501",
+              "deltaInRaw": "250000000000000",
+              "deltaOutRaw": "467469906124314142501",
+              "reportedOut": "467.469906124314142501",
+              "reportedOutNumeric": 467.46990612431415,
+              "chainOutNumeric": 467.4699061243141,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 1.2159802827113254e-16,
+              "walletTokenDeltaExact": true,
+              "kBefore": "200370874809425589835002307446186338550",
+              "kAfter": "200385239674448175565894677568383437232",
+              "kGrew": true,
+              "kGrowthBps": 0.71,
+              "priceImpactPct": 4.9484816748114335,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.092484,
+              "syncIdx": 1.0924841671818653,
+              "realMarketPrice": 1.092484,
+              "syncEnabled": true,
+              "syncChain": "sepolia"
+            },
+            "tracking": {
+              "after350msFair": 1.092484,
+              "syncIdx": 1.0924841671818653,
+              "fairErr": 1.671818652404511e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "sepolia",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6343,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.21,
+              "ownBid": 1.0907,
+              "ownAsk": 1.094,
+              "openOrders": 44,
+              "bandOutside": false,
+              "inventoryPct": 53.94067908638841,
+              "breakerTrips": 7,
+              "syncErr": null
+            }
+          }
+        ],
+        "final": {
+          "indexPrice": 1.0924841671818653,
+          "reserveTokenUi": "19153.153363447641189224",
+          "reserveNativeUi": "0.010462258400586318",
+          "walletNativeUi": "0.03953571963290138",
+          "walletTokenUi": "9980846.846636552358810776",
+          "fair": 1.092484,
+          "syncIndex": 1.0924841671818653,
+          "fairErr": 1.671818652404511e-7,
+          "botState": "ACTIVE",
+          "quoting": true,
+          "openOrders": 44,
+          "spreadBps": 30.21,
+          "quoteUptimePct": 89.77,
+          "breakerTrips": 7,
+          "inventoryPct": 53.94067908638841,
+          "equity": 20946.57,
+          "pnl": 946.57,
+          "fills": 21,
+          "sampleSummary": {
+            "samples": 742,
+            "sampleErrors": 0,
+            "botStates": {
+              "ACTIVE": 384,
+              "HALTED": 75,
+              "WIDENED": 283
+            },
+            "allSampleErrors": 0,
+            "syncErrors": [],
+            "maxAbsFairVsSync": 0.26959867019631933,
+            "activeSpreadBps": {
+              "min": 29.32,
+              "mean": 29.9,
+              "max": 30.43
+            },
+            "widenedSpreadBps": {
+              "min": 74.28,
+              "mean": 75.01,
+              "max": 75.9
+            },
+            "maxOpenOrders": 45,
+            "minEquity": 19998.21,
+            "maxEquity": 22698.04,
+            "finalTrips": 7
+          }
+        },
+        "bandRecovery": {
+          "indexAfter": 1.0056350089635773,
+          "recoveryMs": 5969,
+          "ok": true
+        }
+      }
+    },
+    "bsc": {
+      "name": "BNB Smart Chain Testnet",
+      "token": "0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1",
+      "pool": "0x1b6679a51229dd1e8971507df584be9d2afc4105",
+      "signerAvailable": true,
+      "live": {
+        "reserveTokenUi": "18691.679277045047461684",
+        "reserveNativeUi": "0.000214149065849402",
+        "priceNativePerToken": 1.1456919556307338e-8,
+        "indexPrice": 1.1456919556307337,
+        "swaps": 9,
+        "mainNativeUi": "0.000609017384150598",
+        "mainTokenUi": "9981308.320722954952538316"
+      },
+      "baselinePriceNative": 1e-8,
+      "readChecks": {},
+      "rpc": {
+        "reserveTokenRaw": "18691679277045047461684",
+        "reserveNativeRaw": "214149065849402",
+        "swaps": 9,
+        "totalSupplyRaw": "10000000000000000000000000",
+        "walletNative": 0.000609017384150598,
+        "walletTokenRaw": "9981308320722954952538316"
+      },
+      "stress": {
+        "baselinePriceNative": 1e-8,
+        "symbols": {
+          "native": "tBNB",
+          "token": "LLT"
+        },
+        "initial": {
+          "indexPrice": 1.1456919556307337,
+          "reserveTokenUi": "18691.679277045047461684",
+          "reserveNativeUi": "0.000214149065849402",
+          "walletNativeUi": "0.000609017384150598",
+          "walletTokenUi": "9981308.320722954952538316",
+          "fair": 1.145692,
+          "riskState": "WIDENED",
+          "bandOutside": false
+        },
+        "bandHalt": null,
+        "swaps": [
+          {
+            "index": 7,
+            "chain": "bsc",
+            "direction": "buy",
+            "amount": "0.000005",
+            "note": "",
+            "status": 200,
+            "durationMs": 11384,
+            "startedAt": "2027-01-01T05:31:32.705Z",
+            "before": {
+              "reserveTokenRaw": "18691679277045047461684",
+              "reserveNativeRaw": "214149065849402",
+              "reserveTokenUi": "18691.679277045047461684",
+              "reserveNativeUi": "0.000214149065849402",
+              "priceNativePerToken": 1.1456919556307338e-8,
+              "indexPrice": 1.1456919556307337,
+              "walletTokenRaw": "9981308320722954952538316",
+              "walletNativeUi": "0.000609017384150598",
+              "botState": "ACTIVE",
+              "fair": 1.145692
+            },
+            "txHash": "0xc3daffd4beca38f5095b030ef92d828c263423242ecafcf6bba0820fce2bd1d9",
+            "explorer": "https://testnet.bscscan.com/tx/0xc3daffd4beca38f5095b030ef92d828c263423242ecafcf6bba0820fce2bd1d9",
+            "amountInUi": "0.000005",
+            "amountInSymbol": "tBNB",
+            "amountOutUi": "425.210114342082049425",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18266469162702965412259",
+              "reserveNativeRaw": "219149065849402",
+              "indexPrice": 1.19973413524748,
+              "swaps": 10
+            },
+            "after": {
+              "reserveTokenRaw": "18266469162702965412259",
+              "reserveNativeRaw": "219149065849402",
+              "reserveTokenUi": "18266.469162702965412259",
+              "reserveNativeUi": "0.000219149065849402",
+              "priceNativePerToken": 1.1997341352474799e-8,
+              "indexPrice": 1.19973413524748,
+              "walletTokenRaw": "9981733530837297034587741",
+              "walletNativeUi": "0.000598315684150598",
+              "swaps": 10
+            },
+            "accuracy": {
+              "amountInRaw": "5000000000000",
+              "expectedOutRaw": "425210114342082049425",
+              "deltaInRaw": "5000000000000",
+              "deltaOutRaw": "425210114342082049425",
+              "reportedOut": "425.210114342082049425",
+              "reportedOutNumeric": 425.210114342082,
+              "chainOutNumeric": 425.2101143420821,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 1.3368312968933145e-16,
+              "walletTokenDeltaExact": true,
+              "kBefore": "4002805656335822638080869329509312968",
+              "kAfter": "4003079653373263182562123614938619118",
+              "kGrew": true,
+              "kGrowthBps": 0.68,
+              "priceImpactPct": 4.716990404894195,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.199734,
+              "syncIdx": 1.19973413524748,
+              "realMarketPrice": 1.199734,
+              "syncEnabled": true,
+              "syncChain": "bsc"
+            },
+            "tracking": {
+              "after350msFair": 1.199734,
+              "syncIdx": 1.19973413524748,
+              "fairErr": 1.3524747988213903e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "bsc",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 2802,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.01,
+              "ownBid": 1.1977,
+              "ownAsk": 1.2013,
+              "openOrders": 35,
+              "bandOutside": false,
+              "inventoryPct": 54.240183968007095,
+              "breakerTrips": 2,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 8,
+            "chain": "bsc",
+            "direction": "sell",
+            "amount": "500",
+            "note": "",
+            "status": 200,
+            "durationMs": 4419,
+            "startedAt": "2027-01-01T05:31:44.743Z",
+            "before": {
+              "reserveTokenRaw": "18266469162702965412259",
+              "reserveNativeRaw": "219149065849402",
+              "reserveTokenUi": "18266.469162702965412259",
+              "reserveNativeUi": "0.000219149065849402",
+              "priceNativePerToken": 1.1997341352474799e-8,
+              "indexPrice": 1.19973413524748,
+              "walletTokenRaw": "9981733530837297034587741",
+              "walletNativeUi": "0.000598315684150598",
+              "botState": "ACTIVE",
+              "fair": 1.199734
+            },
+            "txHash": "0xced1cc4c6bed7629f8df1fe6d557dd3aab555bd60b29267892d352639a916dbf",
+            "explorer": "https://testnet.bscscan.com/tx/0xced1cc4c6bed7629f8df1fe6d557dd3aab555bd60b29267892d352639a916dbf",
+            "amountInUi": "500",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.000005821795302656",
+            "amountOutSymbol": "tBNB",
+            "historyLive": {
+              "reserveTokenRaw": "18766469162702965412259",
+              "reserveNativeRaw": "213327270546746",
+              "indexPrice": 1.1367469751354127,
+              "swaps": 11
+            },
+            "after": {
+              "reserveTokenRaw": "18766469162702965412259",
+              "reserveNativeRaw": "213327270546746",
+              "reserveTokenUi": "18766.469162702965412259",
+              "reserveNativeUi": "0.000213327270546746",
+              "priceNativePerToken": 1.1367469751354128e-8,
+              "indexPrice": 1.1367469751354127,
+              "walletTokenRaw": "9981233530837297034587741",
+              "walletNativeUi": "0.000597474779453254",
+              "swaps": 11
+            },
+            "accuracy": {
+              "amountInRaw": "500000000000000000000",
+              "expectedOutRaw": "5821795302656",
+              "deltaInRaw": "500000000000000000000",
+              "deltaOutRaw": "5821795302656",
+              "reportedOut": "0.000005821795302656",
+              "reportedOutNumeric": 0.000005821795302656,
+              "chainOutNumeric": 0.000005821795302656,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "4003079653373263182562123614938619118",
+              "kAfter": "4003399644279101381132832530220959214",
+              "kGrew": true,
+              "kGrowthBps": 0.79,
+              "priceImpactPct": -5.250093188277449,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.136747,
+              "syncIdx": 1.1367469751354127,
+              "realMarketPrice": 1.136747,
+              "syncEnabled": true,
+              "syncChain": "bsc"
+            },
+            "tracking": {
+              "after350msFair": 1.136747,
+              "syncIdx": 1.1367469751354127,
+              "fairErr": 2.4864587278017325e-8,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "bsc",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 5295,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.91,
+              "ownBid": 1.1349,
+              "ownAsk": 1.1383,
+              "openOrders": 43,
+              "bandOutside": false,
+              "inventoryPct": 52.40948232625316,
+              "breakerTrips": 3,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 9,
+            "chain": "bsc",
+            "direction": "buy",
+            "amount": "0.000004",
+            "note": "",
+            "status": 200,
+            "durationMs": 11090,
+            "startedAt": "2027-01-01T05:32:03.144Z",
+            "before": {
+              "reserveTokenRaw": "18766469162702965412259",
+              "reserveNativeRaw": "213327270546746",
+              "reserveTokenUi": "18766.469162702965412259",
+              "reserveNativeUi": "0.000213327270546746",
+              "priceNativePerToken": 1.1367469751354128e-8,
+              "indexPrice": 1.1367469751354127,
+              "walletTokenRaw": "9981233530837297034587741",
+              "walletNativeUi": "0.000597474779453254",
+              "botState": "ACTIVE",
+              "fair": 1.136747
+            },
+            "txHash": "0x6f7c7488f13eaf2a3e1d4fa634f1dd3d27ff83137cbf3d4310f2a410d50b2d7c",
+            "explorer": "https://testnet.bscscan.com/tx/0x6f7c7488f13eaf2a3e1d4fa634f1dd3d27ff83137cbf3d4310f2a410d50b2d7c",
+            "amountInUi": "0.000004",
+            "amountInSymbol": "tBNB",
+            "amountOutUi": "344.387574939243326142",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18422081587763722086117",
+              "reserveNativeRaw": "217327270546746",
+              "indexPrice": 1.179710715704889,
+              "swaps": 12
+            },
+            "after": {
+              "reserveTokenRaw": "18422081587763722086117",
+              "reserveNativeRaw": "217327270546746",
+              "reserveTokenUi": "18422.081587763722086117",
+              "reserveNativeUi": "0.000217327270546746",
+              "priceNativePerToken": 1.179710715704889e-8,
+              "indexPrice": 1.179710715704889,
+              "walletTokenRaw": "9981577918412236277913883",
+              "walletNativeUi": "0.000587773079453254",
+              "swaps": 12
+            },
+            "accuracy": {
+              "amountInRaw": "4000000000000",
+              "expectedOutRaw": "344387574939243326142",
+              "deltaInRaw": "4000000000000",
+              "deltaOutRaw": "344387574939243326142",
+              "reportedOut": "344.387574939243326142",
+              "reportedOutNumeric": 344.38757493924334,
+              "chainOutNumeric": 344.38757493924334,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "4003399644279101381132832530220959214",
+              "kAfter": "4003620709258154545797976506286125282",
+              "kGrew": true,
+              "kGrowthBps": 0.55,
+              "priceImpactPct": 3.779534189159217,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.179711,
+              "syncIdx": 1.179710715704889,
+              "realMarketPrice": 1.179711,
+              "syncEnabled": true,
+              "syncChain": "bsc"
+            },
+            "tracking": {
+              "after350msFair": 1.179711,
+              "syncIdx": 1.179710715704889,
+              "fairErr": 2.842951110082481e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "bsc",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 2912,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.67,
+              "ownBid": 1.1778,
+              "ownAsk": 1.1813,
+              "openOrders": 42,
+              "bandOutside": false,
+              "inventoryPct": 53.32059098394627,
+              "breakerTrips": 4,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 10,
+            "chain": "bsc",
+            "direction": "sell",
+            "amount": "400",
+            "note": "",
+            "status": 200,
+            "durationMs": 5139,
+            "startedAt": "2027-01-01T05:32:14.126Z",
+            "before": {
+              "reserveTokenRaw": "18422081587763722086117",
+              "reserveNativeRaw": "217327270546746",
+              "reserveTokenUi": "18422.081587763722086117",
+              "reserveNativeUi": "0.000217327270546746",
+              "priceNativePerToken": 1.179710715704889e-8,
+              "indexPrice": 1.179710715704889,
+              "walletTokenRaw": "9981577918412236277913883",
+              "walletNativeUi": "0.000587773079453254",
+              "botState": "ACTIVE",
+              "fair": 1.179711
+            },
+            "txHash": "0x03d8c15623652c4ed66ce5630355d079d41d9e07aa4b64bb340aa3895021a101",
+            "explorer": "https://testnet.bscscan.com/tx/0x03d8c15623652c4ed66ce5630355d079d41d9e07aa4b64bb340aa3895021a101",
+            "amountInUi": "400",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.000004604997650609",
+            "amountOutSymbol": "tBNB",
+            "historyLive": {
+              "reserveTokenRaw": "18822081587763722086117",
+              "reserveNativeRaw": "212722272896137",
+              "indexPrice": 1.1301740028288276,
+              "swaps": 13
+            },
+            "after": {
+              "reserveTokenRaw": "18822081587763722086117",
+              "reserveNativeRaw": "212722272896137",
+              "reserveTokenUi": "18822.081587763722086117",
+              "reserveNativeUi": "0.000212722272896137",
+              "priceNativePerToken": 1.1301740028288276e-8,
+              "indexPrice": 1.1301740028288276,
+              "walletTokenRaw": "9981177918412236277913883",
+              "walletNativeUi": "0.000585715377103863",
+              "swaps": 13
+            },
+            "accuracy": {
+              "amountInRaw": "400000000000000000000",
+              "expectedOutRaw": "4604997650609",
+              "deltaInRaw": "400000000000000000000",
+              "deltaOutRaw": "4604997650609",
+              "reportedOut": "0.000004604997650609",
+              "reportedOutNumeric": 0.000004604997650609,
+              "chainOutNumeric": 0.000004604997650609,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "4003620709258154545797976506286125282",
+              "kAfter": "4003875975985630089149206516910630029",
+              "kGrew": true,
+              "kGrowthBps": 0.63,
+              "priceImpactPct": -4.199055939443818,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.179711,
+              "syncIdx": 1.1301740028288276,
+              "realMarketPrice": 1.130174,
+              "syncEnabled": true,
+              "syncChain": "bsc"
+            },
+            "tracking": {
+              "after350msFair": 1.130174,
+              "syncIdx": 1.1301740028288276,
+              "fairErr": 2.828827616596641e-9,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "bsc",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6947,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.09,
+              "ownBid": 1.1284,
+              "ownAsk": 1.1318,
+              "openOrders": 45,
+              "bandOutside": false,
+              "inventoryPct": 51.880446466808806,
+              "breakerTrips": 5,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 11,
+            "chain": "bsc",
+            "direction": "buy",
+            "amount": "0.0000035",
+            "note": "",
+            "status": 200,
+            "durationMs": 4632,
+            "startedAt": "2027-01-01T05:32:28.578Z",
+            "before": {
+              "reserveTokenRaw": "18822081587763722086117",
+              "reserveNativeRaw": "212722272896137",
+              "reserveTokenUi": "18822.081587763722086117",
+              "reserveNativeUi": "0.000212722272896137",
+              "priceNativePerToken": 1.1301740028288276e-8,
+              "indexPrice": 1.1301740028288276,
+              "walletTokenRaw": "9981177918412236277913883",
+              "walletNativeUi": "0.000585715377103863",
+              "botState": "ACTIVE",
+              "fair": 1.130174
+            },
+            "txHash": "0xf4d356c2078ef2515cec475495712941a6ea69ac44afd0a4831aed4199803ff7",
+            "explorer": "https://testnet.bscscan.com/tx/0xf4d356c2078ef2515cec475495712941a6ea69ac44afd0a4831aed4199803ff7",
+            "amountInUi": "0.0000035",
+            "amountInSymbol": "tBNB",
+            "amountOutUi": "303.774641041644174306",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18518306946722077911811",
+              "reserveNativeRaw": "216222272896137",
+              "indexPrice": 1.1676136134810666,
+              "swaps": 14
+            },
+            "after": {
+              "reserveTokenRaw": "18518306946722077911811",
+              "reserveNativeRaw": "216222272896137",
+              "reserveTokenUi": "18518.306946722077911811",
+              "reserveNativeUi": "0.000216222272896137",
+              "priceNativePerToken": 1.1676136134810665e-8,
+              "indexPrice": 1.1676136134810666,
+              "walletTokenRaw": "9981481693053277922088189",
+              "walletNativeUi": "0.000576513677103863",
+              "swaps": 14
+            },
+            "accuracy": {
+              "amountInRaw": "3500000000000",
+              "expectedOutRaw": "303774641041644174306",
+              "deltaInRaw": "3500000000000",
+              "deltaOutRaw": "303774641041644174306",
+              "reportedOut": "303.774641041644174306",
+              "reportedOutNumeric": 303.7746410416442,
+              "chainOutNumeric": 303.7746410416442,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "4003875975985630089149206516910630029",
+              "kAfter": "4004070418208570670967472788248574107",
+              "kGrew": true,
+              "kGrowthBps": 0.48,
+              "priceImpactPct": 3.3127297706837755,
+              "swapsCounterDelta": 1
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.130174,
+              "syncIdx": 1.1676136134810666,
+              "realMarketPrice": 1.167614,
+              "syncEnabled": true,
+              "syncChain": "bsc"
+            },
+            "tracking": {
+              "after350msFair": 1.167614,
+              "syncIdx": 1.1676136134810666,
+              "fairErr": 3.8651893330410303e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "bsc",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6799,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.98,
+              "ownBid": 1.1657,
+              "ownAsk": 1.1692,
+              "openOrders": 42,
+              "bandOutside": false,
+              "inventoryPct": 52.82988976206469,
+              "breakerTrips": 6,
+              "syncErr": null
+            }
+          }
+        ],
+        "final": {
+          "indexPrice": 1.1676136134810666,
+          "reserveTokenUi": "18518.306946722077911811",
+          "reserveNativeUi": "0.000216222272896137",
+          "walletNativeUi": "0.000576513677103863",
+          "walletTokenUi": "9981481.693053277922088189",
+          "fair": 1.167614,
+          "syncIndex": 1.1676136134810666,
+          "fairErr": 3.8651893330410303e-7,
+          "botState": "ACTIVE",
+          "quoting": true,
+          "openOrders": 42,
+          "spreadBps": 29.98,
+          "quoteUptimePct": 100,
+          "breakerTrips": 6,
+          "inventoryPct": 52.82988976206469,
+          "equity": 21680.34,
+          "pnl": 1680.34,
+          "fills": 14,
+          "sampleSummary": {
+            "samples": 547,
+            "sampleErrors": 0,
+            "botStates": {
+              "WIDENED": 298,
+              "ACTIVE": 249
+            },
+            "allSampleErrors": 0,
+            "syncErrors": [],
+            "maxAbsFairVsSync": 0.049536997171172326,
+            "activeSpreadBps": {
+              "min": 29.67,
+              "mean": 30.14,
+              "max": 30.55
+            },
+            "widenedSpreadBps": {
+              "min": 74.33,
+              "mean": 75.01,
+              "max": 75.45
+            },
+            "maxOpenOrders": 46,
+            "minEquity": 20924.84,
+            "maxEquity": 21994.69,
+            "finalTrips": 6
+          }
+        }
+      }
+    },
+    "solana": {
+      "name": "Solana Devnet",
+      "token": "GUKwhppytCZGNkgcn36kgfc6CX7XiRPjuUaicqM5PnxC",
+      "pool": "HFqoDnTEvYQudftjBfGERuP2QtdudgrH9QCuHcB62SQT",
+      "signerAvailable": true,
+      "live": {
+        "reserveTokenUi": "18596.758725",
+        "reserveNativeUi": "0.021168522",
+        "priceNativePerToken": 0.0000011382909416113855,
+        "indexPrice": 1.1573643053637808,
+        "swaps": null,
+        "mainNativeUi": "0.076347178",
+        "mainTokenUi": "9981403.241275"
+      },
+      "baselinePriceNative": 9.8352e-7,
+      "readChecks": {},
+      "rpc": {
+        "walletLamports": 76347178,
+        "vaultTokenRaw": "18596758725",
+        "mintSupplyRaw": "10000000000000"
+      },
+      "stress": {
+        "baselinePriceNative": 9.8352e-7,
+        "symbols": {
+          "native": "SOL",
+          "token": "LLT"
+        },
+        "initial": {
+          "indexPrice": 1.1573643053637808,
+          "reserveTokenUi": "18596.758725",
+          "reserveNativeUi": "0.021168522",
+          "walletNativeUi": "0.076347178",
+          "walletTokenUi": "9981403.241275",
+          "fair": 1.157364,
+          "riskState": "WIDENED",
+          "bandOutside": false
+        },
+        "bandHalt": null,
+        "swaps": [
+          {
+            "index": 12,
+            "chain": "solana",
+            "direction": "buy",
+            "amount": "0.00045",
+            "note": "",
+            "status": 200,
+            "durationMs": 1987,
+            "startedAt": "2027-01-01T05:32:48.331Z",
+            "before": {
+              "reserveTokenRaw": "18596758725",
+              "reserveNativeRaw": "21168522",
+              "reserveTokenUi": "18596.758725",
+              "reserveNativeUi": "0.021168522",
+              "priceNativePerToken": 0.0000011382909416113855,
+              "indexPrice": 1.1573643053637808,
+              "walletTokenRaw": "9981403241275",
+              "walletNativeUi": "0.076347178",
+              "botState": "ACTIVE",
+              "fair": 1.157364
+            },
+            "txHash": "3MFHXLCmfy9CXS2KebfnE5w9UdcxtUjxYcWFX5LGEyXowdA5CfoWPVTtyYnQM6Pm53icZfJRLN4xHA4vRKdSSFf3",
+            "explorer": "https://explorer.solana.com/tx/3MFHXLCmfy9CXS2KebfnE5w9UdcxtUjxYcWFX5LGEyXowdA5CfoWPVTtyYnQM6Pm53icZfJRLN4xHA4vRKdSSFf3?cluster=devnet",
+            "amountInUi": "0.00045",
+            "amountInSymbol": "SOL",
+            "amountOutUi": "385.963335",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18210795390",
+              "reserveNativeRaw": "21618522",
+              "indexPrice": 1.2070183941219192,
+              "swaps": null
+            },
+            "after": {
+              "reserveTokenRaw": "18210795390",
+              "reserveNativeRaw": "21618522",
+              "reserveTokenUi": "18210.79539",
+              "reserveNativeUi": "0.021618522",
+              "priceNativePerToken": 0.0000011871267309867898,
+              "indexPrice": 1.2070183941219192,
+              "walletTokenRaw": "9981789204610",
+              "walletNativeUi": "0.075887178",
+              "swaps": null
+            },
+            "accuracy": {
+              "amountInRaw": "450000",
+              "expectedOutRaw": "385963335",
+              "deltaInRaw": "450000",
+              "deltaOutRaw": "385963335",
+              "reportedOut": "385.963335",
+              "reportedOutNumeric": 385.963335,
+              "chainOutNumeric": 385.963335,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "393665896198854450",
+              "kAfter": "393690480776213580",
+              "kGrew": true,
+              "kGrowthBps": 0.62,
+              "priceImpactPct": 4.290273039182013,
+              "swapsCounterDelta": null
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.157364,
+              "syncIdx": 1.2070183941219192,
+              "realMarketPrice": 1.207018,
+              "syncEnabled": true,
+              "syncChain": "solana"
+            },
+            "tracking": {
+              "after350msFair": 1.207018,
+              "syncIdx": 1.2070183941219192,
+              "fairErr": 3.9412191932264307e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "solana",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6981,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.83,
+              "ownBid": 1.205,
+              "ownAsk": 1.2086,
+              "openOrders": 29,
+              "bandOutside": false,
+              "inventoryPct": 54.03617759730973,
+              "breakerTrips": 2,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 13,
+            "chain": "solana",
+            "direction": "sell",
+            "amount": "500",
+            "note": "",
+            "status": 200,
+            "durationMs": 1590,
+            "startedAt": "2027-01-01T05:32:57.385Z",
+            "before": {
+              "reserveTokenRaw": "18210795390",
+              "reserveNativeRaw": "21618522",
+              "reserveTokenUi": "18210.79539",
+              "reserveNativeUi": "0.021618522",
+              "priceNativePerToken": 0.0000011871267309867898,
+              "indexPrice": 1.2070183941219192,
+              "walletTokenRaw": "9981789204610",
+              "walletNativeUi": "0.075887178",
+              "botState": "ACTIVE",
+              "fair": 1.207018
+            },
+            "txHash": "2VRFVKBw4hhnbMUxV5ehr5VACpw2jQQT9BXftNYiF4yAgHYwVrg2G5pXGLQrHfuEpJeZ6CyXoZ5xo1mSrUvZUmhh",
+            "explorer": "https://explorer.solana.com/tx/2VRFVKBw4hhnbMUxV5ehr5VACpw2jQQT9BXftNYiF4yAgHYwVrg2G5pXGLQrHfuEpJeZ6CyXoZ5xo1mSrUvZUmhh?cluster=devnet",
+            "amountInUi": "500",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.000576014",
+            "amountOutSymbol": "SOL",
+            "historyLive": {
+              "reserveTokenRaw": "18710795390",
+              "reserveNativeRaw": "21042508",
+              "indexPrice": 1.1434628400048679,
+              "swaps": null
+            },
+            "after": {
+              "reserveTokenRaw": "18710795390",
+              "reserveNativeRaw": "21042508",
+              "reserveTokenUi": "18710.79539",
+              "reserveNativeUi": "0.021042508",
+              "priceNativePerToken": 0.0000011246185724015875,
+              "indexPrice": 1.1434628400048679,
+              "walletTokenRaw": "9981289204610",
+              "walletNativeUi": "0.076453192",
+              "swaps": null
+            },
+            "accuracy": {
+              "amountInRaw": "500000000",
+              "expectedOutRaw": "576014",
+              "deltaInRaw": "500000000",
+              "deltaOutRaw": "576014",
+              "reportedOut": "0.000576014",
+              "reportedOutNumeric": 0.000576014,
+              "chainOutNumeric": 0.000576014,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "393690480776213580",
+              "kAfter": "393722061680438120",
+              "kGrew": true,
+              "kGrowthBps": 0.8,
+              "priceImpactPct": -5.265500047601734,
+              "swapsCounterDelta": null
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.143463,
+              "syncIdx": 1.1434628400048679,
+              "realMarketPrice": 1.143463,
+              "syncEnabled": true,
+              "syncChain": "solana"
+            },
+            "tracking": {
+              "after350msFair": 1.143463,
+              "syncIdx": 1.1434628400048679,
+              "fairErr": 1.599951320319093e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "solana",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6466,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 29.74,
+              "ownBid": 1.1416,
+              "ownAsk": 1.145,
+              "openOrders": 46,
+              "bandOutside": false,
+              "inventoryPct": 52.97744642129582,
+              "breakerTrips": 3,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 14,
+            "chain": "solana",
+            "direction": "buy",
+            "amount": "0.00035",
+            "note": "",
+            "status": 200,
+            "durationMs": 1611,
+            "startedAt": "2027-01-01T05:33:05.933Z",
+            "before": {
+              "reserveTokenRaw": "18710795390",
+              "reserveNativeRaw": "21042508",
+              "reserveTokenUi": "18710.79539",
+              "reserveNativeUi": "0.021042508",
+              "priceNativePerToken": 0.0000011246185724015875,
+              "indexPrice": 1.1434628400048679,
+              "walletTokenRaw": "9981289204610",
+              "walletNativeUi": "0.076453192",
+              "botState": "ACTIVE",
+              "fair": 1.143463
+            },
+            "txHash": "5CtuaV2o7g8Pz7bUmcaoVA19jmsndWzS8fjBCLPJ2jPD4KZGThyTzaUgr4rYHELf3EBBGL68vWvTcPorfn6ieMip",
+            "explorer": "https://explorer.solana.com/tx/5CtuaV2o7g8Pz7bUmcaoVA19jmsndWzS8fjBCLPJ2jPD4KZGThyTzaUgr4rYHELf3EBBGL68vWvTcPorfn6ieMip?cluster=devnet",
+            "amountInUi": "0.00035",
+            "amountInSymbol": "SOL",
+            "amountOutUi": "305.22146",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18405573930",
+              "reserveNativeRaw": "21392508",
+              "indexPrice": 1.1817596108409898,
+              "swaps": null
+            },
+            "after": {
+              "reserveTokenRaw": "18405573930",
+              "reserveNativeRaw": "21392508",
+              "reserveTokenUi": "18405.57393",
+              "reserveNativeUi": "0.021392508",
+              "priceNativePerToken": 0.0000011622842124543302,
+              "indexPrice": 1.1817596108409898,
+              "walletTokenRaw": "9981594426070",
+              "walletNativeUi": "0.076093192",
+              "swaps": null
+            },
+            "accuracy": {
+              "amountInRaw": "350000",
+              "expectedOutRaw": "305221460",
+              "deltaInRaw": "350000",
+              "deltaOutRaw": "305221460",
+              "reportedOut": "305.22146",
+              "reportedOutNumeric": 305.22146,
+              "chainOutNumeric": 305.22146,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "393722061680438120",
+              "kAfter": "393741387542116440",
+              "kGrew": true,
+              "kGrowthBps": 0.49,
+              "priceImpactPct": 3.3491924263983064,
+              "swapsCounterDelta": null
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.143463,
+              "syncIdx": 1.1817596108409898,
+              "realMarketPrice": 1.18176,
+              "syncEnabled": true,
+              "syncChain": "solana"
+            },
+            "tracking": {
+              "after350msFair": 1.18176,
+              "syncIdx": 1.1817596108409898,
+              "fairErr": 3.891590101279263e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "solana",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6988,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.47,
+              "ownBid": 1.1798,
+              "ownAsk": 1.1834,
+              "openOrders": 42,
+              "bandOutside": false,
+              "inventoryPct": 53.797234559692264,
+              "breakerTrips": 4,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 15,
+            "chain": "solana",
+            "direction": "sell",
+            "amount": "400",
+            "note": "",
+            "status": 200,
+            "durationMs": 1630,
+            "startedAt": "2027-01-01T05:33:15.026Z",
+            "before": {
+              "reserveTokenRaw": "18405573930",
+              "reserveNativeRaw": "21392508",
+              "reserveTokenUi": "18405.57393",
+              "reserveNativeUi": "0.021392508",
+              "priceNativePerToken": 0.0000011622842124543302,
+              "indexPrice": 1.1817596108409898,
+              "walletTokenRaw": "9981594426070",
+              "walletNativeUi": "0.076093192",
+              "botState": "ACTIVE",
+              "fair": 1.18176
+            },
+            "txHash": "2G2mZxe2A6n9d9CsJzYZzD7QFtmsP2rZUY6J71ei6HqEeNbZ12yx46SqkufvkzK2DJ5agxjb6qZXvHqSM2wpd59S",
+            "explorer": "https://explorer.solana.com/tx/2G2mZxe2A6n9d9CsJzYZzD7QFtmsP2rZUY6J71ei6HqEeNbZ12yx46SqkufvkzK2DJ5agxjb6qZXvHqSM2wpd59S?cluster=devnet",
+            "amountInUi": "400",
+            "amountInSymbol": "LLT",
+            "amountOutUi": "0.000453688",
+            "amountOutSymbol": "SOL",
+            "historyLive": {
+              "reserveTokenRaw": "18805573930",
+              "reserveNativeRaw": "20938820",
+              "indexPrice": 1.1320938092012756,
+              "swaps": null
+            },
+            "after": {
+              "reserveTokenRaw": "18805573930",
+              "reserveNativeRaw": "20938820",
+              "reserveTokenUi": "18805.57393",
+              "reserveNativeUi": "0.02093882",
+              "priceNativePerToken": 0.0000011134369032256385,
+              "indexPrice": 1.1320938092012756,
+              "walletTokenRaw": "9981194426070",
+              "walletNativeUi": "0.07653688",
+              "swaps": null
+            },
+            "accuracy": {
+              "amountInRaw": "400000000",
+              "expectedOutRaw": "453688",
+              "deltaInRaw": "400000000",
+              "deltaOutRaw": "453688",
+              "reportedOut": "0.000453688",
+              "reportedOutNumeric": 0.000453688,
+              "chainOutNumeric": 0.000453688,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "393741387542116440",
+              "kAfter": "393766527516962600",
+              "kGrew": true,
+              "kGrowthBps": 0.63,
+              "priceImpactPct": -4.202699193990056,
+              "swapsCounterDelta": null
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.132094,
+              "syncIdx": 1.1320938092012756,
+              "realMarketPrice": 1.132094,
+              "syncEnabled": true,
+              "syncChain": "solana"
+            },
+            "tracking": {
+              "after350msFair": 1.132094,
+              "syncIdx": 1.1320938092012756,
+              "fairErr": 1.9079872437544054e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "solana",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 6832,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.04,
+              "ownBid": 1.1302,
+              "ownAsk": 1.1336,
+              "openOrders": 42,
+              "bandOutside": false,
+              "inventoryPct": 53.365719260095155,
+              "breakerTrips": 5,
+              "syncErr": null
+            }
+          },
+          {
+            "index": 16,
+            "chain": "solana",
+            "direction": "buy",
+            "amount": "0.00030",
+            "note": "",
+            "status": 200,
+            "durationMs": 1595,
+            "startedAt": "2027-01-01T05:33:23.925Z",
+            "before": {
+              "reserveTokenRaw": "18805573930",
+              "reserveNativeRaw": "20938820",
+              "reserveTokenUi": "18805.57393",
+              "reserveNativeUi": "0.02093882",
+              "priceNativePerToken": 0.0000011134369032256385,
+              "indexPrice": 1.1320938092012756,
+              "walletTokenRaw": "9981194426070",
+              "walletNativeUi": "0.07653688",
+              "botState": "ACTIVE",
+              "fair": 1.132094
+            },
+            "txHash": "5AcK819g8QsMc84ndqCpGe3eiMzwRD1Rf7QcHJGQ15ky7f3mL3BeAzBCiqMer3ZfpTk8ehTHuM5nBUjpcPV2bN1x",
+            "explorer": "https://explorer.solana.com/tx/5AcK819g8QsMc84ndqCpGe3eiMzwRD1Rf7QcHJGQ15ky7f3mL3BeAzBCiqMer3ZfpTk8ehTHuM5nBUjpcPV2bN1x?cluster=devnet",
+            "amountInUi": "0.00030",
+            "amountInSymbol": "SOL",
+            "amountOutUi": "264.84454",
+            "amountOutSymbol": "LLT",
+            "historyLive": {
+              "reserveTokenRaw": "18540729390",
+              "reserveNativeRaw": "21238820",
+              "indexPrice": 1.164716889651558,
+              "swaps": null
+            },
+            "after": {
+              "reserveTokenRaw": "18540729390",
+              "reserveNativeRaw": "21238820",
+              "reserveTokenUi": "18540.72939",
+              "reserveNativeUi": "0.02123882",
+              "priceNativePerToken": 0.0000011455223553101002,
+              "indexPrice": 1.164716889651558,
+              "walletTokenRaw": "9981459270610",
+              "walletNativeUi": "0.07622688",
+              "swaps": null
+            },
+            "accuracy": {
+              "amountInRaw": "300000",
+              "expectedOutRaw": "264844540",
+              "deltaInRaw": "300000",
+              "deltaOutRaw": "264844540",
+              "reportedOut": "264.84454",
+              "reportedOutNumeric": 264.84454,
+              "chainOutNumeric": 264.84454,
+              "deltaInExact": true,
+              "deltaOutExact": true,
+              "reportedOutRelErr": 0,
+              "walletTokenDeltaExact": true,
+              "kBefore": "393766527516962600",
+              "kAfter": "393783214182919800",
+              "kGrew": true,
+              "kGrowthBps": 0.42,
+              "priceImpactPct": 2.881658762298067,
+              "swapsCounterDelta": null
+            },
+            "stateAfterSwapResponse": {
+              "fair": 1.132094,
+              "syncIdx": 1.164716889651558,
+              "realMarketPrice": 1.164717,
+              "syncEnabled": true,
+              "syncChain": "solana"
+            },
+            "tracking": {
+              "after350msFair": 1.164717,
+              "syncIdx": 1.164716889651558,
+              "fairErr": 1.1034844193957838e-7,
+              "syncIdxVsDirectRelErr": 0,
+              "syncChain": "solana",
+              "enabled": true,
+              "lastError": null,
+              "riskState": "WIDENED",
+              "breakerActive": true,
+              "bandOutside": false
+            },
+            "recovery": {
+              "ok": true,
+              "ms": 7080,
+              "state": "ACTIVE",
+              "quoting": true,
+              "spreadBps": 30.06,
+              "ownBid": 1.1627,
+              "ownAsk": 1.1662,
+              "openOrders": 43,
+              "bandOutside": false,
+              "inventoryPct": 54.925540374596174,
+              "breakerTrips": 6,
+              "syncErr": null
+            }
+          }
+        ],
+        "final": {
+          "indexPrice": 1.164716889651558,
+          "reserveTokenUi": "18540.72939",
+          "reserveNativeUi": "0.02123882",
+          "walletNativeUi": "0.07622688",
+          "walletTokenUi": "9981459.27061",
+          "fair": 1.164717,
+          "syncIndex": 1.164716889651558,
+          "fairErr": 1.1034844193957838e-7,
+          "botState": "ACTIVE",
+          "quoting": true,
+          "openOrders": 43,
+          "spreadBps": 30.06,
+          "quoteUptimePct": 100,
+          "breakerTrips": 6,
+          "inventoryPct": 54.925540374596174,
+          "equity": 21655.55,
+          "pnl": 1655.55,
+          "fills": 18,
+          "sampleSummary": {
+            "samples": 338,
+            "sampleErrors": 0,
+            "botStates": {
+              "ACTIVE": 59,
+              "WIDENED": 279
+            },
+            "allSampleErrors": 0,
+            "syncErrors": [],
+            "maxAbsFairVsSync": 0.04966619079872436,
+            "activeSpreadBps": {
+              "min": 29.38,
+              "mean": 29.82,
+              "max": 30.47
+            },
+            "widenedSpreadBps": {
+              "min": 74.32,
+              "mean": 74.85,
+              "max": 75.57
+            },
+            "maxOpenOrders": 46,
+            "minEquity": 21326.49,
+            "maxEquity": 22070.71,
+            "finalTrips": 6
+          }
+        }
+      }
+    }
+  },
+  "phases": {
+    "baseline": {
+      "fair": 0.999507,
+      "bot": "ACTIVE",
+      "sync": false,
+      "auditCount": 2,
+      "fairBeforeAnySync": 0.999507
+    },
+    "sse": {
+      "received": true,
+      "hasSync": true,
+      "hasMarket": true
+    },
+    "secretScan": {
+      "checkedSecrets": 6,
+      "leakedSecret": false,
+      "leakedField": false
+    },
+    "validation": [
+      {
+        "name": "invalid sync chain",
+        "status": 400,
+        "error": "No deployment found for chain: nope",
+        "ok": true
+      },
+      {
+        "name": "sync without chain",
+        "status": 400,
+        "error": "chain is required to enable testnet sync",
+        "ok": true
+      },
+      {
+        "name": "invalid swap chain",
+        "status": 400,
+        "error": "Unknown chain (use sepolia, bsc or solana)",
+        "ok": true
+      },
+      {
+        "name": "invalid swap direction",
+        "status": 400,
+        "error": "direction must be \"buy\" or \"sell\"",
+        "ok": true
+      },
+      {
+        "name": "missing swap amount",
+        "status": 400,
+        "error": "amount is required",
+        "ok": true
+      },
+      {
+        "name": "zero swap amount",
+        "status": 400,
+        "error": "Amount must be positive",
+        "ok": true
+      },
+      {
+        "name": "negative swap amount",
+        "status": 400,
+        "error": "Invalid decimal amount: -1",
+        "ok": true
+      },
+      {
+        "name": "too many decimals",
+        "status": 400,
+        "error": "Too many decimals for SOL",
+        "ok": true
+      },
+      {
+        "name": "buy above pool native reserve",
+        "status": 400,
+        "error": "Amount exceeds pool native reserve",
+        "ok": true
+      },
+      {
+        "name": "sell above pool token reserve",
+        "status": 400,
+        "error": "Amount exceeds pool token reserve",
+        "ok": true
+      }
+    ],
+    "validationAudit": {
+      "testnetSwapAuditEntriesAfterInvalid": 0
+    },
+    "sync_bsc": {
+      "indexPrice": 1.1456919556307337,
+      "fairAfter350ms": 1.145692,
+      "fairErr": 4.4369266261057305e-8,
+      "realMarketEnabled": true,
+      "realMarketPrice": 1.145692,
+      "polls": 1,
+      "lastError": null,
+      "active": {
+        "state": "ACTIVE",
+        "quoting": true,
+        "ownBid": 1.1438,
+        "ownAsk": 1.1473,
+        "spreadBps": 30.55,
+        "reservation": 1.145544,
+        "fair": 1.145692,
+        "desiredBase": 8,
+        "open": 45,
+        "base": 8,
+        "cleanup": 37,
+        "inventoryPct": 53.35994926745479,
+        "breakerTrips": 1,
+        "quoteUptimePct": 100
+      }
+    },
+    "autoStressWhileSynced": {
+      "scenarioFired": false,
+      "autoStressFlagAfterEnable": true,
+      "note": "setRealMarket suppresses auto scenarios in _maybeAutoStress; autoStress flag itself can still be toggled by the API."
+    },
+    "sync_solana": {
+      "indexPrice": 1.1573643053637808,
+      "fairAfter350ms": 1.157364,
+      "fairErr": 3.053637807060028e-7,
+      "realMarketEnabled": true,
+      "realMarketPrice": 1.157364,
+      "polls": 5,
+      "lastError": null
+    },
+    "syncReset": {
+      "syncEnabled": true,
+      "syncChain": "solana",
+      "realMarketEnabled": true,
+      "fair": 1.157364,
+      "index": 1.1573643053637808,
+      "fairErr": 3.053637807060028e-7
+    },
+    "syncDisable": {
+      "enabled": false,
+      "realMarket": false,
+      "scenarioStartStatus": 200,
+      "scenarioActive": true
+    },
+    "history": {
+      "swapCount": 16,
+      "historyLen": 16,
+      "uniqueTx": 16,
+      "chains": {
+        "solana": 5,
+        "bsc": 5,
+        "sepolia": 6
+      },
+      "newestFirst": true
+    },
+    "audit": {
+      "testnetSwapEntries": 16,
+      "testnetSyncEnableEntries": 5,
+      "testnetSyncDisableEntries": 1,
+      "auditTotal": 262,
+      "sampleSwapEntry": {
+        "action": "testnet.swap",
+        "target": "solana:buy",
+        "detail": "Real solana testnet buy swap executed (0.00030 SOL → 264.84454 LLT)"
+      }
+    },
+    "final": {
+      "syncEnabled": true,
+      "syncChain": "solana",
+      "indexPrice": 1.164716889651558,
+      "fair": 1.164717,
+      "botState": "ACTIVE",
+      "auditTotal": 262,
+      "realMarket": true
+    }
+  },
+  "swaps": [
+    {
+      "index": 1,
+      "chain": "sepolia",
+      "direction": "sell",
+      "amount": "2200",
+      "note": "recovery: bring index from above band ceiling back inside",
+      "status": 200,
+      "durationMs": 11626,
+      "startedAt": "2027-01-01T05:29:26.988Z",
+      "before": {
+        "reserveTokenRaw": "17759132332141461768586",
+        "reserveNativeRaw": "11275305707427673",
+        "reserveTokenUi": "17759.132332141461768586",
+        "reserveNativeUi": "0.011275305707427673",
+        "priceNativePerToken": 6.349018350981596e-7,
+        "indexPrice": 1.2698036701963193,
+        "walletTokenRaw": "9982240867667858538231414",
+        "walletNativeUi": "0.03872358216826494",
+        "botState": "HALTED",
+        "fair": 1.269804
+      },
+      "txHash": "0x27c5c8c159e937a85763323e27dd1b5c1b3292686dfe82b494e48f39b43f34c8",
+      "explorer": "https://sepolia.etherscan.io/tx/0x27c5c8c159e937a85763323e27dd1b5c1b3292686dfe82b494e48f39b43f34c8",
+      "amountInUi": "2200",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.001239504596558521",
+      "amountOutSymbol": "ETH",
+      "historyLive": {
+        "reserveTokenRaw": "19959132332141461768586",
+        "reserveNativeRaw": "10035801110869152",
+        "indexPrice": 1.0056350089635773,
+        "swaps": 8
+      },
+      "after": {
+        "reserveTokenRaw": "19959132332141461768586",
+        "reserveNativeRaw": "10035801110869152",
+        "reserveTokenUi": "19959.132332141461768586",
+        "reserveNativeUi": "0.010035801110869152",
+        "priceNativePerToken": 5.028175044817886e-7,
+        "indexPrice": 1.0056350089635773,
+        "walletTokenRaw": "9980040867667858538231414",
+        "walletNativeUi": "0.039962917298251126",
+        "swaps": 8
+      },
+      "accuracy": {
+        "amountInRaw": "2200000000000000000000",
+        "expectedOutRaw": "1239504596558521",
+        "deltaInRaw": "2200000000000000000000",
+        "deltaOutRaw": "1239504596558521",
+        "reportedOut": "0.001239504596558521",
+        "reportedOutNumeric": 0.001239504596558521,
+        "chainOutNumeric": 0.001239504596558521,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200239646143557944812543974499258480378",
+        "kAfter": "200305882430889690478943357709550059072",
+        "kGrew": true,
+        "kGrowthBps": 3.3,
+        "priceImpactPct": -20.80389806968348,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.005635,
+        "syncIdx": 1.0056350089635773,
+        "realMarketPrice": 1.005635,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.005635,
+        "syncIdx": 1.0056350089635773,
+        "fairErr": 8.963577213805252e-9,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 5969,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.83,
+        "ownBid": 1.0041,
+        "ownAsk": 1.0071,
+        "openOrders": 44,
+        "bandOutside": false,
+        "inventoryPct": 50.14047919985442,
+        "breakerTrips": 2,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 2,
+      "chain": "sepolia",
+      "direction": "buy",
+      "amount": "0.00035",
+      "note": "",
+      "status": 200,
+      "durationMs": 5268,
+      "startedAt": "2027-01-01T05:29:39.180Z",
+      "before": {
+        "reserveTokenRaw": "19959132332141461768586",
+        "reserveNativeRaw": "10035801110869152",
+        "reserveTokenUi": "19959.132332141461768586",
+        "reserveNativeUi": "0.010035801110869152",
+        "priceNativePerToken": 5.028175044817886e-7,
+        "indexPrice": 1.0056350089635773,
+        "walletTokenRaw": "9980040867667858538231414",
+        "walletNativeUi": "0.039962917298251126",
+        "botState": "ACTIVE",
+        "fair": 1.005635
+      },
+      "txHash": "0xa8a6bd63cee8492876d4b66033953a05908af9d3d272da82d09f576cfec13894",
+      "explorer": "https://sepolia.etherscan.io/tx/0xa8a6bd63cee8492876d4b66033953a05908af9d3d272da82d09f576cfec13894",
+      "amountInUi": "0.00035",
+      "amountInSymbol": "ETH",
+      "amountOutUi": "670.669826647183753542",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "19288462505494278015044",
+        "reserveNativeRaw": "10385801110869152",
+        "indexPrice": 1.0768925836272103,
+        "swaps": 9
+      },
+      "after": {
+        "reserveTokenRaw": "19288462505494278015044",
+        "reserveNativeRaw": "10385801110869152",
+        "reserveTokenUi": "19288.462505494278015044",
+        "reserveNativeUi": "0.010385801110869152",
+        "priceNativePerToken": 5.384462918136051e-7,
+        "indexPrice": 1.0768925836272103,
+        "walletTokenRaw": "9980711537494505721984956",
+        "walletNativeUi": "0.039612758980164045",
+        "swaps": 9
+      },
+      "accuracy": {
+        "amountInRaw": "350000000000000",
+        "expectedOutRaw": "670669826647183753542",
+        "deltaInRaw": "350000000000000",
+        "deltaOutRaw": "670669826647183753542",
+        "reportedOut": "670.669826647183753542",
+        "reportedOutNumeric": 670.6698266471838,
+        "chainOutNumeric": 670.6698266471838,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200305882430889690478943357709550059072",
+        "kAfter": "200326135316520459470867934624171522688",
+        "kGrew": true,
+        "kGrowthBps": 1.01,
+        "priceImpactPct": 7.085828757798729,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.076893,
+        "syncIdx": 1.0768925836272103,
+        "realMarketPrice": 1.076893,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.076893,
+        "syncIdx": 1.0768925836272103,
+        "fairErr": 4.163727898021108e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 5924,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.72,
+        "ownBid": 1.0752,
+        "ownAsk": 1.0784,
+        "openOrders": 43,
+        "bandOutside": false,
+        "inventoryPct": 51.87537558886815,
+        "breakerTrips": 3,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 3,
+      "chain": "sepolia",
+      "direction": "sell",
+      "amount": "500",
+      "note": "",
+      "status": 200,
+      "durationMs": 4144,
+      "startedAt": "2027-01-01T05:29:50.188Z",
+      "before": {
+        "reserveTokenRaw": "19288462505494278015044",
+        "reserveNativeRaw": "10385801110869152",
+        "reserveTokenUi": "19288.462505494278015044",
+        "reserveNativeUi": "0.010385801110869152",
+        "priceNativePerToken": 5.384462918136051e-7,
+        "indexPrice": 1.0768925836272103,
+        "walletTokenRaw": "9980711537494505721984956",
+        "walletNativeUi": "0.039612758980164045",
+        "botState": "ACTIVE",
+        "fair": 1.076893
+      },
+      "txHash": "0xdf02aed4c21639cd84c8f29ce83d5e1e2fc4d4ed299c9796e18dfd1e2ce77fec",
+      "explorer": "https://sepolia.etherscan.io/tx/0xdf02aed4c21639cd84c8f29ce83d5e1e2fc4d4ed299c9796e18dfd1e2ce77fec",
+      "amountInUi": "500",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.000261653189686424",
+      "amountOutSymbol": "ETH",
+      "historyLive": {
+        "reserveTokenRaw": "19788462505494278015044",
+        "reserveNativeRaw": "10124147921182728",
+        "indexPrice": 1.0232374464031002,
+        "swaps": 10
+      },
+      "after": {
+        "reserveTokenRaw": "19788462505494278015044",
+        "reserveNativeRaw": "10124147921182728",
+        "reserveTokenUi": "19788.462505494278015044",
+        "reserveNativeUi": "0.010124147921182728",
+        "priceNativePerToken": 5.116187232015501e-7,
+        "indexPrice": 1.0232374464031002,
+        "walletTokenRaw": "9980211537494505721984956",
+        "walletNativeUi": "0.0398742485850357",
+        "swaps": 10
+      },
+      "accuracy": {
+        "amountInRaw": "500000000000000000000",
+        "expectedOutRaw": "261653189686424",
+        "deltaInRaw": "500000000000000000000",
+        "deltaOutRaw": "261653189686424",
+        "reportedOut": "0.000261653189686424",
+        "reportedOutNumeric": 0.000261653189686424,
+        "chainOutNumeric": 0.000261653189686424,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200326135316520459470867934624171522688",
+        "kAfter": "200341321538402252020107677756656960032",
+        "kGrew": true,
+        "kGrowthBps": 0.75,
+        "priceImpactPct": -4.982403820015902,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.076893,
+        "syncIdx": 1.0232374464031002,
+        "realMarketPrice": 1.023237,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.023237,
+        "syncIdx": 1.0232374464031002,
+        "fairErr": 4.4640310026267116e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6839,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.32,
+        "ownBid": 1.0217,
+        "ownAsk": 1.0247,
+        "openOrders": 41,
+        "bandOutside": false,
+        "inventoryPct": 50.831233588358124,
+        "breakerTrips": 4,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 4,
+      "chain": "sepolia",
+      "direction": "buy",
+      "amount": "0.00030",
+      "note": "",
+      "status": 200,
+      "durationMs": 28111,
+      "startedAt": "2027-01-01T05:30:26.102Z",
+      "before": {
+        "reserveTokenRaw": "19788462505494278015044",
+        "reserveNativeRaw": "10124147921182728",
+        "reserveTokenUi": "19788.462505494278015044",
+        "reserveNativeUi": "0.010124147921182728",
+        "priceNativePerToken": 5.116187232015501e-7,
+        "indexPrice": 1.0232374464031002,
+        "walletTokenRaw": "9980211537494505721984956",
+        "walletNativeUi": "0.0398742485850357",
+        "botState": "ACTIVE",
+        "fair": 1.023237
+      },
+      "txHash": "0x72e2efadb8716f3ba0a8fcc68e7ff487dc8a4cccea61ef16c6e4f43efe26d3b6",
+      "explorer": "https://sepolia.etherscan.io/tx/0x72e2efadb8716f3ba0a8fcc68e7ff487dc8a4cccea61ef16c6e4f43efe26d3b6",
+      "amountInUi": "0.00030",
+      "amountInSymbol": "ETH",
+      "amountOutUi": "567.839235922322683319",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "19220623269571955331725",
+        "reserveNativeRaw": "10424147921182728",
+        "indexPrice": 1.0846836520317351,
+        "swaps": 11
+      },
+      "after": {
+        "reserveTokenRaw": "19220623269571955331725",
+        "reserveNativeRaw": "10424147921182728",
+        "reserveTokenUi": "19220.623269571955331725",
+        "reserveNativeUi": "0.010424147921182728",
+        "priceNativePerToken": 5.423418260158676e-7,
+        "indexPrice": 1.0846836520317351,
+        "walletTokenRaw": "9980779376730428044668275",
+        "walletNativeUi": "0.03957409937398512",
+        "swaps": 11
+      },
+      "accuracy": {
+        "amountInRaw": "300000000000000",
+        "expectedOutRaw": "567839235922322683319",
+        "deltaInRaw": "300000000000000",
+        "deltaOutRaw": "567839235922322683319",
+        "reportedOut": "567.839235922322683319",
+        "reportedOutNumeric": 567.8392359223227,
+        "chainOutNumeric": 567.8392359223227,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200341321538402252020107677756656960032",
+        "kAfter": "200358620099344866779908368347580445800",
+        "kGrew": true,
+        "kGrowthBps": 0.86,
+        "priceImpactPct": 6.005077887310661,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.023237,
+        "syncIdx": 1.0846836520317351,
+        "realMarketPrice": 1.084684,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.084684,
+        "syncIdx": 1.0846836520317351,
+        "fairErr": 3.4796826486882537e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6754,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.43,
+        "ownBid": 1.0829,
+        "ownAsk": 1.0862,
+        "openOrders": 40,
+        "bandOutside": false,
+        "inventoryPct": 53.766336685068225,
+        "breakerTrips": 5,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 5,
+      "chain": "sepolia",
+      "direction": "sell",
+      "amount": "400",
+      "note": "",
+      "status": 200,
+      "durationMs": 4069,
+      "startedAt": "2027-01-01T05:30:37.923Z",
+      "before": {
+        "reserveTokenRaw": "19220623269571955331725",
+        "reserveNativeRaw": "10424147921182728",
+        "reserveTokenUi": "19220.623269571955331725",
+        "reserveNativeUi": "0.010424147921182728",
+        "priceNativePerToken": 5.423418260158676e-7,
+        "indexPrice": 1.0846836520317351,
+        "walletTokenRaw": "9980779376730428044668275",
+        "walletNativeUi": "0.03957409937398512",
+        "botState": "ACTIVE",
+        "fair": 1.084684
+      },
+      "txHash": "0xad52bc5e9d289fa257f11aa8430e1f4a121e77574e402f657e973074da196d7e",
+      "explorer": "https://sepolia.etherscan.io/tx/0xad52bc5e9d289fa257f11aa8430e1f4a121e77574e402f657e973074da196d7e",
+      "amountInUi": "400",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.00021188952059641",
+      "amountOutSymbol": "ETH",
+      "historyLive": {
+        "reserveTokenRaw": "19620623269571955331725",
+        "reserveNativeRaw": "10212258400586318",
+        "indexPrice": 1.0409718651928541,
+        "swaps": 12
+      },
+      "after": {
+        "reserveTokenRaw": "19620623269571955331725",
+        "reserveNativeRaw": "10212258400586318",
+        "reserveTokenUi": "19620.623269571955331725",
+        "reserveNativeUi": "0.010212258400586318",
+        "priceNativePerToken": 5.204859325964271e-7,
+        "indexPrice": 1.0409718651928541,
+        "walletTokenRaw": "9980379376730428044668275",
+        "walletNativeUi": "0.03978585587486986",
+        "swaps": 12
+      },
+      "accuracy": {
+        "amountInRaw": "400000000000000000000",
+        "expectedOutRaw": "211889520596410",
+        "deltaInRaw": "400000000000000000000",
+        "deltaOutRaw": "211889520596410",
+        "reportedOut": "0.00021188952059641",
+        "reportedOutNumeric": 0.00021188952059641,
+        "chainOutNumeric": 0.00021188952059641,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200358620099344866779908368347580445800",
+        "kAfter": "200370874809425589835002307446186338550",
+        "kGrew": true,
+        "kGrowthBps": 0.61,
+        "priceImpactPct": -4.029911095000271,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.084684,
+        "syncIdx": 1.0409718651928541,
+        "realMarketPrice": 1.040972,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.040972,
+        "syncIdx": 1.0409718651928541,
+        "fairErr": 1.3480714589064746e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6842,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.78,
+        "ownBid": 1.0393,
+        "ownAsk": 1.0424,
+        "openOrders": 42,
+        "bandOutside": false,
+        "inventoryPct": 53.08118393721427,
+        "breakerTrips": 6,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 6,
+      "chain": "sepolia",
+      "direction": "buy",
+      "amount": "0.00025",
+      "note": "",
+      "status": 200,
+      "durationMs": 17305,
+      "startedAt": "2027-01-01T05:31:03.041Z",
+      "before": {
+        "reserveTokenRaw": "19620623269571955331725",
+        "reserveNativeRaw": "10212258400586318",
+        "reserveTokenUi": "19620.623269571955331725",
+        "reserveNativeUi": "0.010212258400586318",
+        "priceNativePerToken": 5.204859325964271e-7,
+        "indexPrice": 1.0409718651928541,
+        "walletTokenRaw": "9980379376730428044668275",
+        "walletNativeUi": "0.03978585587486986",
+        "botState": "ACTIVE",
+        "fair": 1.040972
+      },
+      "txHash": "0x81290360b54a8228297ec7fcfab5849cb25def4a823ef7dd44b5dfa81b96597f",
+      "explorer": "https://sepolia.etherscan.io/tx/0x81290360b54a8228297ec7fcfab5849cb25def4a823ef7dd44b5dfa81b96597f",
+      "amountInUi": "0.00025",
+      "amountInSymbol": "ETH",
+      "amountOutUi": "467.469906124314142501",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "19153153363447641189224",
+        "reserveNativeRaw": "10462258400586318",
+        "indexPrice": 1.0924841671818653,
+        "swaps": 13
+      },
+      "after": {
+        "reserveTokenRaw": "19153153363447641189224",
+        "reserveNativeRaw": "10462258400586318",
+        "reserveTokenUi": "19153.153363447641189224",
+        "reserveNativeUi": "0.010462258400586318",
+        "priceNativePerToken": 5.462420835909326e-7,
+        "indexPrice": 1.0924841671818653,
+        "walletTokenRaw": "9980846846636552358810776",
+        "walletNativeUi": "0.03953571963290138",
+        "swaps": 13
+      },
+      "accuracy": {
+        "amountInRaw": "250000000000000",
+        "expectedOutRaw": "467469906124314142501",
+        "deltaInRaw": "250000000000000",
+        "deltaOutRaw": "467469906124314142501",
+        "reportedOut": "467.469906124314142501",
+        "reportedOutNumeric": 467.46990612431415,
+        "chainOutNumeric": 467.4699061243141,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 1.2159802827113254e-16,
+        "walletTokenDeltaExact": true,
+        "kBefore": "200370874809425589835002307446186338550",
+        "kAfter": "200385239674448175565894677568383437232",
+        "kGrew": true,
+        "kGrowthBps": 0.71,
+        "priceImpactPct": 4.9484816748114335,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.092484,
+        "syncIdx": 1.0924841671818653,
+        "realMarketPrice": 1.092484,
+        "syncEnabled": true,
+        "syncChain": "sepolia"
+      },
+      "tracking": {
+        "after350msFair": 1.092484,
+        "syncIdx": 1.0924841671818653,
+        "fairErr": 1.671818652404511e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "sepolia",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6343,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.21,
+        "ownBid": 1.0907,
+        "ownAsk": 1.094,
+        "openOrders": 44,
+        "bandOutside": false,
+        "inventoryPct": 53.94067908638841,
+        "breakerTrips": 7,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 7,
+      "chain": "bsc",
+      "direction": "buy",
+      "amount": "0.000005",
+      "note": "",
+      "status": 200,
+      "durationMs": 11384,
+      "startedAt": "2027-01-01T05:31:32.705Z",
+      "before": {
+        "reserveTokenRaw": "18691679277045047461684",
+        "reserveNativeRaw": "214149065849402",
+        "reserveTokenUi": "18691.679277045047461684",
+        "reserveNativeUi": "0.000214149065849402",
+        "priceNativePerToken": 1.1456919556307338e-8,
+        "indexPrice": 1.1456919556307337,
+        "walletTokenRaw": "9981308320722954952538316",
+        "walletNativeUi": "0.000609017384150598",
+        "botState": "ACTIVE",
+        "fair": 1.145692
+      },
+      "txHash": "0xc3daffd4beca38f5095b030ef92d828c263423242ecafcf6bba0820fce2bd1d9",
+      "explorer": "https://testnet.bscscan.com/tx/0xc3daffd4beca38f5095b030ef92d828c263423242ecafcf6bba0820fce2bd1d9",
+      "amountInUi": "0.000005",
+      "amountInSymbol": "tBNB",
+      "amountOutUi": "425.210114342082049425",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18266469162702965412259",
+        "reserveNativeRaw": "219149065849402",
+        "indexPrice": 1.19973413524748,
+        "swaps": 10
+      },
+      "after": {
+        "reserveTokenRaw": "18266469162702965412259",
+        "reserveNativeRaw": "219149065849402",
+        "reserveTokenUi": "18266.469162702965412259",
+        "reserveNativeUi": "0.000219149065849402",
+        "priceNativePerToken": 1.1997341352474799e-8,
+        "indexPrice": 1.19973413524748,
+        "walletTokenRaw": "9981733530837297034587741",
+        "walletNativeUi": "0.000598315684150598",
+        "swaps": 10
+      },
+      "accuracy": {
+        "amountInRaw": "5000000000000",
+        "expectedOutRaw": "425210114342082049425",
+        "deltaInRaw": "5000000000000",
+        "deltaOutRaw": "425210114342082049425",
+        "reportedOut": "425.210114342082049425",
+        "reportedOutNumeric": 425.210114342082,
+        "chainOutNumeric": 425.2101143420821,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 1.3368312968933145e-16,
+        "walletTokenDeltaExact": true,
+        "kBefore": "4002805656335822638080869329509312968",
+        "kAfter": "4003079653373263182562123614938619118",
+        "kGrew": true,
+        "kGrowthBps": 0.68,
+        "priceImpactPct": 4.716990404894195,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.199734,
+        "syncIdx": 1.19973413524748,
+        "realMarketPrice": 1.199734,
+        "syncEnabled": true,
+        "syncChain": "bsc"
+      },
+      "tracking": {
+        "after350msFair": 1.199734,
+        "syncIdx": 1.19973413524748,
+        "fairErr": 1.3524747988213903e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "bsc",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 2802,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.01,
+        "ownBid": 1.1977,
+        "ownAsk": 1.2013,
+        "openOrders": 35,
+        "bandOutside": false,
+        "inventoryPct": 54.240183968007095,
+        "breakerTrips": 2,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 8,
+      "chain": "bsc",
+      "direction": "sell",
+      "amount": "500",
+      "note": "",
+      "status": 200,
+      "durationMs": 4419,
+      "startedAt": "2027-01-01T05:31:44.743Z",
+      "before": {
+        "reserveTokenRaw": "18266469162702965412259",
+        "reserveNativeRaw": "219149065849402",
+        "reserveTokenUi": "18266.469162702965412259",
+        "reserveNativeUi": "0.000219149065849402",
+        "priceNativePerToken": 1.1997341352474799e-8,
+        "indexPrice": 1.19973413524748,
+        "walletTokenRaw": "9981733530837297034587741",
+        "walletNativeUi": "0.000598315684150598",
+        "botState": "ACTIVE",
+        "fair": 1.199734
+      },
+      "txHash": "0xced1cc4c6bed7629f8df1fe6d557dd3aab555bd60b29267892d352639a916dbf",
+      "explorer": "https://testnet.bscscan.com/tx/0xced1cc4c6bed7629f8df1fe6d557dd3aab555bd60b29267892d352639a916dbf",
+      "amountInUi": "500",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.000005821795302656",
+      "amountOutSymbol": "tBNB",
+      "historyLive": {
+        "reserveTokenRaw": "18766469162702965412259",
+        "reserveNativeRaw": "213327270546746",
+        "indexPrice": 1.1367469751354127,
+        "swaps": 11
+      },
+      "after": {
+        "reserveTokenRaw": "18766469162702965412259",
+        "reserveNativeRaw": "213327270546746",
+        "reserveTokenUi": "18766.469162702965412259",
+        "reserveNativeUi": "0.000213327270546746",
+        "priceNativePerToken": 1.1367469751354128e-8,
+        "indexPrice": 1.1367469751354127,
+        "walletTokenRaw": "9981233530837297034587741",
+        "walletNativeUi": "0.000597474779453254",
+        "swaps": 11
+      },
+      "accuracy": {
+        "amountInRaw": "500000000000000000000",
+        "expectedOutRaw": "5821795302656",
+        "deltaInRaw": "500000000000000000000",
+        "deltaOutRaw": "5821795302656",
+        "reportedOut": "0.000005821795302656",
+        "reportedOutNumeric": 0.000005821795302656,
+        "chainOutNumeric": 0.000005821795302656,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "4003079653373263182562123614938619118",
+        "kAfter": "4003399644279101381132832530220959214",
+        "kGrew": true,
+        "kGrowthBps": 0.79,
+        "priceImpactPct": -5.250093188277449,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.136747,
+        "syncIdx": 1.1367469751354127,
+        "realMarketPrice": 1.136747,
+        "syncEnabled": true,
+        "syncChain": "bsc"
+      },
+      "tracking": {
+        "after350msFair": 1.136747,
+        "syncIdx": 1.1367469751354127,
+        "fairErr": 2.4864587278017325e-8,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "bsc",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 5295,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.91,
+        "ownBid": 1.1349,
+        "ownAsk": 1.1383,
+        "openOrders": 43,
+        "bandOutside": false,
+        "inventoryPct": 52.40948232625316,
+        "breakerTrips": 3,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 9,
+      "chain": "bsc",
+      "direction": "buy",
+      "amount": "0.000004",
+      "note": "",
+      "status": 200,
+      "durationMs": 11090,
+      "startedAt": "2027-01-01T05:32:03.144Z",
+      "before": {
+        "reserveTokenRaw": "18766469162702965412259",
+        "reserveNativeRaw": "213327270546746",
+        "reserveTokenUi": "18766.469162702965412259",
+        "reserveNativeUi": "0.000213327270546746",
+        "priceNativePerToken": 1.1367469751354128e-8,
+        "indexPrice": 1.1367469751354127,
+        "walletTokenRaw": "9981233530837297034587741",
+        "walletNativeUi": "0.000597474779453254",
+        "botState": "ACTIVE",
+        "fair": 1.136747
+      },
+      "txHash": "0x6f7c7488f13eaf2a3e1d4fa634f1dd3d27ff83137cbf3d4310f2a410d50b2d7c",
+      "explorer": "https://testnet.bscscan.com/tx/0x6f7c7488f13eaf2a3e1d4fa634f1dd3d27ff83137cbf3d4310f2a410d50b2d7c",
+      "amountInUi": "0.000004",
+      "amountInSymbol": "tBNB",
+      "amountOutUi": "344.387574939243326142",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18422081587763722086117",
+        "reserveNativeRaw": "217327270546746",
+        "indexPrice": 1.179710715704889,
+        "swaps": 12
+      },
+      "after": {
+        "reserveTokenRaw": "18422081587763722086117",
+        "reserveNativeRaw": "217327270546746",
+        "reserveTokenUi": "18422.081587763722086117",
+        "reserveNativeUi": "0.000217327270546746",
+        "priceNativePerToken": 1.179710715704889e-8,
+        "indexPrice": 1.179710715704889,
+        "walletTokenRaw": "9981577918412236277913883",
+        "walletNativeUi": "0.000587773079453254",
+        "swaps": 12
+      },
+      "accuracy": {
+        "amountInRaw": "4000000000000",
+        "expectedOutRaw": "344387574939243326142",
+        "deltaInRaw": "4000000000000",
+        "deltaOutRaw": "344387574939243326142",
+        "reportedOut": "344.387574939243326142",
+        "reportedOutNumeric": 344.38757493924334,
+        "chainOutNumeric": 344.38757493924334,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "4003399644279101381132832530220959214",
+        "kAfter": "4003620709258154545797976506286125282",
+        "kGrew": true,
+        "kGrowthBps": 0.55,
+        "priceImpactPct": 3.779534189159217,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.179711,
+        "syncIdx": 1.179710715704889,
+        "realMarketPrice": 1.179711,
+        "syncEnabled": true,
+        "syncChain": "bsc"
+      },
+      "tracking": {
+        "after350msFair": 1.179711,
+        "syncIdx": 1.179710715704889,
+        "fairErr": 2.842951110082481e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "bsc",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 2912,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.67,
+        "ownBid": 1.1778,
+        "ownAsk": 1.1813,
+        "openOrders": 42,
+        "bandOutside": false,
+        "inventoryPct": 53.32059098394627,
+        "breakerTrips": 4,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 10,
+      "chain": "bsc",
+      "direction": "sell",
+      "amount": "400",
+      "note": "",
+      "status": 200,
+      "durationMs": 5139,
+      "startedAt": "2027-01-01T05:32:14.126Z",
+      "before": {
+        "reserveTokenRaw": "18422081587763722086117",
+        "reserveNativeRaw": "217327270546746",
+        "reserveTokenUi": "18422.081587763722086117",
+        "reserveNativeUi": "0.000217327270546746",
+        "priceNativePerToken": 1.179710715704889e-8,
+        "indexPrice": 1.179710715704889,
+        "walletTokenRaw": "9981577918412236277913883",
+        "walletNativeUi": "0.000587773079453254",
+        "botState": "ACTIVE",
+        "fair": 1.179711
+      },
+      "txHash": "0x03d8c15623652c4ed66ce5630355d079d41d9e07aa4b64bb340aa3895021a101",
+      "explorer": "https://testnet.bscscan.com/tx/0x03d8c15623652c4ed66ce5630355d079d41d9e07aa4b64bb340aa3895021a101",
+      "amountInUi": "400",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.000004604997650609",
+      "amountOutSymbol": "tBNB",
+      "historyLive": {
+        "reserveTokenRaw": "18822081587763722086117",
+        "reserveNativeRaw": "212722272896137",
+        "indexPrice": 1.1301740028288276,
+        "swaps": 13
+      },
+      "after": {
+        "reserveTokenRaw": "18822081587763722086117",
+        "reserveNativeRaw": "212722272896137",
+        "reserveTokenUi": "18822.081587763722086117",
+        "reserveNativeUi": "0.000212722272896137",
+        "priceNativePerToken": 1.1301740028288276e-8,
+        "indexPrice": 1.1301740028288276,
+        "walletTokenRaw": "9981177918412236277913883",
+        "walletNativeUi": "0.000585715377103863",
+        "swaps": 13
+      },
+      "accuracy": {
+        "amountInRaw": "400000000000000000000",
+        "expectedOutRaw": "4604997650609",
+        "deltaInRaw": "400000000000000000000",
+        "deltaOutRaw": "4604997650609",
+        "reportedOut": "0.000004604997650609",
+        "reportedOutNumeric": 0.000004604997650609,
+        "chainOutNumeric": 0.000004604997650609,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "4003620709258154545797976506286125282",
+        "kAfter": "4003875975985630089149206516910630029",
+        "kGrew": true,
+        "kGrowthBps": 0.63,
+        "priceImpactPct": -4.199055939443818,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.179711,
+        "syncIdx": 1.1301740028288276,
+        "realMarketPrice": 1.130174,
+        "syncEnabled": true,
+        "syncChain": "bsc"
+      },
+      "tracking": {
+        "after350msFair": 1.130174,
+        "syncIdx": 1.1301740028288276,
+        "fairErr": 2.828827616596641e-9,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "bsc",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6947,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.09,
+        "ownBid": 1.1284,
+        "ownAsk": 1.1318,
+        "openOrders": 45,
+        "bandOutside": false,
+        "inventoryPct": 51.880446466808806,
+        "breakerTrips": 5,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 11,
+      "chain": "bsc",
+      "direction": "buy",
+      "amount": "0.0000035",
+      "note": "",
+      "status": 200,
+      "durationMs": 4632,
+      "startedAt": "2027-01-01T05:32:28.578Z",
+      "before": {
+        "reserveTokenRaw": "18822081587763722086117",
+        "reserveNativeRaw": "212722272896137",
+        "reserveTokenUi": "18822.081587763722086117",
+        "reserveNativeUi": "0.000212722272896137",
+        "priceNativePerToken": 1.1301740028288276e-8,
+        "indexPrice": 1.1301740028288276,
+        "walletTokenRaw": "9981177918412236277913883",
+        "walletNativeUi": "0.000585715377103863",
+        "botState": "ACTIVE",
+        "fair": 1.130174
+      },
+      "txHash": "0xf4d356c2078ef2515cec475495712941a6ea69ac44afd0a4831aed4199803ff7",
+      "explorer": "https://testnet.bscscan.com/tx/0xf4d356c2078ef2515cec475495712941a6ea69ac44afd0a4831aed4199803ff7",
+      "amountInUi": "0.0000035",
+      "amountInSymbol": "tBNB",
+      "amountOutUi": "303.774641041644174306",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18518306946722077911811",
+        "reserveNativeRaw": "216222272896137",
+        "indexPrice": 1.1676136134810666,
+        "swaps": 14
+      },
+      "after": {
+        "reserveTokenRaw": "18518306946722077911811",
+        "reserveNativeRaw": "216222272896137",
+        "reserveTokenUi": "18518.306946722077911811",
+        "reserveNativeUi": "0.000216222272896137",
+        "priceNativePerToken": 1.1676136134810665e-8,
+        "indexPrice": 1.1676136134810666,
+        "walletTokenRaw": "9981481693053277922088189",
+        "walletNativeUi": "0.000576513677103863",
+        "swaps": 14
+      },
+      "accuracy": {
+        "amountInRaw": "3500000000000",
+        "expectedOutRaw": "303774641041644174306",
+        "deltaInRaw": "3500000000000",
+        "deltaOutRaw": "303774641041644174306",
+        "reportedOut": "303.774641041644174306",
+        "reportedOutNumeric": 303.7746410416442,
+        "chainOutNumeric": 303.7746410416442,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "4003875975985630089149206516910630029",
+        "kAfter": "4004070418208570670967472788248574107",
+        "kGrew": true,
+        "kGrowthBps": 0.48,
+        "priceImpactPct": 3.3127297706837755,
+        "swapsCounterDelta": 1
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.130174,
+        "syncIdx": 1.1676136134810666,
+        "realMarketPrice": 1.167614,
+        "syncEnabled": true,
+        "syncChain": "bsc"
+      },
+      "tracking": {
+        "after350msFair": 1.167614,
+        "syncIdx": 1.1676136134810666,
+        "fairErr": 3.8651893330410303e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "bsc",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6799,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.98,
+        "ownBid": 1.1657,
+        "ownAsk": 1.1692,
+        "openOrders": 42,
+        "bandOutside": false,
+        "inventoryPct": 52.82988976206469,
+        "breakerTrips": 6,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 12,
+      "chain": "solana",
+      "direction": "buy",
+      "amount": "0.00045",
+      "note": "",
+      "status": 200,
+      "durationMs": 1987,
+      "startedAt": "2027-01-01T05:32:48.331Z",
+      "before": {
+        "reserveTokenRaw": "18596758725",
+        "reserveNativeRaw": "21168522",
+        "reserveTokenUi": "18596.758725",
+        "reserveNativeUi": "0.021168522",
+        "priceNativePerToken": 0.0000011382909416113855,
+        "indexPrice": 1.1573643053637808,
+        "walletTokenRaw": "9981403241275",
+        "walletNativeUi": "0.076347178",
+        "botState": "ACTIVE",
+        "fair": 1.157364
+      },
+      "txHash": "3MFHXLCmfy9CXS2KebfnE5w9UdcxtUjxYcWFX5LGEyXowdA5CfoWPVTtyYnQM6Pm53icZfJRLN4xHA4vRKdSSFf3",
+      "explorer": "https://explorer.solana.com/tx/3MFHXLCmfy9CXS2KebfnE5w9UdcxtUjxYcWFX5LGEyXowdA5CfoWPVTtyYnQM6Pm53icZfJRLN4xHA4vRKdSSFf3?cluster=devnet",
+      "amountInUi": "0.00045",
+      "amountInSymbol": "SOL",
+      "amountOutUi": "385.963335",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18210795390",
+        "reserveNativeRaw": "21618522",
+        "indexPrice": 1.2070183941219192,
+        "swaps": null
+      },
+      "after": {
+        "reserveTokenRaw": "18210795390",
+        "reserveNativeRaw": "21618522",
+        "reserveTokenUi": "18210.79539",
+        "reserveNativeUi": "0.021618522",
+        "priceNativePerToken": 0.0000011871267309867898,
+        "indexPrice": 1.2070183941219192,
+        "walletTokenRaw": "9981789204610",
+        "walletNativeUi": "0.075887178",
+        "swaps": null
+      },
+      "accuracy": {
+        "amountInRaw": "450000",
+        "expectedOutRaw": "385963335",
+        "deltaInRaw": "450000",
+        "deltaOutRaw": "385963335",
+        "reportedOut": "385.963335",
+        "reportedOutNumeric": 385.963335,
+        "chainOutNumeric": 385.963335,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "393665896198854450",
+        "kAfter": "393690480776213580",
+        "kGrew": true,
+        "kGrowthBps": 0.62,
+        "priceImpactPct": 4.290273039182013,
+        "swapsCounterDelta": null
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.157364,
+        "syncIdx": 1.2070183941219192,
+        "realMarketPrice": 1.207018,
+        "syncEnabled": true,
+        "syncChain": "solana"
+      },
+      "tracking": {
+        "after350msFair": 1.207018,
+        "syncIdx": 1.2070183941219192,
+        "fairErr": 3.9412191932264307e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "solana",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6981,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.83,
+        "ownBid": 1.205,
+        "ownAsk": 1.2086,
+        "openOrders": 29,
+        "bandOutside": false,
+        "inventoryPct": 54.03617759730973,
+        "breakerTrips": 2,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 13,
+      "chain": "solana",
+      "direction": "sell",
+      "amount": "500",
+      "note": "",
+      "status": 200,
+      "durationMs": 1590,
+      "startedAt": "2027-01-01T05:32:57.385Z",
+      "before": {
+        "reserveTokenRaw": "18210795390",
+        "reserveNativeRaw": "21618522",
+        "reserveTokenUi": "18210.79539",
+        "reserveNativeUi": "0.021618522",
+        "priceNativePerToken": 0.0000011871267309867898,
+        "indexPrice": 1.2070183941219192,
+        "walletTokenRaw": "9981789204610",
+        "walletNativeUi": "0.075887178",
+        "botState": "ACTIVE",
+        "fair": 1.207018
+      },
+      "txHash": "2VRFVKBw4hhnbMUxV5ehr5VACpw2jQQT9BXftNYiF4yAgHYwVrg2G5pXGLQrHfuEpJeZ6CyXoZ5xo1mSrUvZUmhh",
+      "explorer": "https://explorer.solana.com/tx/2VRFVKBw4hhnbMUxV5ehr5VACpw2jQQT9BXftNYiF4yAgHYwVrg2G5pXGLQrHfuEpJeZ6CyXoZ5xo1mSrUvZUmhh?cluster=devnet",
+      "amountInUi": "500",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.000576014",
+      "amountOutSymbol": "SOL",
+      "historyLive": {
+        "reserveTokenRaw": "18710795390",
+        "reserveNativeRaw": "21042508",
+        "indexPrice": 1.1434628400048679,
+        "swaps": null
+      },
+      "after": {
+        "reserveTokenRaw": "18710795390",
+        "reserveNativeRaw": "21042508",
+        "reserveTokenUi": "18710.79539",
+        "reserveNativeUi": "0.021042508",
+        "priceNativePerToken": 0.0000011246185724015875,
+        "indexPrice": 1.1434628400048679,
+        "walletTokenRaw": "9981289204610",
+        "walletNativeUi": "0.076453192",
+        "swaps": null
+      },
+      "accuracy": {
+        "amountInRaw": "500000000",
+        "expectedOutRaw": "576014",
+        "deltaInRaw": "500000000",
+        "deltaOutRaw": "576014",
+        "reportedOut": "0.000576014",
+        "reportedOutNumeric": 0.000576014,
+        "chainOutNumeric": 0.000576014,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "393690480776213580",
+        "kAfter": "393722061680438120",
+        "kGrew": true,
+        "kGrowthBps": 0.8,
+        "priceImpactPct": -5.265500047601734,
+        "swapsCounterDelta": null
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.143463,
+        "syncIdx": 1.1434628400048679,
+        "realMarketPrice": 1.143463,
+        "syncEnabled": true,
+        "syncChain": "solana"
+      },
+      "tracking": {
+        "after350msFair": 1.143463,
+        "syncIdx": 1.1434628400048679,
+        "fairErr": 1.599951320319093e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "solana",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6466,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 29.74,
+        "ownBid": 1.1416,
+        "ownAsk": 1.145,
+        "openOrders": 46,
+        "bandOutside": false,
+        "inventoryPct": 52.97744642129582,
+        "breakerTrips": 3,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 14,
+      "chain": "solana",
+      "direction": "buy",
+      "amount": "0.00035",
+      "note": "",
+      "status": 200,
+      "durationMs": 1611,
+      "startedAt": "2027-01-01T05:33:05.933Z",
+      "before": {
+        "reserveTokenRaw": "18710795390",
+        "reserveNativeRaw": "21042508",
+        "reserveTokenUi": "18710.79539",
+        "reserveNativeUi": "0.021042508",
+        "priceNativePerToken": 0.0000011246185724015875,
+        "indexPrice": 1.1434628400048679,
+        "walletTokenRaw": "9981289204610",
+        "walletNativeUi": "0.076453192",
+        "botState": "ACTIVE",
+        "fair": 1.143463
+      },
+      "txHash": "5CtuaV2o7g8Pz7bUmcaoVA19jmsndWzS8fjBCLPJ2jPD4KZGThyTzaUgr4rYHELf3EBBGL68vWvTcPorfn6ieMip",
+      "explorer": "https://explorer.solana.com/tx/5CtuaV2o7g8Pz7bUmcaoVA19jmsndWzS8fjBCLPJ2jPD4KZGThyTzaUgr4rYHELf3EBBGL68vWvTcPorfn6ieMip?cluster=devnet",
+      "amountInUi": "0.00035",
+      "amountInSymbol": "SOL",
+      "amountOutUi": "305.22146",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18405573930",
+        "reserveNativeRaw": "21392508",
+        "indexPrice": 1.1817596108409898,
+        "swaps": null
+      },
+      "after": {
+        "reserveTokenRaw": "18405573930",
+        "reserveNativeRaw": "21392508",
+        "reserveTokenUi": "18405.57393",
+        "reserveNativeUi": "0.021392508",
+        "priceNativePerToken": 0.0000011622842124543302,
+        "indexPrice": 1.1817596108409898,
+        "walletTokenRaw": "9981594426070",
+        "walletNativeUi": "0.076093192",
+        "swaps": null
+      },
+      "accuracy": {
+        "amountInRaw": "350000",
+        "expectedOutRaw": "305221460",
+        "deltaInRaw": "350000",
+        "deltaOutRaw": "305221460",
+        "reportedOut": "305.22146",
+        "reportedOutNumeric": 305.22146,
+        "chainOutNumeric": 305.22146,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "393722061680438120",
+        "kAfter": "393741387542116440",
+        "kGrew": true,
+        "kGrowthBps": 0.49,
+        "priceImpactPct": 3.3491924263983064,
+        "swapsCounterDelta": null
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.143463,
+        "syncIdx": 1.1817596108409898,
+        "realMarketPrice": 1.18176,
+        "syncEnabled": true,
+        "syncChain": "solana"
+      },
+      "tracking": {
+        "after350msFair": 1.18176,
+        "syncIdx": 1.1817596108409898,
+        "fairErr": 3.891590101279263e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "solana",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6988,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.47,
+        "ownBid": 1.1798,
+        "ownAsk": 1.1834,
+        "openOrders": 42,
+        "bandOutside": false,
+        "inventoryPct": 53.797234559692264,
+        "breakerTrips": 4,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 15,
+      "chain": "solana",
+      "direction": "sell",
+      "amount": "400",
+      "note": "",
+      "status": 200,
+      "durationMs": 1630,
+      "startedAt": "2027-01-01T05:33:15.026Z",
+      "before": {
+        "reserveTokenRaw": "18405573930",
+        "reserveNativeRaw": "21392508",
+        "reserveTokenUi": "18405.57393",
+        "reserveNativeUi": "0.021392508",
+        "priceNativePerToken": 0.0000011622842124543302,
+        "indexPrice": 1.1817596108409898,
+        "walletTokenRaw": "9981594426070",
+        "walletNativeUi": "0.076093192",
+        "botState": "ACTIVE",
+        "fair": 1.18176
+      },
+      "txHash": "2G2mZxe2A6n9d9CsJzYZzD7QFtmsP2rZUY6J71ei6HqEeNbZ12yx46SqkufvkzK2DJ5agxjb6qZXvHqSM2wpd59S",
+      "explorer": "https://explorer.solana.com/tx/2G2mZxe2A6n9d9CsJzYZzD7QFtmsP2rZUY6J71ei6HqEeNbZ12yx46SqkufvkzK2DJ5agxjb6qZXvHqSM2wpd59S?cluster=devnet",
+      "amountInUi": "400",
+      "amountInSymbol": "LLT",
+      "amountOutUi": "0.000453688",
+      "amountOutSymbol": "SOL",
+      "historyLive": {
+        "reserveTokenRaw": "18805573930",
+        "reserveNativeRaw": "20938820",
+        "indexPrice": 1.1320938092012756,
+        "swaps": null
+      },
+      "after": {
+        "reserveTokenRaw": "18805573930",
+        "reserveNativeRaw": "20938820",
+        "reserveTokenUi": "18805.57393",
+        "reserveNativeUi": "0.02093882",
+        "priceNativePerToken": 0.0000011134369032256385,
+        "indexPrice": 1.1320938092012756,
+        "walletTokenRaw": "9981194426070",
+        "walletNativeUi": "0.07653688",
+        "swaps": null
+      },
+      "accuracy": {
+        "amountInRaw": "400000000",
+        "expectedOutRaw": "453688",
+        "deltaInRaw": "400000000",
+        "deltaOutRaw": "453688",
+        "reportedOut": "0.000453688",
+        "reportedOutNumeric": 0.000453688,
+        "chainOutNumeric": 0.000453688,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "393741387542116440",
+        "kAfter": "393766527516962600",
+        "kGrew": true,
+        "kGrowthBps": 0.63,
+        "priceImpactPct": -4.202699193990056,
+        "swapsCounterDelta": null
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.132094,
+        "syncIdx": 1.1320938092012756,
+        "realMarketPrice": 1.132094,
+        "syncEnabled": true,
+        "syncChain": "solana"
+      },
+      "tracking": {
+        "after350msFair": 1.132094,
+        "syncIdx": 1.1320938092012756,
+        "fairErr": 1.9079872437544054e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "solana",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 6832,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.04,
+        "ownBid": 1.1302,
+        "ownAsk": 1.1336,
+        "openOrders": 42,
+        "bandOutside": false,
+        "inventoryPct": 53.365719260095155,
+        "breakerTrips": 5,
+        "syncErr": null
+      }
+    },
+    {
+      "index": 16,
+      "chain": "solana",
+      "direction": "buy",
+      "amount": "0.00030",
+      "note": "",
+      "status": 200,
+      "durationMs": 1595,
+      "startedAt": "2027-01-01T05:33:23.925Z",
+      "before": {
+        "reserveTokenRaw": "18805573930",
+        "reserveNativeRaw": "20938820",
+        "reserveTokenUi": "18805.57393",
+        "reserveNativeUi": "0.02093882",
+        "priceNativePerToken": 0.0000011134369032256385,
+        "indexPrice": 1.1320938092012756,
+        "walletTokenRaw": "9981194426070",
+        "walletNativeUi": "0.07653688",
+        "botState": "ACTIVE",
+        "fair": 1.132094
+      },
+      "txHash": "5AcK819g8QsMc84ndqCpGe3eiMzwRD1Rf7QcHJGQ15ky7f3mL3BeAzBCiqMer3ZfpTk8ehTHuM5nBUjpcPV2bN1x",
+      "explorer": "https://explorer.solana.com/tx/5AcK819g8QsMc84ndqCpGe3eiMzwRD1Rf7QcHJGQ15ky7f3mL3BeAzBCiqMer3ZfpTk8ehTHuM5nBUjpcPV2bN1x?cluster=devnet",
+      "amountInUi": "0.00030",
+      "amountInSymbol": "SOL",
+      "amountOutUi": "264.84454",
+      "amountOutSymbol": "LLT",
+      "historyLive": {
+        "reserveTokenRaw": "18540729390",
+        "reserveNativeRaw": "21238820",
+        "indexPrice": 1.164716889651558,
+        "swaps": null
+      },
+      "after": {
+        "reserveTokenRaw": "18540729390",
+        "reserveNativeRaw": "21238820",
+        "reserveTokenUi": "18540.72939",
+        "reserveNativeUi": "0.02123882",
+        "priceNativePerToken": 0.0000011455223553101002,
+        "indexPrice": 1.164716889651558,
+        "walletTokenRaw": "9981459270610",
+        "walletNativeUi": "0.07622688",
+        "swaps": null
+      },
+      "accuracy": {
+        "amountInRaw": "300000",
+        "expectedOutRaw": "264844540",
+        "deltaInRaw": "300000",
+        "deltaOutRaw": "264844540",
+        "reportedOut": "264.84454",
+        "reportedOutNumeric": 264.84454,
+        "chainOutNumeric": 264.84454,
+        "deltaInExact": true,
+        "deltaOutExact": true,
+        "reportedOutRelErr": 0,
+        "walletTokenDeltaExact": true,
+        "kBefore": "393766527516962600",
+        "kAfter": "393783214182919800",
+        "kGrew": true,
+        "kGrowthBps": 0.42,
+        "priceImpactPct": 2.881658762298067,
+        "swapsCounterDelta": null
+      },
+      "stateAfterSwapResponse": {
+        "fair": 1.132094,
+        "syncIdx": 1.164716889651558,
+        "realMarketPrice": 1.164717,
+        "syncEnabled": true,
+        "syncChain": "solana"
+      },
+      "tracking": {
+        "after350msFair": 1.164717,
+        "syncIdx": 1.164716889651558,
+        "fairErr": 1.1034844193957838e-7,
+        "syncIdxVsDirectRelErr": 0,
+        "syncChain": "solana",
+        "enabled": true,
+        "lastError": null,
+        "riskState": "WIDENED",
+        "breakerActive": true,
+        "bandOutside": false
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 7080,
+        "state": "ACTIVE",
+        "quoting": true,
+        "spreadBps": 30.06,
+        "ownBid": 1.1627,
+        "ownAsk": 1.1662,
+        "openOrders": 43,
+        "bandOutside": false,
+        "inventoryPct": 54.925540374596174,
+        "breakerTrips": 6,
+        "syncErr": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "baseline reset succeeds",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/testnet returns 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "all three testnet chains present",
+      "ok": true,
+      "detail": "sepolia, bsc, solana"
+    },
+    {
+      "name": "sepolia: live read has no error",
+      "ok": true,
+      "detail": "index 1.269804"
+    },
+    {
+      "name": "sepolia: reported price matches reserves",
+      "ok": true,
+      "detail": "6.349018350981596e-7 vs 6.349018350981596e-7"
+    },
+    {
+      "name": "sepolia: normalized index matches reserves/baseline",
+      "ok": true,
+      "detail": "1.2698036701963193 vs 1.2698036701963193"
+    },
+    {
+      "name": "sepolia: token/pool addresses recorded",
+      "ok": true,
+      "detail": "0x7ebb891a96717c66a6aae61986726a7204eab3e6 / 0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1"
+    },
+    {
+      "name": "sepolia: direct RPC reserves match service",
+      "ok": true,
+      "detail": "17759132332141461768586/11275305707427673/7"
+    },
+    {
+      "name": "sepolia: direct RPC wallet token balance matches service",
+      "ok": true,
+      "detail": "9982240867667858538231414 vs 9982240867667858538231414"
+    },
+    {
+      "name": "sepolia: direct RPC wallet native balance matches service",
+      "ok": true,
+      "detail": "0.03872358216826494 vs 0.03872358216826494"
+    },
+    {
+      "name": "sepolia: token supply is 10,000,000 LLT",
+      "ok": true,
+      "detail": "10000000000000000000000000"
+    },
+    {
+      "name": "bsc: live read has no error",
+      "ok": true,
+      "detail": "index 1.145692"
+    },
+    {
+      "name": "bsc: reported price matches reserves",
+      "ok": true,
+      "detail": "1.1456919556307338e-8 vs 1.1456919556307338e-8"
+    },
+    {
+      "name": "bsc: normalized index matches reserves/baseline",
+      "ok": true,
+      "detail": "1.1456919556307337 vs 1.1456919556307337"
+    },
+    {
+      "name": "bsc: token/pool addresses recorded",
+      "ok": true,
+      "detail": "0x6d04c713b87e29e4c8e84cb9dc0720211a4ae4b1 / 0x1b6679a51229dd1e8971507df584be9d2afc4105"
+    },
+    {
+      "name": "bsc: direct RPC reserves match service",
+      "ok": true,
+      "detail": "18691679277045047461684/214149065849402/9"
+    },
+    {
+      "name": "bsc: direct RPC wallet token balance matches service",
+      "ok": true,
+      "detail": "9981308320722954952538316 vs 9981308320722954952538316"
+    },
+    {
+      "name": "bsc: direct RPC wallet native balance matches service",
+      "ok": true,
+      "detail": "0.000609017384150598 vs 0.000609017384150598"
+    },
+    {
+      "name": "bsc: token supply is 10,000,000 LLT",
+      "ok": true,
+      "detail": "10000000000000000000000000"
+    },
+    {
+      "name": "solana: live read has no error",
+      "ok": true,
+      "detail": "index 1.157364"
+    },
+    {
+      "name": "solana: reported price matches reserves",
+      "ok": true,
+      "detail": "0.0000011382909416113855 vs 0.0000011382909416113855"
+    },
+    {
+      "name": "solana: normalized index matches reserves/baseline",
+      "ok": true,
+      "detail": "1.1573643053637808 vs 1.1573643053637808"
+    },
+    {
+      "name": "solana: token/pool addresses recorded",
+      "ok": true,
+      "detail": "GUKwhppytCZGNkgcn36kgfc6CX7XiRPjuUaicqM5PnxC / HFqoDnTEvYQudftjBfGERuP2QtdudgrH9QCuHcB62SQT"
+    },
+    {
+      "name": "solana: direct RPC vault token balance matches service",
+      "ok": true,
+      "detail": "18596758725 vs 18596758725"
+    },
+    {
+      "name": "solana: direct RPC wallet SOL matches service",
+      "ok": true,
+      "detail": "76347178 vs 76347178"
+    },
+    {
+      "name": "solana: mint supply is 10,000,000 LLT",
+      "ok": true,
+      "detail": "10000000000000"
+    },
+    {
+      "name": "SSE stream emits state snapshot with testnetSync",
+      "ok": true,
+      "detail": "fair 0.99765"
+    },
+    {
+      "name": "API responses leak no wallet secrets or secret field names",
+      "ok": true,
+      "detail": "6 local secret values checked"
+    },
+    {
+      "name": "rejects invalid sync chain with 400",
+      "ok": true,
+      "detail": "HTTP 400: No deployment found for chain: nope"
+    },
+    {
+      "name": "rejects sync without chain with 400",
+      "ok": true,
+      "detail": "HTTP 400: chain is required to enable testnet sync"
+    },
+    {
+      "name": "rejects invalid swap chain with 400",
+      "ok": true,
+      "detail": "HTTP 400: Unknown chain (use sepolia, bsc or solana)"
+    },
+    {
+      "name": "rejects invalid swap direction with 400",
+      "ok": true,
+      "detail": "HTTP 400: direction must be \"buy\" or \"sell\""
+    },
+    {
+      "name": "rejects missing swap amount with 400",
+      "ok": true,
+      "detail": "HTTP 400: amount is required"
+    },
+    {
+      "name": "rejects zero swap amount with 400",
+      "ok": true,
+      "detail": "HTTP 400: Amount must be positive"
+    },
+    {
+      "name": "rejects negative swap amount with 400",
+      "ok": true,
+      "detail": "HTTP 400: Invalid decimal amount: -1"
+    },
+    {
+      "name": "rejects too many decimals with 400",
+      "ok": true,
+      "detail": "HTTP 400: Too many decimals for SOL"
+    },
+    {
+      "name": "rejects buy above pool native reserve with 400",
+      "ok": true,
+      "detail": "HTTP 400: Amount exceeds pool native reserve"
+    },
+    {
+      "name": "rejects sell above pool token reserve with 400",
+      "ok": true,
+      "detail": "HTTP 400: Amount exceeds pool token reserve"
+    },
+    {
+      "name": "sync bsc: enable request succeeds",
+      "ok": true,
+      "detail": "HTTP 200 "
+    },
+    {
+      "name": "bsc: fair value equals real pool index within rounding",
+      "ok": true,
+      "detail": "fair 1.145692 vs index 1.1456919556307337 (err 4.4369266261057305e-8)"
+    },
+    {
+      "name": "bsc: realMarket snapshot reflects feed",
+      "ok": true,
+      "detail": "chain bsc"
+    },
+    {
+      "name": "bsc: bot reaches ACTIVE two-sided quoting after sync jump cooldown",
+      "ok": true,
+      "detail": "after 7174ms"
+    },
+    {
+      "name": "bsc: quote ladder is two-sided and near target spread",
+      "ok": true,
+      "detail": "bid 1.1438 / ask 1.1473 / spread 30.55bps"
+    },
+    {
+      "name": "bsc: quote reservation tracks fair value",
+      "ok": true,
+      "detail": "reservation 1.145544 vs fair 1.145692"
+    },
+    {
+      "name": "bsc: open orders respect maxOpenOrders",
+      "ok": true,
+      "detail": "45 <= 48"
+    },
+    {
+      "name": "bsc: simulated scenario locked while following bsc",
+      "ok": true,
+      "detail": "HTTP 400: Real testnet feed is active — disable testnet sync before running simulated scenarios"
+    },
+    {
+      "name": "auto-stress cannot fire simulated scenarios while real feed is active",
+      "ok": true,
+      "detail": "scenario active=false"
+    },
+    {
+      "name": "sync solana: enable request succeeds",
+      "ok": true,
+      "detail": "HTTP 200 "
+    },
+    {
+      "name": "solana: fair value equals real pool index within rounding",
+      "ok": true,
+      "detail": "fair 1.157364 vs index 1.1573643053637808 (err 3.053637807060028e-7)"
+    },
+    {
+      "name": "solana: realMarket snapshot reflects feed",
+      "ok": true,
+      "detail": "chain solana"
+    },
+    {
+      "name": "solana: switch from bsc succeeds and bot reaches ACTIVE",
+      "ok": true,
+      "detail": "chain solana after 7ms"
+    },
+    {
+      "name": "solana switch: simulated scenario locked while following solana",
+      "ok": true,
+      "detail": "HTTP 400: Real testnet feed is active — disable testnet sync before running simulated scenarios"
+    },
+    {
+      "name": "reset while sync active returns 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "reset keeps real testnet feed attached and fair synced",
+      "ok": true,
+      "detail": "1.157364 vs 1.1573643053637808"
+    },
+    {
+      "name": "post-reset: simulated scenario locked while following solana",
+      "ok": true,
+      "detail": "HTTP 400: Real testnet feed is active — disable testnet sync before running simulated scenarios"
+    },
+    {
+      "name": "disable sync restores simulated market and unlocks scenarios",
+      "ok": true,
+      "detail": "scenario HTTP 200"
+    },
+    {
+      "name": "sepolia: index above default +22% band triggers HALTED with all quotes cancelled",
+      "ok": true,
+      "detail": "state HALTED, open 0"
+    },
+    {
+      "name": "sepolia #1 sell 2200: swap succeeds",
+      "ok": true,
+      "detail": "11626ms tx 0x27c5c8c159e9…"
+    },
+    {
+      "name": "sepolia #1 sell 2200: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "2200000000000000000000 vs 2200000000000000000000"
+    },
+    {
+      "name": "sepolia #1 sell 2200: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "1239504596558521 vs 1239504596558521"
+    },
+    {
+      "name": "sepolia #1 sell 2200: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "sepolia #1 sell 2200: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -2200000000000000000000 vs -2200000000000000000000"
+    },
+    {
+      "name": "sepolia #1 sell 2200: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +3.3bps"
+    },
+    {
+      "name": "sepolia #1 sell 2200: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19959132332141461768586/10035801110869152"
+    },
+    {
+      "name": "sepolia #1 sell 2200: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0x27c5c8c159e937a85763323e27dd1b5c1b3292686dfe82b494e48f39b43f34c8"
+    },
+    {
+      "name": "sepolia #1 sell 2200: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.005635 vs index 1.0056350089635773 (err 8.963577213805252e-9)"
+    },
+    {
+      "name": "sepolia #1 sell 2200: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #1 sell 2200: sell brings index inside band and clears HALTED",
+      "ok": true,
+      "detail": "inside=true, state=ACTIVE, 5969ms"
+    },
+    {
+      "name": "sepolia #1 sell 2200: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0041 / ask 1.0071 / open 44"
+    },
+    {
+      "name": "sepolia #1 sell 2200: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "50.14%"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: swap succeeds",
+      "ok": true,
+      "detail": "5268ms tx 0xa8a6bd63cee8…"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "350000000000000 vs 350000000000000"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "670669826647183753542 vs 670669826647183753542"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 670669826647183753542 vs 670669826647183753542"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +1.01bps"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19288462505494278015044/10385801110869152"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0xa8a6bd63cee8492876d4b66033953a05908af9d3d272da82d09f576cfec13894"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.076893 vs index 1.0768925836272103 (err 4.163727898021108e-7)"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "5924ms, state ACTIVE, spread 29.72"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0752 / ask 1.0784 / open 43"
+    },
+    {
+      "name": "sepolia #2 buy 0.00035: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "51.88%"
+    },
+    {
+      "name": "sepolia #3 sell 500: swap succeeds",
+      "ok": true,
+      "detail": "4144ms tx 0xdf02aed4c216…"
+    },
+    {
+      "name": "sepolia #3 sell 500: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "500000000000000000000 vs 500000000000000000000"
+    },
+    {
+      "name": "sepolia #3 sell 500: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "261653189686424 vs 261653189686424"
+    },
+    {
+      "name": "sepolia #3 sell 500: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "sepolia #3 sell 500: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -500000000000000000000 vs -500000000000000000000"
+    },
+    {
+      "name": "sepolia #3 sell 500: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.75bps"
+    },
+    {
+      "name": "sepolia #3 sell 500: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19788462505494278015044/10124147921182728"
+    },
+    {
+      "name": "sepolia #3 sell 500: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0xdf02aed4c21639cd84c8f29ce83d5e1e2fc4d4ed299c9796e18dfd1e2ce77fec"
+    },
+    {
+      "name": "sepolia #3 sell 500: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.023237 vs index 1.0232374464031002 (err 4.4640310026267116e-7)"
+    },
+    {
+      "name": "sepolia #3 sell 500: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #3 sell 500: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6839ms, state ACTIVE, spread 29.32"
+    },
+    {
+      "name": "sepolia #3 sell 500: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0217 / ask 1.0247 / open 41"
+    },
+    {
+      "name": "sepolia #3 sell 500: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "50.83%"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: swap succeeds",
+      "ok": true,
+      "detail": "28111ms tx 0x72e2efadb871…"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "300000000000000 vs 300000000000000"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "567839235922322683319 vs 567839235922322683319"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 567839235922322683319 vs 567839235922322683319"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.86bps"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19220623269571955331725/10424147921182728"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0x72e2efadb8716f3ba0a8fcc68e7ff487dc8a4cccea61ef16c6e4f43efe26d3b6"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.084684 vs index 1.0846836520317351 (err 3.4796826486882537e-7)"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6754ms, state ACTIVE, spread 30.43"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0829 / ask 1.0862 / open 40"
+    },
+    {
+      "name": "sepolia #4 buy 0.00030: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.77%"
+    },
+    {
+      "name": "sepolia #5 sell 400: swap succeeds",
+      "ok": true,
+      "detail": "4069ms tx 0xad52bc5e9d28…"
+    },
+    {
+      "name": "sepolia #5 sell 400: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "400000000000000000000 vs 400000000000000000000"
+    },
+    {
+      "name": "sepolia #5 sell 400: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "211889520596410 vs 211889520596410"
+    },
+    {
+      "name": "sepolia #5 sell 400: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "sepolia #5 sell 400: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -400000000000000000000 vs -400000000000000000000"
+    },
+    {
+      "name": "sepolia #5 sell 400: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.61bps"
+    },
+    {
+      "name": "sepolia #5 sell 400: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19620623269571955331725/10212258400586318"
+    },
+    {
+      "name": "sepolia #5 sell 400: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0xad52bc5e9d289fa257f11aa8430e1f4a121e77574e402f657e973074da196d7e"
+    },
+    {
+      "name": "sepolia #5 sell 400: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.040972 vs index 1.0409718651928541 (err 1.3480714589064746e-7)"
+    },
+    {
+      "name": "sepolia #5 sell 400: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #5 sell 400: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6842ms, state ACTIVE, spread 29.78"
+    },
+    {
+      "name": "sepolia #5 sell 400: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0393 / ask 1.0424 / open 42"
+    },
+    {
+      "name": "sepolia #5 sell 400: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.08%"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: swap succeeds",
+      "ok": true,
+      "detail": "17305ms tx 0x81290360b54a…"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "250000000000000 vs 250000000000000"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "467469906124314142501 vs 467469906124314142501"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 1.2159802827113254e-16"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 467469906124314142501 vs 467469906124314142501"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.71bps"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "19153153363447641189224/10462258400586318"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://sepolia.etherscan.io/tx/0x81290360b54a8228297ec7fcfab5849cb25def4a823ef7dd44b5dfa81b96597f"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.092484 vs index 1.0924841671818653 (err 1.671818652404511e-7)"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6343ms, state ACTIVE, spread 30.21"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.0907 / ask 1.094 / open 44"
+    },
+    {
+      "name": "sepolia #6 buy 0.00025: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.94%"
+    },
+    {
+      "name": "sepolia: bot fair tracks index at end of stress",
+      "ok": true,
+      "detail": "fair 1.092484 vs index 1.0924841671818653"
+    },
+    {
+      "name": "sepolia: no engine errors during stress window",
+      "ok": true,
+      "detail": "engineErrors 0, sampleErrors 0"
+    },
+    {
+      "name": "sepolia: no sync poll errors observed during stress",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "sepolia: open orders never exceeded maxOpenOrders",
+      "ok": true,
+      "detail": "max 45"
+    },
+    {
+      "name": "sepolia: bot finished ACTIVE with two-sided quotes",
+      "ok": true,
+      "detail": "state ACTIVE, spread 30.21bps"
+    },
+    {
+      "name": "bsc: bot ACTIVE before stress swaps",
+      "ok": true,
+      "detail": "after 4887ms"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: swap succeeds",
+      "ok": true,
+      "detail": "11384ms tx 0xc3daffd4beca…"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "5000000000000 vs 5000000000000"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "425210114342082049425 vs 425210114342082049425"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 1.3368312968933145e-16"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 425210114342082049425 vs 425210114342082049425"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.68bps"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18266469162702965412259/219149065849402"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://testnet.bscscan.com/tx/0xc3daffd4beca38f5095b030ef92d828c263423242ecafcf6bba0820fce2bd1d9"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.199734 vs index 1.19973413524748 (err 1.3524747988213903e-7)"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "2802ms, state ACTIVE, spread 30.01"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1977 / ask 1.2013 / open 35"
+    },
+    {
+      "name": "bsc #1 buy 0.000005: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "54.24%"
+    },
+    {
+      "name": "bsc #2 sell 500: swap succeeds",
+      "ok": true,
+      "detail": "4419ms tx 0xced1cc4c6bed…"
+    },
+    {
+      "name": "bsc #2 sell 500: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "500000000000000000000 vs 500000000000000000000"
+    },
+    {
+      "name": "bsc #2 sell 500: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "5821795302656 vs 5821795302656"
+    },
+    {
+      "name": "bsc #2 sell 500: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "bsc #2 sell 500: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -500000000000000000000 vs -500000000000000000000"
+    },
+    {
+      "name": "bsc #2 sell 500: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.79bps"
+    },
+    {
+      "name": "bsc #2 sell 500: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18766469162702965412259/213327270546746"
+    },
+    {
+      "name": "bsc #2 sell 500: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://testnet.bscscan.com/tx/0xced1cc4c6bed7629f8df1fe6d557dd3aab555bd60b29267892d352639a916dbf"
+    },
+    {
+      "name": "bsc #2 sell 500: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.136747 vs index 1.1367469751354127 (err 2.4864587278017325e-8)"
+    },
+    {
+      "name": "bsc #2 sell 500: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "bsc #2 sell 500: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "5295ms, state ACTIVE, spread 29.91"
+    },
+    {
+      "name": "bsc #2 sell 500: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1349 / ask 1.1383 / open 43"
+    },
+    {
+      "name": "bsc #2 sell 500: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "52.41%"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: swap succeeds",
+      "ok": true,
+      "detail": "11090ms tx 0x6f7c7488f13e…"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "4000000000000 vs 4000000000000"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "344387574939243326142 vs 344387574939243326142"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 344387574939243326142 vs 344387574939243326142"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.55bps"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18422081587763722086117/217327270546746"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://testnet.bscscan.com/tx/0x6f7c7488f13eaf2a3e1d4fa634f1dd3d27ff83137cbf3d4310f2a410d50b2d7c"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.179711 vs index 1.179710715704889 (err 2.842951110082481e-7)"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "2912ms, state ACTIVE, spread 29.67"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1778 / ask 1.1813 / open 42"
+    },
+    {
+      "name": "bsc #3 buy 0.000004: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.32%"
+    },
+    {
+      "name": "bsc #4 sell 400: swap succeeds",
+      "ok": true,
+      "detail": "5139ms tx 0x03d8c1562365…"
+    },
+    {
+      "name": "bsc #4 sell 400: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "400000000000000000000 vs 400000000000000000000"
+    },
+    {
+      "name": "bsc #4 sell 400: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "4604997650609 vs 4604997650609"
+    },
+    {
+      "name": "bsc #4 sell 400: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "bsc #4 sell 400: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -400000000000000000000 vs -400000000000000000000"
+    },
+    {
+      "name": "bsc #4 sell 400: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.63bps"
+    },
+    {
+      "name": "bsc #4 sell 400: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18822081587763722086117/212722272896137"
+    },
+    {
+      "name": "bsc #4 sell 400: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://testnet.bscscan.com/tx/0x03d8c15623652c4ed66ce5630355d079d41d9e07aa4b64bb340aa3895021a101"
+    },
+    {
+      "name": "bsc #4 sell 400: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.130174 vs index 1.1301740028288276 (err 2.828827616596641e-9)"
+    },
+    {
+      "name": "bsc #4 sell 400: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "bsc #4 sell 400: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6947ms, state ACTIVE, spread 30.09"
+    },
+    {
+      "name": "bsc #4 sell 400: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1284 / ask 1.1318 / open 45"
+    },
+    {
+      "name": "bsc #4 sell 400: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "51.88%"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: swap succeeds",
+      "ok": true,
+      "detail": "4632ms tx 0xf4d356c2078e…"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "3500000000000 vs 3500000000000"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "303774641041644174306 vs 303774641041644174306"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 303774641041644174306 vs 303774641041644174306"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.48bps"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18518306946722077911811/216222272896137"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://testnet.bscscan.com/tx/0xf4d356c2078ef2515cec475495712941a6ea69ac44afd0a4831aed4199803ff7"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.167614 vs index 1.1676136134810666 (err 3.8651893330410303e-7)"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6799ms, state ACTIVE, spread 29.98"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1657 / ask 1.1692 / open 42"
+    },
+    {
+      "name": "bsc #5 buy 0.0000035: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "52.83%"
+    },
+    {
+      "name": "bsc: bot fair tracks index at end of stress",
+      "ok": true,
+      "detail": "fair 1.167614 vs index 1.1676136134810666"
+    },
+    {
+      "name": "bsc: no engine errors during stress window",
+      "ok": true,
+      "detail": "engineErrors 0, sampleErrors 0"
+    },
+    {
+      "name": "bsc: no sync poll errors observed during stress",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "bsc: open orders never exceeded maxOpenOrders",
+      "ok": true,
+      "detail": "max 46"
+    },
+    {
+      "name": "bsc: bot finished ACTIVE with two-sided quotes",
+      "ok": true,
+      "detail": "state ACTIVE, spread 29.98bps"
+    },
+    {
+      "name": "solana: bot ACTIVE before stress swaps",
+      "ok": true,
+      "detail": "after 6292ms"
+    },
+    {
+      "name": "solana #1 buy 0.00045: swap succeeds",
+      "ok": true,
+      "detail": "1987ms tx 3MFHXLCmfy9CXS…"
+    },
+    {
+      "name": "solana #1 buy 0.00045: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "450000 vs 450000"
+    },
+    {
+      "name": "solana #1 buy 0.00045: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "385963335 vs 385963335"
+    },
+    {
+      "name": "solana #1 buy 0.00045: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "solana #1 buy 0.00045: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 385963335 vs 385963335"
+    },
+    {
+      "name": "solana #1 buy 0.00045: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.62bps"
+    },
+    {
+      "name": "solana #1 buy 0.00045: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18210795390/21618522"
+    },
+    {
+      "name": "solana #1 buy 0.00045: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://explorer.solana.com/tx/3MFHXLCmfy9CXS2KebfnE5w9UdcxtUjxYcWFX5LGEyXowdA5CfoWPVTtyYnQM6Pm53icZfJRLN4xHA4vRKdSSFf3?cluster=devnet"
+    },
+    {
+      "name": "solana #1 buy 0.00045: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.207018 vs index 1.2070183941219192 (err 3.9412191932264307e-7)"
+    },
+    {
+      "name": "solana #1 buy 0.00045: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "solana #1 buy 0.00045: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6981ms, state ACTIVE, spread 29.83"
+    },
+    {
+      "name": "solana #1 buy 0.00045: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.205 / ask 1.2086 / open 29"
+    },
+    {
+      "name": "solana #1 buy 0.00045: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "54.04%"
+    },
+    {
+      "name": "solana #2 sell 500: swap succeeds",
+      "ok": true,
+      "detail": "1590ms tx 2VRFVKBw4hhnbM…"
+    },
+    {
+      "name": "solana #2 sell 500: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "500000000 vs 500000000"
+    },
+    {
+      "name": "solana #2 sell 500: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "576014 vs 576014"
+    },
+    {
+      "name": "solana #2 sell 500: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "solana #2 sell 500: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -500000000 vs -500000000"
+    },
+    {
+      "name": "solana #2 sell 500: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.8bps"
+    },
+    {
+      "name": "solana #2 sell 500: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18710795390/21042508"
+    },
+    {
+      "name": "solana #2 sell 500: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://explorer.solana.com/tx/2VRFVKBw4hhnbMUxV5ehr5VACpw2jQQT9BXftNYiF4yAgHYwVrg2G5pXGLQrHfuEpJeZ6CyXoZ5xo1mSrUvZUmhh?cluster=devnet"
+    },
+    {
+      "name": "solana #2 sell 500: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.143463 vs index 1.1434628400048679 (err 1.599951320319093e-7)"
+    },
+    {
+      "name": "solana #2 sell 500: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "solana #2 sell 500: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6466ms, state ACTIVE, spread 29.74"
+    },
+    {
+      "name": "solana #2 sell 500: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1416 / ask 1.145 / open 46"
+    },
+    {
+      "name": "solana #2 sell 500: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "52.98%"
+    },
+    {
+      "name": "solana #3 buy 0.00035: swap succeeds",
+      "ok": true,
+      "detail": "1611ms tx 5CtuaV2o7g8Pz7…"
+    },
+    {
+      "name": "solana #3 buy 0.00035: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "350000 vs 350000"
+    },
+    {
+      "name": "solana #3 buy 0.00035: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "305221460 vs 305221460"
+    },
+    {
+      "name": "solana #3 buy 0.00035: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "solana #3 buy 0.00035: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 305221460 vs 305221460"
+    },
+    {
+      "name": "solana #3 buy 0.00035: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.49bps"
+    },
+    {
+      "name": "solana #3 buy 0.00035: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18405573930/21392508"
+    },
+    {
+      "name": "solana #3 buy 0.00035: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://explorer.solana.com/tx/5CtuaV2o7g8Pz7bUmcaoVA19jmsndWzS8fjBCLPJ2jPD4KZGThyTzaUgr4rYHELf3EBBGL68vWvTcPorfn6ieMip?cluster=devnet"
+    },
+    {
+      "name": "solana #3 buy 0.00035: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.18176 vs index 1.1817596108409898 (err 3.891590101279263e-7)"
+    },
+    {
+      "name": "solana #3 buy 0.00035: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "solana #3 buy 0.00035: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6988ms, state ACTIVE, spread 30.47"
+    },
+    {
+      "name": "solana #3 buy 0.00035: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1798 / ask 1.1834 / open 42"
+    },
+    {
+      "name": "solana #3 buy 0.00035: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.8%"
+    },
+    {
+      "name": "solana #4 sell 400: swap succeeds",
+      "ok": true,
+      "detail": "1630ms tx 2G2mZxe2A6n9d9…"
+    },
+    {
+      "name": "solana #4 sell 400: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "400000000 vs 400000000"
+    },
+    {
+      "name": "solana #4 sell 400: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "453688 vs 453688"
+    },
+    {
+      "name": "solana #4 sell 400: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "solana #4 sell 400: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta -400000000 vs -400000000"
+    },
+    {
+      "name": "solana #4 sell 400: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.63bps"
+    },
+    {
+      "name": "solana #4 sell 400: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18805573930/20938820"
+    },
+    {
+      "name": "solana #4 sell 400: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://explorer.solana.com/tx/2G2mZxe2A6n9d9CsJzYZzD7QFtmsP2rZUY6J71ei6HqEeNbZ12yx46SqkufvkzK2DJ5agxjb6qZXvHqSM2wpd59S?cluster=devnet"
+    },
+    {
+      "name": "solana #4 sell 400: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.132094 vs index 1.1320938092012756 (err 1.9079872437544054e-7)"
+    },
+    {
+      "name": "solana #4 sell 400: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "solana #4 sell 400: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "6832ms, state ACTIVE, spread 30.04"
+    },
+    {
+      "name": "solana #4 sell 400: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1302 / ask 1.1336 / open 42"
+    },
+    {
+      "name": "solana #4 sell 400: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "53.37%"
+    },
+    {
+      "name": "solana #5 buy 0.00030: swap succeeds",
+      "ok": true,
+      "detail": "1595ms tx 5AcK819g8QsMc8…"
+    },
+    {
+      "name": "solana #5 buy 0.00030: reserve delta input equals requested amount",
+      "ok": true,
+      "detail": "300000 vs 300000"
+    },
+    {
+      "name": "solana #5 buy 0.00030: reserve delta output equals x*y=k 30bps formula",
+      "ok": true,
+      "detail": "264844540 vs 264844540"
+    },
+    {
+      "name": "solana #5 buy 0.00030: reported output matches on-chain output",
+      "ok": true,
+      "detail": "relErr 0"
+    },
+    {
+      "name": "solana #5 buy 0.00030: wallet token balance changes by exact swap amount",
+      "ok": true,
+      "detail": "delta 264844540 vs 264844540"
+    },
+    {
+      "name": "solana #5 buy 0.00030: k invariant grows by fee",
+      "ok": true,
+      "detail": "k +0.42bps"
+    },
+    {
+      "name": "solana #5 buy 0.00030: tx reflected in reserve state returned by service",
+      "ok": true,
+      "detail": "18540729390/21238820"
+    },
+    {
+      "name": "solana #5 buy 0.00030: explorer link and tx hash format valid",
+      "ok": true,
+      "detail": "https://explorer.solana.com/tx/5AcK819g8QsMc84ndqCpGe3eiMzwRD1Rf7QcHJGQ15ky7f3mL3BeAzBCiqMer3ZfpTk8ehTHuM5nBUjpcPV2bN1x?cluster=devnet"
+    },
+    {
+      "name": "solana #5 buy 0.00030: bot fair follows the updated pool index within 350ms",
+      "ok": true,
+      "detail": "fair 1.164717 vs index 1.164716889651558 (err 1.1034844193957838e-7)"
+    },
+    {
+      "name": "solana #5 buy 0.00030: sync poll reports no error",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "solana #5 buy 0.00030: bot returns to ACTIVE two-sided quoting after move/cooldown",
+      "ok": true,
+      "detail": "7080ms, state ACTIVE, spread 30.06"
+    },
+    {
+      "name": "solana #5 buy 0.00030: post-recovery quotes are valid and within limits",
+      "ok": true,
+      "detail": "bid 1.1627 / ask 1.1662 / open 43"
+    },
+    {
+      "name": "solana #5 buy 0.00030: inventory stays finite and inside hard bounds",
+      "ok": true,
+      "detail": "54.93%"
+    },
+    {
+      "name": "solana: bot fair tracks index at end of stress",
+      "ok": true,
+      "detail": "fair 1.164717 vs index 1.164716889651558"
+    },
+    {
+      "name": "solana: no engine errors during stress window",
+      "ok": true,
+      "detail": "engineErrors 0, sampleErrors 0"
+    },
+    {
+      "name": "solana: no sync poll errors observed during stress",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "solana: open orders never exceeded maxOpenOrders",
+      "ok": true,
+      "detail": "max 46"
+    },
+    {
+      "name": "solana: bot finished ACTIVE with two-sided quotes",
+      "ok": true,
+      "detail": "state ACTIVE, spread 30.06bps"
+    },
+    {
+      "name": "history records every executed live swap exactly once",
+      "ok": true,
+      "detail": "16 entries / 6 sepolia / 5 bsc / 5 solana"
+    },
+    {
+      "name": "history is newest-first",
+      "ok": true,
+      "detail": "at timestamps monotonic"
+    },
+    {
+      "name": "audit log contains one testnet.swap per successful live swap",
+      "ok": true,
+      "detail": "16 vs 16"
+    },
+    {
+      "name": "audit entries include all live swap tx hashes",
+      "ok": true,
+      "detail": "16 hashes"
+    },
+    {
+      "name": "audit log contains sync enable and disable events",
+      "ok": true,
+      "detail": "enable 5, disable 1"
+    },
+    {
+      "name": "hosted site serves all three chains as read-only (no signer)",
+      "ok": true,
+      "detail": "sepolia:false, bsc:false, solana:false"
+    },
+    {
+      "name": "hosted swap is rejected without a signer (400)",
+      "ok": true,
+      "detail": "HTTP 400: No Ethereum Sepolia signer on this server (testnet swaps need local .testnet/wallets.json or TESTNET_EVM_PRIVATE_KEY)"
+    }
+  ],
+  "samplesSummary": {
+    "samples": 1828,
+    "sampleErrors": 0,
+    "botStates": {
+      "ACTIVE": 841,
+      "WIDENED": 912,
+      "HALTED": 75
+    },
+    "allSampleErrors": 0,
+    "syncErrors": [],
+    "maxAbsFairVsSync": 0.26959867019631933,
+    "activeSpreadBps": {
+      "min": 29.07,
+      "mean": 30.01,
+      "max": 30.55
+    },
+    "widenedSpreadBps": {
+      "min": 74.28,
+      "mean": 74.96,
+      "max": 75.9
+    },
+    "maxOpenOrders": 46,
+    "minEquity": 19975.84,
+    "maxEquity": 22698.04,
+    "finalTrips": 6
+  },
+  "hosted": {
+    "status": 200,
+    "chains": [
+      {
+        "id": "sepolia",
+        "signerAvailable": false,
+        "liveError": null,
+        "indexPrice": 1.0924841671818653
+      },
+      {
+        "id": "bsc",
+        "signerAvailable": false,
+        "liveError": null,
+        "indexPrice": 1.1676136134810666
+      },
+      {
+        "id": "solana",
+        "signerAvailable": false,
+        "liveError": null,
+        "indexPrice": 1.164716889651558
+      }
+    ],
+    "swapStatus": 400,
+    "swapError": "No Ethereum Sepolia signer on this server (testnet swaps need local .testnet/wallets.json or TESTNET_EVM_PRIVATE_KEY)"
+  },
+  "summary": {
+    "totalChecks": 289,
+    "passed": 289,
+    "failed": 0,
+    "liveSwapsAttempted": 16,
+    "liveSwapsSucceeded": 16,
+    "liveSwapsFailed": 0,
+    "chainsStressTested": [
+      "sepolia",
+      "bsc",
+      "solana"
+    ],
+    "swapDurationMs": {
+      "min": 1590,
+      "mean": 7225,
+      "max": 28111
+    },
+    "maxReportedOutRelErr": 1.3368312968933145e-16,
+    "totalRpcOrSyncSampleErrors": 0,
+    "sampleCount": 1828
+  }
+}

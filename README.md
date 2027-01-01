@@ -30,7 +30,7 @@ node src/server.js
 ```
 
 ```powershell
-node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (60 tests)
+node --test          # engine + V1 + platform + testnet + HTTP/SSE tests (61 tests, offline)
 ```
 
 Options:
@@ -491,6 +491,12 @@ without filesystem reads). Both files contain public data only.
   `node scripts/testnet/deploy-solana.mjs` deploy the token + pool and add initial liquidity;
   both are idempotent/resumable and rewrite `src/testnet/deployments.json`, `deployments.js` and
   `.testnet/deployments.json`.
+- **Live stress harness (explicit, opt-in)** — `node scripts/testnet/live-stress.mjs` runs real
+  swaps on Sepolia, BSC Testnet and Solana devnet, verifies AMM output/reserve/wallet accounting,
+  tracks bot fair value, risk guards, audits and hosted read-only behaviour, and writes
+  `docs/testnet-stress-results.json`. It is intentionally not named `*-test.mjs`, so
+  `node --test` stays offline. Results and verdict are in
+  [`docs/TESTNET_STRESS_REPORT.md`](docs/TESTNET_STRESS_REPORT.md).
 
 ### Testnet panel
 

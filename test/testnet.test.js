@@ -225,3 +225,90 @@ test('api testnet: state, swaps, sync bridge enable/disable and scenario lock (i
     await new Promise((resolve) => app.server.close(resolve));
   }
 });
+
+test('api testnet: switching sync chain ignores a slower in-flight poll from the old chain', async () => {
+  const baseline = { sepolia: 5e-7, bsc: 1e-8 };
+  const calls = [];
+  let holdSepolia = false;
+  let releaseSepolia;
+  let sepoliaStartedResolve;
+  const sepoliaStarted = new Promise((resolve) => { sepoliaStartedResolve = resolve; });
+  const fake = {
+    descriptor(chain) {
+      if (!baseline[chain]) return null;
+      return { id: chain, name: chain, initialPriceNative: baseline[chain], pool: { address: '0x' + chain } };
+    },
+    deployments() {
+      return { chains: {
+        sepolia: { name: 'Sepolia', pool: { address: '0xsepolia' } },
+        bsc: { name: 'BSC', pool: { address: '0xbsc' } },
+      } };
+    },
+    async readChainLive(chain) {
+      calls.push(chain);
+      const rawPrice = chain === 'sepolia' ? baseline.sepolia * 1.25 : baseline.bsc * 0.8;
+      if (chain === 'sepolia' && holdSepolia) {
+        holdSepolia = false;
+        sepoliaStartedResolve();
+        await new Promise((resolve) => { releaseSepolia = resolve; });
+      }
+      return {
+        reserveTokenUi: '10000', reserveNativeUi: String(rawPrice * 10000), priceNativePerToken: rawPrice,
+        reserveToken: 10000, reserveNative: rawPrice * 10000, swaps: 0, updatedAt: new Date().toISOString(),
+      };
+    },
+    normalizedPrice(chain, live) {
+      return { price: live.priceNativePerToken / baseline[chain], rawPrice: live.priceNativePerToken, baselinePriceNative: baseline[chain] };
+    },
+    async swap({ direction }) {
+      return {
+        txHash: '0x' + '11'.repeat(32), explorer: 'https://example.test/tx/1',
+        amountInUi: '0.001', amountInSymbol: direction === 'buy' ? 'ETH' : 'LLT',
+        amountOutUi: '10', amountOutSymbol: direction === 'buy' ? 'LLT' : 'ETH',
+      };
+    },
+    async getState() {
+      return { ok: true, generatedAt: new Date().toISOString(), note: 'testnet only', chains: [], history: [], swapCount: 0 };
+    },
+  };
+  const app = createApp({ autoStart: false, testnet: fake, seed: 12 });
+  await new Promise((resolve) => app.server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${app.server.address().port}`;
+  const post = async (body) => {
+    const res = await fetch(`${base}/api/control`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    let r = await post({ action: 'testnet-sync', enabled: true, chain: 'sepolia' });
+    assert.equal(r.status, 200);
+    assert.equal(r.body.testnetSync.chain, 'sepolia');
+    assert.ok(Math.abs(r.body.testnetSync.indexPrice - 1.25) < 1e-9);
+
+    // Start a sync read for Sepolia and hold it open.
+    holdSepolia = true;
+    const slowSwap = post({ action: 'testnet-swap', chain: 'sepolia', direction: 'buy', amount: '0.001' });
+    await sepoliaStarted;
+    // Switch to BSC while the Sepolia read is still in flight.
+    const switchPromise = post({ action: 'testnet-sync', enabled: true, chain: 'bsc' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    releaseSepolia();
+    const switched = await switchPromise;
+    assert.equal(switched.status, 200);
+    assert.equal(switched.body.testnetSync.chain, 'bsc');
+    assert.ok(Math.abs(switched.body.testnetSync.indexPrice - 0.8) < 1e-9,
+      `index follows BSC, not stale Sepolia (${switched.body.testnetSync.indexPrice})`);
+    assert.equal(switched.body.state.realMarket.enabled, true);
+    assert.equal(switched.body.state.realMarket.chain, 'bsc');
+    assert.ok(Math.abs(switched.body.state.realMarket.price - 0.8) < 1e-9);
+    await slowSwap;
+    // The stale Sepolia read must not have been applied to the BSC feed.
+    assert.equal(app.snapshot().testnetSync.chain, 'bsc');
+    assert.ok(Math.abs(app.snapshot().testnetSync.indexPrice - 0.8) < 1e-9);
+    assert.ok(calls.includes('sepolia') && calls.includes('bsc'));
+  } finally {
+    app.stop();
+    await new Promise((resolve) => app.server.close(resolve));
+  }
+});
